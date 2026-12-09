@@ -152,10 +152,10 @@
                     <i class="fa-solid fa-robot w-5 text-center text-teal-600"></i><span>PHYSCAL AI</span>
                 </button>
                 <button onclick="switchTab('fruitprofile')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="fruitprofile">
-                    <i class="fa-solid fa-apple-whole w-5 text-center text-emerald-600"></i><span>Fruit Profile</span>
+                    <i class="fa-solid fa-apple-whole w-5 text-center text-emerald-600"></i><span>Profil Sayur &amp; Buah</span>
                 </button>
                 <button onclick="switchTab('mitra')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="mitra">
-                    <i class="fa-solid fa-map-location-dot w-5 text-center text-physcal-600"></i><span>Mitra Malang (Map)</span>
+                    <i class="fa-solid fa-map-location-dot w-5 text-center text-physcal-600"></i><span>Petani &amp; Mitra Malang</span>
                 </button>
                 <button onclick="switchTab('store')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="store">
                     <i class="fa-solid fa-store w-5 text-center text-teal-600"></i><span>PHYSCAL Store</span>
@@ -192,7 +192,7 @@
                             </h2>
 
                             <p class="text-sm md:text-base text-slate-600 leading-relaxed">
-                                Inovasi pelapis pangan aktif ramah lingkungan yang memadukan matriks biopolimer <strong>pati singkong</strong>, penguat mekanis <strong>selulosa batang pisang</strong>, dan senyawa bioaktif antioksidan–antimikroba <strong>kelopak ciplukan (<em>Physalis angulata</em>)</strong>, terintegrasi <strong>PHYSCAL-CHECK Platform</strong> untuk pemantauan kesegaran visual, evaluasi susut bobot, dan pencegahan <em>food waste</em>.
+                                Inovasi pelapis pangan aktif ramah lingkungan yang memadukan matriks biopolimer <strong>pati singkong</strong>, penguat mekanis <strong>selulosa batang pisang</strong>, dan senyawa bioaktif antioksidan–antimikroba <strong>kelopak ciplukan (<em>Physalis angulata</em>)</strong>, terintegrasi <strong>PHYSCAL-CHECK Platform</strong> untuk preservasi komoditas <strong>sayur dan buah</strong> segar, pemantauan mutu, serta pencegahan <em>food waste</em>.
                             </p>
                             <div class="flex flex-wrap gap-3 pt-3">
                                 <button onclick="switchTab('freshcheck')" class="bg-physcal-600 hover:bg-physcal-700 text-white px-6 py-3 rounded-xl font-semibold text-sm transition shadow-lg shadow-emerald-900/20 flex items-center gap-2">
@@ -228,8 +228,8 @@
                             <div class="flex items-baseline gap-2"><span id="statSavedKg" class="text-2xl font-heading font-bold text-slate-800">4.2 kg</span></div>
                         </div>
                         <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-center transition hover:shadow-md">
-                            <span class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Mitra Malang</span>
-                            <div class="flex items-baseline gap-2"><span class="text-2xl font-heading font-bold text-physcal-600">12</span><span class="text-xs font-medium text-slate-500">Titik Aktif</span></div>
+                            <span class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Petani &amp; Mitra</span>
+                            <div class="flex items-baseline gap-2"><span class="text-2xl font-heading font-bold text-physcal-600">18</span><span class="text-xs font-medium text-slate-500">Sayur &amp; Buah</span></div>
                         </div>
                     </div>
 
@@ -351,12 +351,20 @@
                                         <div>
                                             <label class="block text-xs font-semibold text-slate-700 mb-1">Komoditas Buah</label>
                                             <select id="pc-fruit-type" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:ring-2 focus:ring-physcal-500 outline-none">
-                                                <option value="Pisang Cavendish">Pisang Cavendish</option>
-                                                <option value="Mangga Arumanis">Mangga Arumanis</option>
-                                                <option value="Tomat Segar">Tomat Segar</option>
-                                                <option value="Stroberi">Stroberi</option>
-                                                <option value="Pepaya California">Pepaya California</option>
-                                                <option value="Alpukat Mentega">Alpukat Mentega</option>
+                                                <optgroup label="Komoditas Buah">
+                                                    <option value="Pisang Cavendish">Pisang Cavendish</option>
+                                                    <option value="Mangga Arumanis">Mangga Arumanis</option>
+                                                    <option value="Stroberi">Stroberi</option>
+                                                    <option value="Pepaya California">Pepaya California</option>
+                                                    <option value="Alpukat Mentega">Alpukat Mentega</option>
+                                                </optgroup>
+                                                <optgroup label="Komoditas Sayur">
+                                                    <option value="Tomat Segar">Tomat Segar</option>
+                                                    <option value="Cabai Merah Besar">Cabai Merah Besar</option>
+                                                    <option value="Paprika Segar">Paprika Segar</option>
+                                                    <option value="Brokoli Hijau">Brokoli Hijau</option>
+                                                    <option value="Timun Jepang">Timun Jepang</option>
+                                                </optgroup>
                                             </select>
                                         </div>
                                         <div>
@@ -445,13 +453,21 @@
                                             <p class="text-[11px] text-slate-500">Perbandingan Kontrol (F0) vs Formulasi PHYSCAL-BIO (F1–F3)</p>
                                         </div>
                                         <select id="pc-filter-fruit" onchange="renderPhyscalCheckUI()" class="rounded-lg border border-emerald-200 bg-emerald-50/50 px-3 py-1.5 text-xs font-semibold text-physcal-800 outline-none">
-                                            <option value="ALL">Semua Komoditas</option>
-                                            <option value="Pisang Cavendish">Pisang Cavendish</option>
-                                            <option value="Mangga Arumanis">Mangga Arumanis</option>
-                                            <option value="Tomat Segar">Tomat Segar</option>
-                                            <option value="Stroberi">Stroberi</option>
-                                            <option value="Pepaya California">Pepaya California</option>
-                                            <option value="Alpukat Mentega">Alpukat Mentega</option>
+                                            <option value="ALL">Semua Sayur &amp; Buah</option>
+                                            <optgroup label="Komoditas Buah">
+                                                <option value="Pisang Cavendish">Pisang Cavendish</option>
+                                                <option value="Mangga Arumanis">Mangga Arumanis</option>
+                                                <option value="Stroberi">Stroberi</option>
+                                                <option value="Pepaya California">Pepaya California</option>
+                                                <option value="Alpukat Mentega">Alpukat Mentega</option>
+                                            </optgroup>
+                                            <optgroup label="Komoditas Sayur">
+                                                <option value="Tomat Segar">Tomat Segar</option>
+                                                <option value="Cabai Merah Besar">Cabai Merah Besar</option>
+                                                <option value="Paprika Segar">Paprika Segar</option>
+                                                <option value="Brokoli Hijau">Brokoli Hijau</option>
+                                                <option value="Timun Jepang">Timun Jepang</option>
+                                            </optgroup>
                                         </select>
                                     </div>
                                     <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 h-60 relative">
@@ -803,14 +819,14 @@
                         <div class="absolute -right-20 -top-20 w-64 h-64 bg-emerald-700 rounded-full blur-3xl pointer-events-none opacity-40"></div>
                         <div class="relative z-10 flex flex-col md:flex-row gap-8 items-center">
                             <div class="md:w-1/3 space-y-3">
-                                <span class="bg-emerald-500/20 text-emerald-200 text-[10px] font-bold px-3 py-1.5 rounded-full border border-emerald-400/30 uppercase tracking-widest">Fruit Intelligence</span>
-                                <h2 class="text-2xl font-bold font-heading text-white flex items-center gap-2"><i class="fa-solid fa-magnifying-glass-chart text-emerald-300"></i> Quick Fruit Check</h2>
-                                <p class="text-sm text-emerald-100/80">Pilih komoditas dan masukkan kondisi visual serta lapisan coating untuk analisis keputusan cepat.</p>
+                                <span class="bg-emerald-500/20 text-emerald-200 text-[10px] font-bold px-3 py-1.5 rounded-full border border-emerald-400/30 uppercase tracking-widest">Horticulture Intelligence</span>
+                                <h2 class="text-2xl font-bold font-heading text-white flex items-center gap-2"><i class="fa-solid fa-magnifying-glass-chart text-emerald-300"></i> Quick Produce Check</h2>
+                                <p class="text-sm text-emerald-100/80">Pilih komoditas sayur atau buah dan masukkan kondisi visual serta lapisan coating untuk analisis keputusan cepat.</p>
                             </div>
                             <div class="md:w-2/3 w-full bg-emerald-950/60 p-5 rounded-2xl border border-emerald-700/70 shadow-inner">
                                 <form id="form-quick-check" onsubmit="analyzeQuickCheck(event)" class="space-y-4">
                                     <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-                                        <div class="col-span-2 md:col-span-1"><label class="block text-[10px] font-bold text-emerald-200 uppercase mb-1">Buah</label><select id="qc-fruit" class="w-full p-2 rounded-lg bg-emerald-900 border border-emerald-700 text-white text-xs outline-none"><option value="Mangga">Mangga</option><option value="Pisang">Pisang</option><option value="Pepaya">Pepaya</option><option value="Alpukat">Alpukat</option><option value="Tomat">Tomat</option><option value="Stroberi">Stroberi</option><option value="Jambu Biji">Jambu Biji</option></select></div>
+                                        <div class="col-span-2 md:col-span-1"><label class="block text-[10px] font-bold text-emerald-200 uppercase mb-1">Sayur / Buah</label><select id="qc-fruit" class="w-full p-2 rounded-lg bg-emerald-900 border border-emerald-700 text-white text-xs outline-none"><optgroup label="Komoditas Buah"><option value="Mangga">Mangga</option><option value="Pisang">Pisang</option><option value="Pepaya">Pepaya</option><option value="Alpukat">Alpukat</option><option value="Stroberi">Stroberi</option><option value="Jambu Biji">Jambu Biji</option></optgroup><optgroup label="Komoditas Sayur"><option value="Tomat">Tomat</option><option value="Cabai Merah">Cabai Merah</option><option value="Paprika">Paprika</option><option value="Brokoli">Brokoli</option><option value="Timun">Timun</option></optgroup></select></div>
                                         <div><label class="block text-[10px] font-bold text-emerald-200 uppercase mb-1">Warna</label><select id="qc-color" class="w-full p-2 rounded-lg bg-emerald-900 border border-emerald-700 text-white text-xs outline-none"><option value="Normal">Cerah/Normal</option><option value="Mulai berubah">Mulai Berubah</option><option value="Sangat berubah">Browning/Bercak</option></select></div>
                                         <div><label class="block text-[10px] font-bold text-emerald-200 uppercase mb-1">Tekstur</label><select id="qc-texture" class="w-full p-2 rounded-lg bg-emerald-900 border border-emerald-700 text-white text-xs outline-none"><option value="Keras">Padat/Keras</option><option value="Sedang">Agak Lunak</option><option value="Lunak">Lembek/Keriput</option></select></div>
                                         <div><label class="block text-[10px] font-bold text-emerald-200 uppercase mb-1">Susut Bobot</label><select id="qc-loss" class="w-full p-2 rounded-lg bg-emerald-900 border border-emerald-700 text-white text-xs outline-none"><option value="Rendah">&lt; 5%</option><option value="Sedang">5% – 10%</option><option value="Tinggi">&gt; 10%</option></select></div>
@@ -830,9 +846,16 @@
                     </div>
 
                     <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-emerald-100">
-                        <div class="border-b border-emerald-100 pb-5 mb-6">
-                            <h2 class="text-2xl font-bold font-heading text-slate-800 flex items-center gap-3"><i class="fa-solid fa-book-open text-physcal-600"></i> Fruit Profile Database</h2>
-                            <p class="text-sm text-slate-500 mt-1">Pilih komoditas untuk melihat karakter respirasi, panduan penyimpanan, dan rekomendasi pelapisan PHYSCAL-BIO.</p>
+                        <div class="border-b border-emerald-100 pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h2 class="text-2xl font-bold font-heading text-slate-800 flex items-center gap-3"><i class="fa-solid fa-book-open text-physcal-600"></i> Database Profil Komoditas Sayur &amp; Buah</h2>
+                                <p class="text-sm text-slate-500 mt-1">Pilih komoditas sayur atau buah untuk melihat karakter respirasi, panduan penyimpanan, dan rekomendasi pelapisan PHYSCAL-BIO.</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="filterCommodityCards('ALL')" id="btn-comm-all" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-physcal-600 text-white transition">Semua (11)</button>
+                                <button onclick="filterCommodityCards('Sayur')" id="btn-comm-sayur" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-physcal-800 border border-emerald-200 hover:bg-emerald-100 transition">Sayur (5)</button>
+                                <button onclick="filterCommodityCards('Buah')" id="btn-comm-buah" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-physcal-800 border border-emerald-200 hover:bg-emerald-100 transition">Buah (6)</button>
+                            </div>
                         </div>
                         <div id="fruit-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
@@ -900,36 +923,44 @@
                     </div>
                 </div>
 
-                <!-- ==================== TAB: MITRA MALANG (INTERACTIVE MAP HANYA MALANG) ==================== -->
+                <!-- ==================== TAB: MITRA MALANG (PETANI SAYUR & MITRA BUAH) ==================== -->
                 <div id="tab-dash-mitra" class="tab-content hidden space-y-6">
                     <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-emerald-100 space-y-6">
                         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-emerald-100 pb-5">
                             <div>
-                                <h2 class="text-2xl font-bold font-heading text-slate-800 flex items-center gap-3"><i class="fa-solid fa-map-location-dot text-physcal-600"></i> PHYSCAL Mitra — Kawasan Malang</h2>
-                                <p class="text-sm text-slate-500 mt-1">Peta persebaran interaktif 12 titik mitra & lokasi uji implementasi PHYSCAL-BIO khusus wilayah <strong>Kota Malang</strong>.</p>
+                                <h2 class="text-2xl font-bold font-heading text-slate-800 flex items-center gap-3"><i class="fa-solid fa-map-location-dot text-physcal-600"></i> Petani Sayur &amp; Mitra Buah — Kawasan Malang</h2>
+                                <p class="text-sm text-slate-500 mt-1">Peta persebaran interaktif 18 titik <strong>petani sayur</strong>, <strong>kebun hortikultura</strong>, dan <strong>mitra komoditas buah</strong> di wilayah <strong>Kota Malang</strong>.</p>
                             </div>
-                            <button onclick="resetMalangMapView()" class="bg-emerald-50 hover:bg-emerald-100 text-physcal-800 border border-emerald-200 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
-                                <i class="fa-solid fa-crosshairs"></i> Fokus Kawasan Malang
-                            </button>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="toggleMalangBoundary()" id="btn-toggle-boundary" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
+                                    <i class="fa-solid fa-draw-polygon"></i> Batas Wilayah: ON
+                                </button>
+                                <button onclick="resetMalangMapView()" class="bg-emerald-50 hover:bg-emerald-100 text-physcal-800 border border-emerald-200 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-crosshairs"></i> Fokus Kota Malang
+                                </button>
+                            </div>
                         </div>
 
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                             <div class="bg-gradient-to-br from-physcal-600 to-teal-600 rounded-2xl p-4 text-white shadow-md flex flex-col justify-center">
-                                <div class="text-emerald-100 text-[10px] uppercase tracking-wider font-bold mb-1">Total Mitra Malang</div>
-                                <div class="text-3xl font-heading font-bold">12</div>
+                                <div class="text-emerald-100 text-[10px] uppercase tracking-wider font-bold mb-1">Total Petani &amp; Mitra</div>
+                                <div class="text-3xl font-heading font-bold" id="mitra-count-total">18</div>
+                                <div class="text-[10px] text-emerald-100 mt-0.5">Kawasan Kota Malang</div>
+                            </div>
+                            <div class="bg-lime-50/70 border border-lime-200 rounded-2xl p-4 shadow-sm flex flex-col justify-center">
+                                <div class="text-slate-500 text-[10px] uppercase tracking-wider font-bold mb-1">Petani Sayur &amp; Campuran</div>
+                                <div class="text-2xl font-heading font-bold text-lime-700" id="mitra-count-sayur">9</div>
+                                <div class="text-[10px] text-slate-500 mt-0.5">Kelompok Tani &amp; Kebun</div>
                             </div>
                             <div class="bg-emerald-50/50 border border-emerald-200 rounded-2xl p-4 shadow-sm flex flex-col justify-center">
-                                <div class="text-slate-500 text-[10px] uppercase tracking-wider font-bold mb-1">Status Active</div>
-                                <div class="text-2xl font-heading font-bold text-physcal-700" id="mitra-count-active">7</div>
-                            </div>
-                            <div class="bg-amber-50/50 border border-amber-200 rounded-2xl p-4 shadow-sm flex flex-col justify-center">
-                                <div class="text-slate-500 text-[10px] uppercase tracking-wider font-bold mb-1">Onboarding</div>
-                                <div class="text-2xl font-heading font-bold text-amber-600" id="mitra-count-onboard">3</div>
+                                <div class="text-slate-500 text-[10px] uppercase tracking-wider font-bold mb-1">Mitra Komoditas Buah</div>
+                                <div class="text-2xl font-heading font-bold text-physcal-700" id="mitra-count-buah">9</div>
+                                <div class="text-[10px] text-slate-500 mt-0.5">Sentra &amp; Grosir Buah</div>
                             </div>
                             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-center">
                                 <div class="text-slate-500 text-[10px] uppercase tracking-wider font-bold mb-1">Cakupan Wilayah</div>
                                 <div class="text-sm font-bold text-physcal-700">5 Kecamatan</div>
-                                <div class="text-[10px] font-medium text-slate-500 mt-0.5">Kawasan Malang Saja</div>
+                                <div class="text-[10px] font-medium text-slate-500 mt-0.5">Peta Bebas Digeser</div>
                             </div>
                         </div>
 
@@ -937,20 +968,36 @@
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
                                     <i class="fa-solid fa-location-dot text-physcal-600"></i> Peta Interaktif Kawasan Malang
+                                    <span id="boundary-source-badge" class="text-[10px] font-semibold normal-case bg-emerald-50 text-physcal-700 border border-emerald-200 px-2 py-0.5 rounded-full">Batas Kota Malang</span>
                                 </h3>
-                                <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-600">
+                                <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600">
                                     <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Active</span>
                                     <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Onboarding</span>
                                     <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-500 inline-block"></span> Prospective</span>
+                                    <select id="map-basemap-select" onchange="changeMapBasemap(this.value)" class="ml-1 px-2.5 py-1 rounded-lg border border-emerald-200 bg-emerald-50/70 text-physcal-900 text-[11px] font-bold outline-none">
+                                        <option value="osm">Peta Standar (OSM)</option>
+                                        <option value="clean">Peta Bersih (Light)</option>
+                                        <option value="satellite">Citra Satelit</option>
+                                    </select>
                                 </div>
                             </div>
-                            <div class="w-full h-[420px] min-h-[420px] rounded-2xl border-2 border-emerald-200 shadow-inner z-10 relative" id="mitra-map-container"></div>
+                            <div class="w-full h-[460px] min-h-[460px] rounded-2xl border-2 border-emerald-200 shadow-inner z-10 relative" id="mitra-map-container"></div>
+                            <p class="text-[11px] text-slate-500 flex items-center justify-between flex-wrap gap-2">
+                                <span><i class="fa-solid fa-hand-pointer text-physcal-600 mr-1"></i> Geser (drag) peta ke segala arah secara bebas atau klik pin lokasi untuk melihat detail petani &amp; mitra.</span>
+                                <span class="text-physcal-700 font-medium">Garis putus-putus hijau: Batas Administrasi Kota Malang</span>
+                            </p>
                         </div>
 
                         <div class="space-y-4 pt-4 border-t border-emerald-100">
-                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                                <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider">Direktori Mitra Kawasan Malang</h3>
-                                <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+                            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                                <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider">Direktori Petani Sayur &amp; Mitra Buah Malang</h3>
+                                <div class="flex flex-wrap gap-2 w-full lg:w-auto">
+                                    <select id="filter-role" onchange="filterMitra()" class="p-2 rounded-xl border border-emerald-200 text-xs focus:ring-2 focus:ring-physcal-500 outline-none bg-emerald-50/50 text-slate-700 font-semibold">
+                                        <option value="All">Semua Kategori Mitra</option>
+                                        <option value="Petani Sayur">Petani Sayur</option>
+                                        <option value="Petani Sayur & Buah">Petani Sayur &amp; Buah</option>
+                                        <option value="Mitra Buah">Mitra / Grosir Buah</option>
+                                    </select>
                                     <select id="filter-district" onchange="filterMitra()" class="p-2 rounded-xl border border-emerald-200 text-xs focus:ring-2 focus:ring-physcal-500 outline-none bg-emerald-50/50 text-slate-700 font-semibold">
                                         <option value="All">Semua Kecamatan Malang</option>
                                         <option value="Klojen">Kec. Klojen</option>
@@ -967,13 +1014,23 @@
                                     </select>
                                     <select id="filter-fruit" onchange="filterMitra()" class="p-2 rounded-xl border border-emerald-200 text-xs focus:ring-2 focus:ring-physcal-500 outline-none bg-emerald-50/50 text-slate-700 font-semibold">
                                         <option value="All">Semua Komoditas</option>
-                                        <option value="Mangga">Mangga</option>
-                                        <option value="Pisang">Pisang</option>
-                                        <option value="Pepaya">Pepaya</option>
-                                        <option value="Alpukat">Alpukat</option>
-                                        <option value="Tomat">Tomat</option>
-                                        <option value="Stroberi">Stroberi</option>
-                                        <option value="Jambu">Jambu</option>
+                                        <optgroup label="Komoditas Sayur">
+                                            <option value="Tomat">Tomat</option>
+                                            <option value="Cabai Merah">Cabai Merah</option>
+                                            <option value="Paprika">Paprika</option>
+                                            <option value="Brokoli">Brokoli</option>
+                                            <option value="Timun">Timun</option>
+                                            <option value="Terong">Terong</option>
+                                            <option value="Selada">Selada</option>
+                                        </optgroup>
+                                        <optgroup label="Komoditas Buah">
+                                            <option value="Mangga">Mangga</option>
+                                            <option value="Pisang">Pisang</option>
+                                            <option value="Pepaya">Pepaya</option>
+                                            <option value="Alpukat">Alpukat</option>
+                                            <option value="Stroberi">Stroberi</option>
+                                            <option value="Jambu">Jambu</option>
+                                        </optgroup>
                                     </select>
                                 </div>
                             </div>
@@ -991,7 +1048,8 @@
                         </div>
                         <div class="p-6 overflow-y-auto space-y-5 flex-1">
                             <div>
-                                <h4 id="md-name" class="text-2xl font-bold text-slate-800 mb-1">Nama Toko</h4>
+                                <span id="md-role" class="inline-block mb-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-lime-100 text-lime-800 border border-lime-200">Petani Sayur</span>
+                                <h4 id="md-name" class="text-2xl font-bold text-slate-800 mb-1">Nama Mitra / Kelompok Tani</h4>
                                 <p class="text-sm text-slate-500 flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-physcal-600"></i> <span id="md-loc">Alamat, Malang</span></p>
                             </div>
                             <div class="grid grid-cols-2 gap-4">
@@ -1001,11 +1059,11 @@
                                 </div>
                                 <div class="bg-emerald-50/50 p-3 rounded-xl border border-emerald-100">
                                     <span class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Implementasi</span>
-                                    <span class="text-xs font-semibold text-slate-700">Coating F3 & PHYSCAL-CHECK</span>
+                                    <span class="text-xs font-semibold text-slate-700">Coating F3 &amp; PHYSCAL-CHECK</span>
                                 </div>
                             </div>
                             <div>
-                                <span class="block text-[10px] font-bold uppercase text-slate-400 mb-2">Komoditas Buah Target</span>
+                                <span class="block text-[10px] font-bold uppercase text-slate-400 mb-2">Komoditas Sayur &amp; Buah Target</span>
                                 <div id="md-fruits" class="flex flex-wrap gap-2"></div>
                             </div>
                             <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
@@ -1878,45 +1936,69 @@
             appendChat('ai', 'Riwayat obrolan dibersihkan. Ada pertanyaan terkait formulasi PHYSCAL-BIO atau evaluasi mutu buah?');
         }
 
-        /* ==================== FRUIT PROFILE DATABASE ==================== */
+        /* ==================== COMMODITY PROFILE DATABASE (SAYUR & BUAH) ==================== */
         const fruitDatabase = [
-            { id: 1, name: 'Pisang', icon: '🍌', scientific: 'Musa spp.', category: 'Klimaterik Sangat Tinggi',
+            { id: 1, type: 'Buah', name: 'Pisang', icon: '🍌', scientific: 'Musa spp.', category: 'Buah • Klimaterik Sangat Tinggi',
               desc: 'Memiliki laju respirasi tinggi dan sangat cepat mengalami pencokelatan kulit. Pelapisan PHYSCAL-BIO efektif memperlambat munculnya sugar spots.',
               ripening: { unripe: 'Hijau, keras', start: 'Kuning kehijauan', ripe: 'Kuning cerah merata', overripe: 'Bercak hitam dominan' },
               ethylene: { level: 'Sangat Tinggi', pct: 95, desc: 'Produksi etilen sangat agresif sehingga butuh barrier gas yang baik.' },
               storage: { temp: '14–16°C', env: 'Sirkulasi udara baik', cool: 'Hindari kulkas langsung (chilling injury)', tips: 'Semprot merata F3 terutama area mahkota tangkai.' },
               indicators: { vis: 'Pantau sugar spots & pangkal', tex: 'Kulit kencang tidak penyok', aroma: 'Harum manis khas' } },
-            { id: 2, name: 'Mangga', icon: '🥭', scientific: 'Mangifera indica', category: 'Klimaterik Tinggi',
-              desc: 'Buah tropis favorit di pasar Malang yang mudah susut bobot di suhu ruang. Lapisan pati-selulosa mempertahankan turgiditas kulit.',
+            { id: 2, type: 'Buah', name: 'Mangga', icon: '🥭', scientific: 'Mangifera indica', category: 'Buah • Klimaterik Tinggi',
+              desc: 'Buah tropis unggulan di Malang yang mudah susut bobot di suhu ruang. Lapisan pati-selulosa mempertahankan turgiditas kulit.',
               ripening: { unripe: 'Hijau tua, keras', start: 'Pangkal menguning', ripe: 'Kuning/oranye harum', overripe: 'Keriput & bercak antraknosa' },
               ethylene: { level: 'Tinggi', pct: 85, desc: 'Puncak klimaterik cepat memicu pelunakan daging buah.' },
               storage: { temp: '13°C / Ruang Sejuk', env: 'Kering & berventilasi', cool: 'Rentan chilling injury < 10°C', tips: 'Dipping atau spray F3 menekan bercak jamur antraknosa.' },
               indicators: { vis: 'Kecerahan & bercak kulit', tex: 'Kekenyalan sisi buah', aroma: 'Harum di ujung tangkai' } },
-            { id: 3, name: 'Tomat', icon: '🍅', scientific: 'Solanum lycopersicum', category: 'Klimaterik Sedang',
-              desc: 'Kulit tipis membuat tomat rentan kehilangan air dan cepat keriput. Edible coating menahan penguapan sekaligus menjaga kilau alami.',
+            { id: 3, type: 'Sayur', name: 'Tomat', icon: '🍅', scientific: 'Solanum lycopersicum', category: 'Sayur • Klimaterik Sedang',
+              desc: 'Komoditas utama petani sayur Malang yang rentan kehilangan air dan cepat keriput. Edible coating menahan penguapan sekaligus menjaga kilau alami.',
               ripening: { unripe: 'Hijau pucat', start: 'Breaker (semburat merah)', ripe: 'Merah cerah padat', overripe: 'Merah gelap lembek' },
               ethylene: { level: 'Sedang', pct: 60, desc: 'Pematangan sejalan sintesis likopen.' },
-              storage: { temp: '15–20°C', env: 'Teduh, jauh dari sinar langsung', cool: 'Hindari suhu terlalu dingin', tips: 'Lapisi saat fase breaker untuk memperpanjang daya simpan.' },
+              storage: { temp: '15–20°C', env: 'Teduh, jauh dari sinar langsung', cool: 'Hindari suhu terlalu dingin', tips: 'Lapisi saat fase breaker untuk memperpanjang daya simpan panen.' },
               indicators: { vis: 'Merah merata tanpa kerut', tex: 'Kulit tegang tidak lunak', aroma: 'Segar khas tomat' } },
-            { id: 4, name: 'Stroberi', icon: '🍓', scientific: 'Fragaria × ananassa', category: 'Non-Klimaterik Rentan Jamur',
+            { id: 4, type: 'Sayur', name: 'Cabai Merah', icon: '🌶️', scientific: 'Capsicum annuum', category: 'Sayur • Hortikultura Rentan Susut',
+              desc: 'Sangat cepat mengalami keriput kulit dan pembusukan tangkai akibat transpirasi tinggi pascapanen.',
+              ripening: { unripe: 'Hijau muda', start: 'Hijau-merah', ripe: 'Merah cerah mengilap', overripe: 'Keriput & busuk ujung' },
+              ethylene: { level: 'Rendah–Sedang', pct: 45, desc: 'Kehilangan air menjadi faktor utama penurunan mutu jual.' },
+              storage: { temp: '8–12°C', env: 'Kering berventilasi baik', cool: 'Tahan penyimpanan sejuk', tips: 'Dipping larutan PHYSCAL-BIO F3 menekan susut bobot & menjaga tangkai tetap hijau.' },
+              indicators: { vis: 'Kulit licin mengilap', tex: 'Kencang tidak layu', aroma: 'Pedas segar khas' } },
+            { id: 5, type: 'Sayur', name: 'Paprika', icon: '🫑', scientific: 'Capsicum annuum var. grossum', category: 'Sayur • Hortikultura Premium',
+              desc: 'Komoditas bernilai tinggi dari petani Malang yang mudah melunak jika kelembapan ruang tidak stabil.',
+              ripening: { unripe: 'Hijau padat', start: 'Transisi warna', ripe: 'Merah/kuning cerah', overripe: 'Dinding buah keriput' },
+              ethylene: { level: 'Rendah', pct: 35, desc: 'Sensitif terhadap dehidrasi dan infeksi jamur pangkal.' },
+              storage: { temp: '7–10°C', env: 'Kelembapan terjaga', cool: 'Rentan chilling injury < 5°C', tips: 'Semprot tipis merata F3 untuk mempertahankan kerenyahan dinding buah.' },
+              indicators: { vis: 'Permukaan licin cerah', tex: 'Renyah & kaku', aroma: 'Segar manis' } },
+            { id: 6, type: 'Sayur', name: 'Brokoli', icon: '🥦', scientific: 'Brassica oleracea var. italica', category: 'Sayur • Respirasi Sangat Tinggi',
+              desc: 'Bunga sayur dengan laju respirasi sangat cepat yang mudah menguning (degradasi klorofil) di suhu ruang.',
+              ripening: { unripe: 'Kuntum hijau tua rapat', start: 'Hijau agak pudar', ripe: 'Hijau segar kompak', overripe: 'Kuntum menguning & layu' },
+              ethylene: { level: 'Sangat Sensitif', pct: 80, desc: 'Sangat peka terhadap etilen yang memicu penguningan kuntum.' },
+              storage: { temp: '2–5°C', env: 'Sejuk & terlindung angin', cool: 'Ideal di suhu dingin', tips: 'Spray F3 menghambat degradasi klorofil sehingga kuntum tetap hijau lebih lama.' },
+              indicators: { vis: 'Kuntum hijau tua rapat', tex: 'Batang keras segar', aroma: 'Segar tidak langu' } },
+            { id: 7, type: 'Sayur', name: 'Timun', icon: '🥒', scientific: 'Cucumis sativus', category: 'Sayur • Kadar Air Tinggi',
+              desc: 'Mengandung >95% air sehingga sangat cepat layu dan melunak jika tidak dilapisi penghalang transpirasi.',
+              ripening: { unripe: 'Hijau muda', start: 'Hijau merata', ripe: 'Hijau segar padat', overripe: 'Menguning & keriput ujung' },
+              ethylene: { level: 'Sensitif Etilen', pct: 55, desc: 'Jauhkan dari pisang/tomat matang agar tidak cepat menguning.' },
+              storage: { temp: '10–12°C', env: 'Teduh & kering', cool: 'Hindari suhu < 7°C', tips: 'Coating F3 membentuk lapisan bening penahan penguapan air.' },
+              indicators: { vis: 'Hijau cerah tanpa bintik kuning', tex: 'Keras & renyah', aroma: 'Segar berair' } },
+            { id: 8, type: 'Buah', name: 'Stroberi', icon: '🍓', scientific: 'Fragaria × ananassa', category: 'Buah • Non-Klimaterik Rentan Jamur',
               desc: 'Sangat sensitif terhadap kapang Botrytis cinerea dan kehilangan bobot cepat. Bioaktif kelopak ciplukan berperan penting sebagai antimikroba.',
               ripening: { unripe: 'Putih kehijauan', start: 'Merah muda', ripe: 'Merah penuh cerah', overripe: 'Berair & berjamur putih' },
               ethylene: { level: 'Rendah (Jamur Tinggi)', pct: 45, desc: 'Kerusakan utama dipicu transpirasi & kapang permukaan.' },
               storage: { temp: '2–5°C', env: 'Wadah berlubang kering', cool: 'Sangat baik di chiller', tips: 'Semprot tipis F3 lalu keringanginkan sebelum masuk wadah.' },
               indicators: { vis: 'Merah mengilap, kelopak hijau', tex: 'Tidak berair/memar', aroma: 'Segar manis' } },
-            { id: 5, name: 'Pepaya', icon: '🧡', scientific: 'Carica papaya', category: 'Klimaterik Sedang',
+            { id: 9, type: 'Buah', name: 'Pepaya', icon: '🧡', scientific: 'Carica papaya', category: 'Buah • Klimaterik Sedang',
               desc: 'Pematangan dimulai dari ujung bawah dan mudah terserang jamur kulit selama distribusi.',
               ripening: { unripe: 'Hijau penuh', start: 'Garis kuning ujung buah', ripe: '75–80% oranye', overripe: 'Lembek & bercak basah' },
               ethylene: { level: 'Sedang', pct: 65, desc: 'Sensitif terhadap gas etilen eksternal.' },
               storage: { temp: '10–13°C', env: 'Beri alas empuk', cool: 'Pendinginan terkontrol', tips: 'Aplikasi coating F3 menekan susut bobot & bercak pascapanen.' },
               indicators: { vis: 'Gradasi oranye bersih', tex: 'Padat elastis', aroma: 'Manis lembut' } },
-            { id: 6, name: 'Alpukat', icon: '🥑', scientific: 'Persea americana', category: 'Klimaterik Tinggi',
+            { id: 10, type: 'Buah', name: 'Alpukat', icon: '🥑', scientific: 'Persea americana', category: 'Buah • Klimaterik Tinggi',
               desc: 'Matang setelah dipetik; pengaturan laju respirasi sangat menentukan jendela konsumsi optimal.',
               ripening: { unripe: 'Hijau keras', start: 'Mulai kusam', ripe: 'Empuk merata', overripe: 'Lembek & berserat cokelat' },
               ethylene: { level: 'Tinggi', pct: 78, desc: 'Lonjakan etilen mempercepat pelunakan.' },
               storage: { temp: 'Suhu ruang -> 5°C', env: 'Kering teduh', cool: 'Dinginkan hanya saat sudah matang', tips: 'Spray F3 menunda puncak kematangan 3–5 hari.' },
               indicators: { vis: 'Warna kulit merata', tex: 'Tekan lembut dekat tangkai', aroma: 'Netral segar' } },
-            { id: 7, name: 'Jambu Biji', icon: '🍐', scientific: 'Psidium guajava', category: 'Klimaterik Tinggi',
+            { id: 11, type: 'Buah', name: 'Jambu Biji', icon: '🍐', scientific: 'Psidium guajava', category: 'Buah • Klimaterik Tinggi',
               desc: 'Umur simpan pendek di suhu ruang karena aktivitas metabolisme dan transpirasi tinggi.',
               ripening: { unripe: 'Hijau keras', start: 'Hijau kekuningan', ripe: 'Kuning pucat harum', overripe: 'Cokelat memar' },
               ethylene: { level: 'Tinggi', pct: 80, desc: 'Cepat melunak tanpa pelindung permukaan.' },
@@ -1924,14 +2006,30 @@
               indicators: { vis: 'Hijau-kuning mulus', tex: 'Kenyal tidak lembek', aroma: 'Harum khas kuat' } }
         ];
 
+        let activeCommodityFilter = 'ALL';
+        function filterCommodityCards(type) {
+            activeCommodityFilter = type;
+            ['all', 'sayur', 'buah'].forEach(k => {
+                const btn = document.getElementById('btn-comm-' + k);
+                if (!btn) return;
+                const match = (k === 'all' && type === 'ALL') || (k === 'sayur' && type === 'Sayur') || (k === 'buah' && type === 'Buah');
+                btn.className = match
+                    ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-physcal-600 text-white transition'
+                    : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-physcal-800 border border-emerald-200 hover:bg-emerald-100 transition';
+            });
+            closeFruitDetail();
+            renderFruitProfiles();
+        }
+
         function renderFruitProfiles() {
             const grid = document.getElementById('fruit-grid');
-            grid.innerHTML = fruitDatabase.map(f => `
+            const list = activeCommodityFilter === 'ALL' ? fruitDatabase : fruitDatabase.filter(f => f.type === activeCommodityFilter);
+            grid.innerHTML = list.map(f => `
                 <div onclick="openFruitDetail(${f.id})" class="bg-white border border-emerald-100 rounded-2xl p-5 hover:border-physcal-400 hover:shadow-md transition cursor-pointer flex flex-col items-center text-center gap-3">
                     <div class="text-4xl bg-emerald-50/70 w-20 h-20 rounded-2xl flex items-center justify-center border border-emerald-100">${f.icon}</div>
                     <div>
                         <h4 class="font-bold text-slate-800 text-lg">${f.name}</h4>
-                        <p class="text-[10px] text-physcal-700 font-bold uppercase tracking-widest mt-1">${f.category}</p>
+                        <p class="text-[10px] ${f.type === 'Sayur' ? 'text-lime-700' : 'text-physcal-700'} font-bold uppercase tracking-widest mt-1">${f.category}</p>
                     </div>
                 </div>`).join('');
         }
@@ -2000,66 +2098,205 @@
             document.getElementById('qc-result-panel').classList.remove('hidden');
         }
 
-        /* ==================== MITRA MALANG (INTERACTIVE MAP HANYA MALANG) ==================== */
+        /* ==================== MITRA & PETANI SAYUR/BUAH MALANG ==================== */
         const mitraDatabase = [
-            { id: 1, name: 'Lai Lai Market', loc: 'Jl. Arjuno No. 36, Klojen', district: 'Klojen', status: 'Active', fruits: ['Mangga', 'Pisang', 'Alpukat', 'Stroberi'], lat: -7.9739, lng: 112.6214, eval: 'Uji pelapisan PHYSCAL-BIO F3 pada pisang & stroberi pajangan menunjukkan penurunan susut bobot ±40% pada hari ke-4.' },
-            { id: 2, name: 'Grosir Buah Kalpataru Fresh', loc: 'Jl. Kalpataru, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Mangga', 'Pepaya', 'Tomat'], lat: -7.9463, lng: 112.6267, eval: 'Aktif menggunakan PHYSCAL-CHECK untuk mencatat mutu harian stok tomat dan mangga arumanis.' },
-            { id: 3, name: 'Home Fruits Malang', loc: 'Griya Shanta, Lowokwaru', district: 'Lowokwaru', status: 'Onboarding', fruits: ['Tomat', 'Alpukat', 'Stroberi'], lat: -7.9421, lng: 112.6178, eval: 'Tahap kalibrasi botol spray 100 mL untuk buah kemasan ritel.' },
-            { id: 4, name: 'BUAH MALANG Blimbing', loc: 'Jl. Teluk Cendrawasih, Blimbing', district: 'Blimbing', status: 'Prospective', fruits: ['Pisang', 'Jambu'], lat: -7.9385, lng: 112.6450, eval: 'Calon mitra distribusi grosir kawasan Blimbing dengan volume pisang cavendish tinggi.' },
-            { id: 5, name: 'UD. Fresh Fruit Tlogomas', loc: 'Jl. Raya Tlogomas, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Mangga', 'Pisang', 'Alpukat'], lat: -7.9304, lng: 112.5952, eval: 'Implementasi metode dipping larutan pati singkong–selulosa pada pengiriman antarkecamatan.' },
-            { id: 6, name: 'Parcel Buah MKfreshfruit', loc: 'Tanjungrejo, Sukun', district: 'Sukun', status: 'Active', fruits: ['Pisang', 'Pepaya', 'Mangga'], lat: -7.9945, lng: 112.6160, eval: 'Menggunakan PHYSCAL-BIO agar buah parsel tetap mengilap dan segar selama pengiriman.' },
-            { id: 7, name: 'Balli Fresh Malang', loc: 'Bandungrejosari, Sukun', district: 'Sukun', status: 'Onboarding', fruits: ['Alpukat', 'Tomat'], lat: -8.0123, lng: 112.6245, eval: 'Sedang melakukan uji banding F0 (kontrol) vs F3 (3% ekstrak ciplukan) pada alpukat mentega.' },
-            { id: 8, name: 'Toko Buah SUNRISE FRUIT', loc: 'Merjosari, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Mangga', 'Jambu', 'Stroberi'], lat: -7.9360, lng: 112.5910, eval: 'Penekanan bercak jamur pada stroberi dan jambu biji meningkat signifikan dalam 5 hari pantau.' },
-            { id: 9, name: 'Grosir Buah Trunojoyo', loc: 'Jl. Trunojoyo, Klojen', district: 'Klojen', status: 'Prospective', fruits: ['Pisang', 'Pepaya'], lat: -7.9790, lng: 112.6334, eval: 'Potensi adopsi coating celup untuk stok buah segar dekat Stasiun Malang.' },
-            { id: 10, name: 'Ghafa Fruit Kedungkandang', loc: 'Bumiayu, Kedungkandang', district: 'Kedungkandang', status: 'Active', fruits: ['Mangga', 'Pepaya', 'Tomat'], lat: -8.0150, lng: 112.6390, eval: 'Pencatatan susut bobot rutin menunjukkan penghematan limbah buah hingga 18% per minggu.' },
-            { id: 11, name: 'Sentra Buah Pasar Dinoyo', loc: 'Jl. MT Haryono, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Pisang', 'Tomat', 'Jambu'], lat: -7.9432, lng: 112.6085, eval: 'Mitra uji lapangan aktif bersama pedagang buah segar kawasan Dinoyo Malang.' },
-            { id: 12, name: 'Kios Buah Sawojajar Segar', loc: 'Jl. Danau Bratan, Kedungkandang', district: 'Kedungkandang', status: 'Onboarding', fruits: ['Alpukat', 'Mangga', 'Stroberi'], lat: -7.9758, lng: 112.6602, eval: 'Tahap pelatihan pemindaian kesegaran menggunakan Live Fresh-Check AI.' }
+            { id: 1, role: 'Petani Sayur', name: 'Kelompok Tani Sayur Organik Tlogomas', loc: 'Kel. Tlogomas, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Tomat', 'Cabai Merah', 'Brokoli', 'Selada'], lat: -7.9285, lng: 112.5980, eval: 'Petani hortikultura Tlogomas mengaplikasikan spray PHYSCAL-BIO F3 pascapanen untuk menekan susut bobot tomat & cabai merah hingga ±38%.' },
+            { id: 2, role: 'Petani Sayur', name: 'Kebun Tani Sayur Hijau Tasikmadu', loc: 'Kel. Tasikmadu, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Paprika', 'Tomat', 'Timun', 'Brokoli'], lat: -7.9185, lng: 112.6225, eval: 'Budidaya greenhouse paprika dan timun jepang; pelapisan edible coating menjaga kerenyahan kulit selama distribusi.' },
+            { id: 3, role: 'Petani Sayur & Buah', name: 'Gapoktan Hortikultura Bumiayu', loc: 'Kel. Bumiayu, Kedungkandang', district: 'Kedungkandang', status: 'Active', fruits: ['Cabai Merah', 'Terong', 'Pepaya', 'Pisang'], lat: -8.0165, lng: 112.6410, eval: 'Kelompok tani terpadu komoditas sayur dan buah yang menguji metode dipping larutan pati singkong–selulosa.' },
+            { id: 4, role: 'Petani Sayur', name: 'Kelompok Tani Subur Makmur Merjosari', loc: 'Kel. Merjosari, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Tomat', 'Timun', 'Terong', 'Selada'], lat: -7.9395, lng: 112.5895, eval: 'Aktif mencatat susut bobot harian panen tomat dan timun pada platform PHYSCAL-CHECK.' },
+            { id: 5, role: 'Petani Sayur & Buah', name: 'Kebun Tani Agro Arjowinangun', loc: 'Kel. Arjowinangun, Kedungkandang', district: 'Kedungkandang', status: 'Onboarding', fruits: ['Cabai Merah', 'Tomat', 'Mangga', 'Jambu'], lat: -8.0260, lng: 112.6345, eval: 'Tahap pendampingan kalibrasi dosis coating untuk hasil panen cabai merah dan jambu biji.' },
+            { id: 6, role: 'Petani Sayur', name: 'Lahan Tani Sayur Segar Pandanwangi', loc: 'Kel. Pandanwangi, Blimbing', district: 'Blimbing', status: 'Active', fruits: ['Brokoli', 'Selada', 'Tomat'], lat: -7.9340, lng: 112.6565, eval: 'Penggunaan PHYSCAL-BIO menghambat penguningan kuntum brokoli dan menjaga kesegaran daun selada.' },
+            { id: 7, role: 'Petani Sayur & Buah', name: 'Kelompok Tani Tunas Jaya Mulyorejo', loc: 'Kel. Mulyorejo, Sukun', district: 'Sukun', status: 'Onboarding', fruits: ['Paprika', 'Cabai Merah', 'Alpukat', 'Pisang'], lat: -7.9885, lng: 112.5955, eval: 'Uji coba pelapisan ekstrak kelopak ciplukan 3% pada komoditas alpukat mentega dan paprika.' },
+            { id: 8, role: 'Petani Sayur', name: 'Sentra Petani Sayur Pasar Gadang', loc: 'Jl. Kolonel Sugiono, Sukun', district: 'Sukun', status: 'Prospective', fruits: ['Cabai Merah', 'Tomat', 'Timun', 'Terong'], lat: -8.0065, lng: 112.6310, eval: 'Titik kumpul petani sayur Malang Selatan untuk potensi adopsi coating skala pascapanen.' },
+            { id: 9, role: 'Petani Sayur & Buah', name: 'Kebun Tani Urban Farming Bareng', loc: 'Kel. Bareng, Klojen', district: 'Klojen', status: 'Active', fruits: ['Tomat', 'Selada', 'Stroberi'], lat: -7.9775, lng: 112.6155, eval: 'Urban farming komoditas tomat ceri, selada hidroponik, dan stroberi dengan pemantauan Live Fresh-Check AI.' },
+            { id: 10, role: 'Mitra Buah', name: 'Lai Lai Market', loc: 'Jl. Arjuno No. 36, Klojen', district: 'Klojen', status: 'Active', fruits: ['Mangga', 'Pisang', 'Alpukat', 'Stroberi'], lat: -7.9739, lng: 112.6214, eval: 'Uji pelapisan PHYSCAL-BIO F3 pada pisang & stroberi pajangan menunjukkan penurunan susut bobot ±40% pada hari ke-4.' },
+            { id: 11, role: 'Mitra Buah', name: 'Grosir Buah Kalpataru Fresh', loc: 'Jl. Kalpataru, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Mangga', 'Pepaya', 'Pisang'], lat: -7.9463, lng: 112.6267, eval: 'Aktif menggunakan PHYSCAL-CHECK untuk mencatat mutu harian stok mangga arumanis dan pepaya.' },
+            { id: 12, role: 'Mitra Buah', name: 'Home Fruits Malang', loc: 'Griya Shanta, Lowokwaru', district: 'Lowokwaru', status: 'Onboarding', fruits: ['Alpukat', 'Stroberi', 'Mangga'], lat: -7.9421, lng: 112.6178, eval: 'Tahap kalibrasi botol spray 100 mL untuk buah kemasan ritel.' },
+            { id: 13, role: 'Mitra Buah', name: 'BUAH MALANG Blimbing', loc: 'Jl. Teluk Cendrawasih, Blimbing', district: 'Blimbing', status: 'Prospective', fruits: ['Pisang', 'Jambu'], lat: -7.9385, lng: 112.6450, eval: 'Calon mitra distribusi grosir kawasan Blimbing dengan volume pisang cavendish tinggi.' },
+            { id: 14, role: 'Mitra Buah', name: 'UD. Fresh Fruit Tlogomas', loc: 'Jl. Raya Tlogomas, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Mangga', 'Pisang', 'Alpukat'], lat: -7.9304, lng: 112.5952, eval: 'Implementasi metode dipping larutan pati singkong–selulosa pada pengiriman antarkecamatan.' },
+            { id: 15, role: 'Mitra Buah', name: 'Parcel Buah MKfreshfruit', loc: 'Tanjungrejo, Sukun', district: 'Sukun', status: 'Active', fruits: ['Pisang', 'Pepaya', 'Mangga'], lat: -7.9945, lng: 112.6160, eval: 'Menggunakan PHYSCAL-BIO agar buah parsel tetap mengilap dan segar selama pengiriman.' },
+            { id: 16, role: 'Mitra Buah', name: 'Toko Buah SUNRISE FRUIT', loc: 'Merjosari, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Mangga', 'Jambu', 'Stroberi'], lat: -7.9360, lng: 112.5910, eval: 'Penekanan bercak jamur pada stroberi dan jambu biji meningkat signifikan dalam 5 hari pantau.' },
+            { id: 17, role: 'Mitra Buah', name: 'Sentra Buah Pasar Dinoyo', loc: 'Jl. MT Haryono, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Pisang', 'Jambu', 'Pepaya'], lat: -7.9432, lng: 112.6085, eval: 'Mitra uji lapangan aktif bersama pedagang buah segar kawasan Dinoyo Malang.' },
+            { id: 18, role: 'Mitra Buah', name: 'Kios Buah Sawojajar Segar', loc: 'Jl. Danau Bratan, Kedungkandang', district: 'Kedungkandang', status: 'Onboarding', fruits: ['Alpukat', 'Mangga', 'Stroberi'], lat: -7.9758, lng: 112.6602, eval: 'Tahap pelatihan pemindaian kesegaran menggunakan Live Fresh-Check AI.' }
         ];
 
         let map = null;
         let mapMarkers = [];
         let activeMitraId = null;
+        let malangBoundaryLayer = null;
+        let malangBoundaryVisible = true;
+        let currentBaseLayer = null;
+
+        const baseLayersConfig = {
+            osm: {
+                url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+                attr: '&copy; OpenStreetMap contributors | PHYSCAL-BIO Malang'
+            },
+            clean: {
+                url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+                attr: '&copy; OpenStreetMap &copy; CARTO | PHYSCAL-BIO Malang'
+            },
+            satellite: {
+                url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                attr: '&copy; Esri World Imagery | PHYSCAL-BIO Malang'
+            }
+        };
+
+        // Poligon anatomis batas administrasi Kota Malang (5 Kecamatan: Lowokwaru, Blimbing, Klojen, Kedungkandang, Sukun)
+        const kotaMalangFallbackGeoJSON = {
+            "type": "Feature",
+            "properties": { "name": "Kota Malang" },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[
+                    [112.5920, -7.9315],
+                    [112.5965, -7.9210],
+                    [112.6040, -7.9125],
+                    [112.6175, -7.9080],
+                    [112.6310, -7.9115],
+                    [112.6445, -7.9145],
+                    [112.6565, -7.9215],
+                    [112.6615, -7.9345],
+                    [112.6635, -7.9495],
+                    [112.6715, -7.9655],
+                    [112.6865, -7.9785],
+                    [112.6880, -7.9895],
+                    [112.6775, -8.0020],
+                    [112.6685, -8.0165],
+                    [112.6585, -8.0335],
+                    [112.6485, -8.0465],
+                    [112.6365, -8.0430],
+                    [112.6255, -8.0365],
+                    [112.6135, -8.0315],
+                    [112.5995, -8.0235],
+                    [112.5895, -8.0135],
+                    [112.5890, -7.9975],
+                    [112.5915, -7.9815],
+                    [112.5955, -7.9655],
+                    [112.5960, -7.9485],
+                    [112.5920, -7.9315]
+                ]]
+            }
+        };
+
+        function applyMalangBoundaryGeoJSON(geoData, sourceLabel) {
+            if (!map) return;
+            if (malangBoundaryLayer) {
+                map.removeLayer(malangBoundaryLayer);
+            }
+            malangBoundaryLayer = L.geoJSON(geoData, {
+                style: {
+                    color: '#047857',
+                    weight: 2.5,
+                    opacity: 0.85,
+                    dashArray: '7, 6',
+                    fillColor: '#10b981',
+                    fillOpacity: 0.06
+                }
+            });
+            if (malangBoundaryVisible) {
+                malangBoundaryLayer.addTo(map);
+            }
+            const badge = document.getElementById('boundary-source-badge');
+            if (badge && sourceLabel) badge.textContent = sourceLabel;
+        }
+
+        async function loadOfficialKotaMalangBoundary() {
+            try {
+                const url = 'https://nominatim.openstreetmap.org/search?q=Kota+Malang,+Jawa+Timur,+Indonesia&format=geojson&polygon_geojson=1&limit=5';
+                const res = await fetch(url, { headers: { 'Accept-Language': 'id' } });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && Array.isArray(data.features)) {
+                    const kotaFeature = data.features.find(f =>
+                        f.properties &&
+                        f.properties.display_name &&
+                        f.properties.display_name.includes('Kota Malang') &&
+                        f.geometry &&
+                        (f.geometry.type === 'Polygon' || f.geometry.type === 'MultiPolygon')
+                    );
+                    if (kotaFeature) {
+                        applyMalangBoundaryGeoJSON(kotaFeature, 'Batas Administrasi Kota Malang (OSM)');
+                    }
+                }
+            } catch (e) {
+                // Tetap menggunakan poligon anatomis Kota Malang bawaan jika offline
+            }
+        }
+
+        function toggleMalangBoundary() {
+            malangBoundaryVisible = !malangBoundaryVisible;
+            const btn = document.getElementById('btn-toggle-boundary');
+            if (malangBoundaryLayer && map) {
+                if (malangBoundaryVisible) {
+                    malangBoundaryLayer.addTo(map);
+                    if (btn) {
+                        btn.innerHTML = '<i class="fa-solid fa-draw-polygon"></i> Batas Wilayah: ON';
+                        btn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs';
+                    }
+                } else {
+                    map.removeLayer(malangBoundaryLayer);
+                    if (btn) {
+                        btn.innerHTML = '<i class="fa-solid fa-draw-polygon"></i> Batas Wilayah: OFF';
+                        btn.className = 'bg-slate-200 hover:bg-slate-300 text-slate-700 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5';
+                    }
+                }
+            }
+        }
+
+        function changeMapBasemap(key) {
+            if (!map || !baseLayersConfig[key]) return;
+            if (currentBaseLayer) map.removeLayer(currentBaseLayer);
+            currentBaseLayer = L.tileLayer(baseLayersConfig[key].url, {
+                attribution: baseLayersConfig[key].attr,
+                maxZoom: 19
+            }).addTo(map);
+        }
 
         function renderMitraList() {
             if (!map) {
-                const malangBounds = L.latLngBounds(
-                    L.latLng(-8.0650, 112.5550),
-                    L.latLng(-7.8950, 112.7050)
-                );
-
+                // Bebas digeser (pan) & di-zoom tanpa kuncian maxBounds yang kaku
                 map = L.map('mitra-map-container', {
                     zoomControl: true,
-                    minZoom: 12,
-                    maxZoom: 18,
-                    maxBounds: malangBounds,
-                    maxBoundsViscosity: 0.85
-                }).setView([-7.9666, 112.6250], 12);
+                    minZoom: 4,
+                    maxZoom: 19,
+                    worldCopyJump: true
+                }).setView([-7.9720, 112.6330], 12);
 
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '&copy; OpenStreetMap contributors | PHYSCAL-BIO Kawasan Malang'
+                currentBaseLayer = L.tileLayer(baseLayersConfig.osm.url, {
+                    attribution: baseLayersConfig.osm.attr,
+                    maxZoom: 19
                 }).addTo(map);
 
-                // Batas area fokus visual Kawasan Malang
-                L.circle([-7.9666, 112.6280], {
-                    color: '#059669',
-                    fillColor: '#10b981',
-                    fillOpacity: 0.06,
-                    weight: 1.5,
-                    dashArray: '6, 6',
-                    radius: 6200
-                }).addTo(map);
+                // Pasang batas Kota Malang yang akurat (fallback langsung + sinkronisasi poligon resmi OSM)
+                applyMalangBoundaryGeoJSON(kotaMalangFallbackGeoJSON, 'Batas Administrasi Kota Malang');
+                loadOfficialKotaMalangBoundary();
             }
-            filterMitra();
+            filterMitra(false);
         }
 
         function resetMalangMapView() {
+            document.getElementById('filter-role').value = 'All';
             document.getElementById('filter-district').value = 'All';
             document.getElementById('filter-status').value = 'All';
             document.getElementById('filter-fruit').value = 'All';
-            filterMitra();
+            filterMitra(false);
+            if (map) {
+                map.flyTo([-7.9720, 112.6330], 12, { duration: 0.8 });
+            }
         }
 
-        function filterMitra() {
+        function getRoleBadgeHTML(role) {
+            if (role === 'Petani Sayur') {
+                return '<span class="bg-lime-100 text-lime-800 border border-lime-200 px-2 py-0.5 rounded-full text-[10px] font-bold">🌱 Petani Sayur</span>';
+            } else if (role === 'Petani Sayur & Buah') {
+                return '<span class="bg-teal-100 text-teal-800 border border-teal-200 px-2 py-0.5 rounded-full text-[10px] font-bold">🥬 Petani Sayur &amp; Buah</span>';
+            }
+            return '<span class="bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full text-[10px] font-bold">🍎 Mitra Buah</span>';
+        }
+
+        function filterMitra(shouldFitBounds = true) {
+            const fRole = document.getElementById('filter-role').value;
             const fDist = document.getElementById('filter-district').value;
             const fStatus = document.getElementById('filter-status').value;
             const fFruit = document.getElementById('filter-fruit').value;
@@ -2073,6 +2310,7 @@
             let count = 0;
 
             mitraDatabase.forEach(m => {
+                if (fRole !== 'All' && m.role !== fRole) return;
                 if (fDist !== 'All' && m.district !== fDist) return;
                 if (fStatus !== 'All' && m.status !== fStatus) return;
                 if (fFruit !== 'All' && !m.fruits.includes(fFruit)) return;
@@ -2088,29 +2326,31 @@
 
                 const marker = L.marker([m.lat, m.lng], { icon: customIcon }).addTo(map);
                 marker.bindPopup(`
-                    <div class="font-sans text-sm p-1 min-w-[180px]">
-                        <strong class="block text-slate-800">${m.name}</strong>
-                        <span class="text-xs text-slate-500 block">${m.loc}</span>
-                        <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Kec. ${m.district}, Malang</span>
-                        <button onclick="openMitraDetail(${m.id})" class="mt-2.5 text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg w-full transition">Lihat Detail Mitra</button>
+                    <div class="font-sans text-sm p-1 min-w-[195px]">
+                        <div class="mb-1">${getRoleBadgeHTML(m.role)}</div>
+                        <strong class="block text-slate-800 leading-snug">${m.name}</strong>
+                        <span class="text-xs text-slate-500 block mt-0.5">${m.loc} (Kec. ${m.district})</span>
+                        <span class="text-[10px] text-physcal-700 font-semibold block mt-1">Komoditas: ${m.fruits.join(', ')}</span>
+                        <button onclick="openMitraDetail(${m.id})" class="mt-2.5 text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg w-full transition">Lihat Detail</button>
                     </div>
                 `);
                 mapMarkers.push({ id: m.id, layer: marker });
                 bounds.extend([m.lat, m.lng]);
 
                 let statusBadge = '';
-                if (m.status === 'Active') statusBadge = '<span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-[10px] font-bold uppercase"><i class="fa-solid fa-circle-check"></i> Active</span>';
-                else if (m.status === 'Onboarding') statusBadge = '<span class="bg-amber-100 text-amber-700 px-2 py-1 rounded text-[10px] font-bold uppercase"><i class="fa-solid fa-spinner"></i> Onboard</span>';
-                else statusBadge = '<span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-[10px] font-bold uppercase"><i class="fa-regular fa-circle"></i> Prospect</span>';
+                if (m.status === 'Active') statusBadge = '<span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-[10px] font-bold uppercase flex-shrink-0"><i class="fa-solid fa-circle-check"></i> Active</span>';
+                else if (m.status === 'Onboarding') statusBadge = '<span class="bg-amber-100 text-amber-700 px-2 py-1 rounded text-[10px] font-bold uppercase flex-shrink-0"><i class="fa-solid fa-spinner"></i> Onboard</span>';
+                else statusBadge = '<span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-[10px] font-bold uppercase flex-shrink-0"><i class="fa-regular fa-circle"></i> Prospect</span>';
 
                 const fruitBadges = m.fruits.map(f => `<span class="bg-emerald-50/70 text-physcal-800 border border-emerald-200/70 px-1.5 py-0.5 rounded text-[10px] font-medium">${f}</span>`).join('');
 
                 grid.innerHTML += `
                     <div class="bg-white border border-emerald-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-physcal-300 transition flex flex-col">
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h4 class="font-bold text-slate-800 text-sm leading-tight">${m.name}</h4>
+                        <div class="flex justify-between items-center gap-2 mb-2">
+                            ${getRoleBadgeHTML(m.role)}
                             ${statusBadge}
                         </div>
+                        <h4 class="font-bold text-slate-800 text-sm leading-tight mb-1.5">${m.name}</h4>
                         <p class="text-[11px] text-slate-500 flex items-start gap-1.5 mb-3"><i class="fa-solid fa-location-dot mt-0.5 text-physcal-600"></i> ${m.loc} (Kec. ${m.district})</p>
                         <div class="flex flex-wrap gap-1 mb-4">${fruitBadges}</div>
                         <div class="mt-auto grid grid-cols-2 gap-2">
@@ -2125,9 +2365,9 @@
             });
 
             if (count === 0) {
-                grid.innerHTML = '<div class="col-span-full py-10 text-center text-slate-400 text-sm border-2 border-dashed border-emerald-200 rounded-2xl">Tidak ada mitra kawasan Malang yang sesuai filter.</div>';
-            } else if (map && mapMarkers.length > 0) {
-                map.fitBounds(bounds, { padding: [35, 35], maxZoom: 14 });
+                grid.innerHTML = '<div class="col-span-full py-10 text-center text-slate-400 text-sm border-2 border-dashed border-emerald-200 rounded-2xl">Tidak ada petani sayur atau mitra buah yang sesuai filter.</div>';
+            } else if (shouldFitBounds && map && mapMarkers.length > 0) {
+                map.flyToBounds(bounds, { padding: [45, 45], maxZoom: 14, duration: 0.7 });
             }
         }
 
@@ -2144,6 +2384,8 @@
             const m = mitraDatabase.find(x => x.id === id);
             if (!m) return;
             activeMitraId = id;
+            const roleEl = document.getElementById('md-role');
+            if (roleEl) roleEl.innerHTML = getRoleBadgeHTML(m.role);
             document.getElementById('md-name').innerText = m.name;
             document.getElementById('md-loc').innerText = `${m.loc}, Kec. ${m.district}, Kota Malang`;
             document.getElementById('md-eval').innerText = m.eval;
