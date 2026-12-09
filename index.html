@@ -1,1 +1,2254 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>PHYSCAL-BIO: Pengembangan Active Edible Coating Berbasis Matriks Pati Singkong yang Diperkuat Selulosa Batang Pisang dan Diperkaya Bioaktif Kelopak Ciplukan (Physalis angulata) Terintegrasi PHYSCAL-CHECK Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        physcal: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        ciplukan: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS for Interactive Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, .font-heading { font-family: 'Poppins', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #ecfdf5; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #6ee7b7; border-radius: 3px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #10b981; }
+
+        .typing-dot { animation: typing 1.4s infinite ease-in-out both; }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Dark Mode Support */
+        html.dark body { background-color: #022c22; color: #ecfdf5; }
+        html.dark header,
+        html.dark aside,
+        html.dark .bg-white { background-color: #064e3b !important; color: #ecfdf5; border-color: #065f46 !important; }
+        html.dark main { background-color: #022c22 !important; }
+        html.dark .text-slate-800,
+        html.dark .text-slate-700 { color: #ecfdf5 !important; }
+        html.dark .text-slate-600,
+        html.dark .text-slate-500 { color: #a7f3d0 !important; }
+        html.dark .bg-slate-50,
+        html.dark .bg-emerald-50\/30,
+        html.dark .bg-emerald-50\/40,
+        html.dark .bg-emerald-50\/50 { background-color: #04392c !important; }
+        html.dark input,
+        html.dark select,
+        html.dark textarea { background-color: #022c22 !important; color: #ecfdf5 !important; border-color: #047857 !important; }
+    </style>
+</head>
+<body class="bg-emerald-50/30 text-slate-800 h-full flex flex-col overflow-hidden selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- HEADER NAVIGATION -->
+    <header class="bg-white border-b border-emerald-100 shadow-xs z-30 flex-shrink-0">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-emerald-100 p-2.5 rounded-2xl border border-emerald-200 flex items-center justify-center">
+                    <i class="fa-solid fa-leaf text-physcal-600 text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-heading text-lg font-bold tracking-wide flex items-center gap-2 text-slate-800">
+                        PHYSCAL-BIO<span class="text-xs bg-physcal-600 text-white px-2 py-0.5 rounded-full font-sans font-semibold">CHECK v4.0</span>
+                    </h1>
+                    <p class="text-xs text-slate-500 hidden sm:block font-medium">Active Edible Coating & Smart Freshness Monitoring</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2.5">
+                <div onclick="switchTab('rescue')" class="cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-physcal-700 transition px-3 py-1.5 rounded-full border border-emerald-200 flex items-center space-x-2 text-xs font-bold">
+                    <i class="fa-solid fa-seedling"></i>
+                    <span id="headerPoints">420 Pts</span>
+                </div>
+                <button onclick="toggleTheme()" id="themeToggleBtn" title="Ubah Tema Gelap/Terang" class="p-2 rounded-xl bg-emerald-50/70 hover:bg-emerald-100 text-physcal-700 border border-emerald-200 transition">
+                    <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                </button>
+                <button onclick="showModal({title:'Notifikasi PHYSCAL-CHECK', desc:'Sistem pemantauan aktif. Formulasi PHYSCAL-BIO (3.0% Ekstrak Kelopak Ciplukan) siap diuji pada sampel buah Anda.'})" class="p-2 rounded-xl bg-emerald-50/70 hover:bg-emerald-100 text-physcal-700 border border-emerald-200 transition relative">
+                    <i class="fa-solid fa-bell text-sm"></i>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-physcal-600 rounded-full animate-ping"></span>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-physcal-600 rounded-full"></span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-physcal-700 border border-emerald-200 transition">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden relative">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside id="sidebar" class="w-64 bg-white border-r border-emerald-100 flex flex-col transition-all duration-300 z-40 absolute md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
+            <div class="p-4 border-b border-emerald-100 flex items-center justify-between md:hidden">
+                <span class="text-xs font-bold uppercase tracking-wider text-physcal-700">Navigasi Modul</span>
+                <button onclick="toggleMobileMenu()" class="text-slate-400 hover:text-slate-600 bg-emerald-50 p-2 rounded-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-1.5 text-sm pb-[calc(3rem+env(safe-area-inset-bottom))]">
+                <div class="text-[10px] font-bold text-slate-400 px-3 py-2 uppercase tracking-wider">Main Modules</div>
+                <button onclick="switchTab('dashboard')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-semibold bg-emerald-50 text-physcal-800 transition active" data-tab="dashboard">
+                    <i class="fa-solid fa-border-all w-5 text-center text-physcal-600"></i><span>Overview Utama</span>
+                </button>
+                <button onclick="switchTab('physcalcheck')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="physcalcheck">
+                    <i class="fa-solid fa-chart-line w-5 text-center text-physcal-600"></i><span>PHYSCAL-CHECK Log</span>
+                </button>
+                <button onclick="switchTab('inventory')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="inventory">
+                    <i class="fa-solid fa-boxes-stacked w-5 text-center text-amber-500"></i><span>Inventory (FIFO)</span>
+                </button>
+                <button onclick="switchTab('freshcheck')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="freshcheck">
+                    <i class="fa-solid fa-camera-retro w-5 text-center text-teal-600"></i><span>Live Fresh-Check AI</span>
+                </button>
+                <button onclick="switchTab('indicator')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="indicator">
+                    <i class="fa-solid fa-shield-halved w-5 text-center text-emerald-500"></i><span>Zona Mutu & Bioaktif</span>
+                </button>
+                <button onclick="switchTab('lab')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="lab">
+                    <i class="fa-solid fa-spray-can w-5 text-center text-physcal-600"></i><span>Kalkulator Coating</span>
+                </button>
+                <button onclick="switchTab('rescue')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="rescue">
+                    <i class="fa-solid fa-recycle w-5 text-center text-lime-600"></i><span>Food Rescue Engine</span>
+                </button>
+
+                <div class="text-[10px] font-bold text-slate-400 px-3 pt-4 pb-2 uppercase tracking-wider mt-2 border-t border-emerald-100">Ekosistem PHYSCAL-BIO</div>
+                <button onclick="switchTab('aichat')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="aichat">
+                    <i class="fa-solid fa-robot w-5 text-center text-teal-600"></i><span>PHYSCAL AI</span>
+                </button>
+                <button onclick="switchTab('fruitprofile')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="fruitprofile">
+                    <i class="fa-solid fa-apple-whole w-5 text-center text-emerald-600"></i><span>Fruit Profile</span>
+                </button>
+                <button onclick="switchTab('mitra')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="mitra">
+                    <i class="fa-solid fa-map-location-dot w-5 text-center text-physcal-600"></i><span>Mitra Malang (Map)</span>
+                </button>
+                <button onclick="switchTab('store')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="store">
+                    <i class="fa-solid fa-store w-5 text-center text-teal-600"></i><span>PHYSCAL Store</span>
+                </button>
+
+                <div class="text-[10px] font-bold text-slate-400 px-3 pt-4 pb-2 uppercase tracking-wider mt-2 border-t border-emerald-100">Layanan</div>
+                <button onclick="switchTab('feedback')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="feedback">
+                    <i class="fa-solid fa-star w-5 text-center text-amber-400"></i><span>Feedback</span>
+                </button>
+                <button onclick="switchTab('contact')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-emerald-50/70 hover:text-physcal-800 transition" data-tab="contact">
+                    <i class="fa-solid fa-headset w-5 text-center text-slate-500"></i><span>Contact & Support</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 bg-emerald-50/30 overflow-y-auto custom-scrollbar p-4 md:p-6 lg:p-8 relative w-full" id="main-content">
+            <div class="max-w-6xl mx-auto space-y-6 lg:space-y-8 w-full pb-[calc(3.5rem+env(safe-area-inset-bottom))]">
+
+                <!-- ==================== TAB: OVERVIEW UTAMA ==================== -->
+                <div id="tab-dash-dashboard" class="tab-content block space-y-6 lg:space-y-8">
+                    <!-- Hero Banner -->
+                    <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-emerald-200/80 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+                        <div class="absolute -right-20 -top-20 w-72 h-72 bg-emerald-100/70 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-teal-50 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="relative z-10 flex-1 space-y-4">
+                            <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-[10px] font-bold px-3 py-1.5 rounded-full border border-emerald-200 uppercase tracking-widest text-physcal-800">
+                                <i class="fa-solid fa-leaf"></i> Active Edible Coating & PHYSCAL-CHECK Platform
+                            </span>
+
+                            <h2 class="text-2xl md:text-4xl font-bold font-heading leading-tight text-physcal-700">
+                                PHYSCAL-BIO: Pengembangan Active Edible Coating Berbasis Matriks Pati Singkong yang Diperkuat Selulosa Batang Pisang dan Diperkaya Bioaktif Kelopak Ciplukan (<em>Physalis angulata</em>)
+                            </h2>
+
+                            <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                                Inovasi pelapis pangan aktif ramah lingkungan yang memadukan matriks biopolimer <strong>pati singkong</strong>, penguat mekanis <strong>selulosa batang pisang</strong>, dan senyawa bioaktif antioksidan–antimikroba <strong>kelopak ciplukan (<em>Physalis angulata</em>)</strong>, terintegrasi <strong>PHYSCAL-CHECK Platform</strong> untuk pemantauan kesegaran visual, evaluasi susut bobot, dan pencegahan <em>food waste</em>.
+                            </p>
+                            <div class="flex flex-wrap gap-3 pt-3">
+                                <button onclick="switchTab('freshcheck')" class="bg-physcal-600 hover:bg-physcal-700 text-white px-6 py-3 rounded-xl font-semibold text-sm transition shadow-lg shadow-emerald-900/20 flex items-center gap-2">
+                                    <i class="fa-solid fa-camera"></i> Mulai Live Fresh-Check
+                                </button>
+                                <button onclick="switchTab('physcalcheck')" class="bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 rounded-xl font-semibold text-sm transition shadow-md flex items-center gap-2">
+                                    <i class="fa-solid fa-chart-line"></i> Input Data PHYSCAL-CHECK
+                                </button>
+                                <button onclick="switchTab('mitra')" class="bg-white hover:bg-emerald-50 text-physcal-700 border border-emerald-200 shadow-sm px-5 py-3 rounded-xl font-semibold text-sm transition flex items-center gap-2">
+                                    <i class="fa-solid fa-map-location-dot text-physcal-600"></i> Peta Mitra Malang
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Product Image Area -->
+                        <div class="relative z-10 w-full lg:w-2/5 flex flex-col items-center justify-center p-2 mt-4 lg:mt-0">
+                            <img src="produk.png" onerror="this.src='https://placehold.co/420x420/ecfdf5/059669?text=Produk+PHYSCAL-BIO'" alt="Produk PHYSCAL-BIO" class="w-full h-auto max-h-[300px] md:max-h-[380px] object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-700 relative z-20">
+                        </div>
+                    </div>
+
+                    <!-- Core Metrics Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-center transition hover:shadow-md">
+                            <span class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Status Kamera AI</span>
+                            <div class="flex items-baseline gap-2"><span class="text-lg font-heading font-bold text-physcal-600 flex items-center gap-1.5"><i class="fa-solid fa-circle text-[10px] animate-pulse"></i> Standby</span></div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-center transition hover:shadow-md">
+                            <span class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Penekanan Susut</span>
+                            <div class="flex items-baseline gap-2"><span id="overviewEffStat" class="text-2xl font-heading font-bold text-teal-600">±42.5%</span></div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-center transition hover:shadow-md">
+                            <span class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Waste Dicegah</span>
+                            <div class="flex items-baseline gap-2"><span id="statSavedKg" class="text-2xl font-heading font-bold text-slate-800">4.2 kg</span></div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-center transition hover:shadow-md">
+                            <span class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Mitra Malang</span>
+                            <div class="flex items-baseline gap-2"><span class="text-2xl font-heading font-bold text-physcal-600">12</span><span class="text-xs font-medium text-slate-500">Titik Aktif</span></div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Pilar Komposisi PHYSCAL-BIO -->
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-emerald-100 space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-100 pb-4">
+                            <div>
+                                <h3 class="text-xl font-bold font-heading text-slate-800 flex items-center gap-2">
+                                    <i class="fa-solid fa-flask-vial text-physcal-600"></i> Komposisi & Pilar Utama PHYSCAL-BIO
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Sinergi biopolimer lokal limbah agroindustri dan pemantauan mutu digital.</p>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-physcal-700 px-3 py-1 rounded-full border border-emerald-200 w-fit">100% Biodegradable & Food-Grade</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-100 flex flex-col justify-between hover:border-physcal-400 transition">
+                                <div>
+                                    <div class="w-10 h-10 rounded-xl bg-physcal-600 text-white flex items-center justify-center mb-3 shadow-sm"><i class="fa-solid fa-layer-group"></i></div>
+                                    <h4 class="font-bold text-slate-800 mb-1.5">Matriks Pati Singkong</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Biopolimer utama pembentuk film bening semi-permeabel untuk menahan transpirasi air dan menekan laju respirasi buah.</p>
+                                </div>
+                                <span class="text-[11px] font-bold text-physcal-700 mt-4 pt-2.5 border-t border-emerald-100">Matriks Dasar</span>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-teal-50/50 border border-teal-100 flex flex-col justify-between hover:border-teal-400 transition">
+                                <div>
+                                    <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center mb-3 shadow-sm"><i class="fa-solid fa-shield"></i></div>
+                                    <h4 class="font-bold text-slate-800 mb-1.5">Selulosa Batang Pisang</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Penguat mekanis (<em>reinforcement</em>) untuk meningkatkan kuat tarik, elastisitas lapisan, dan ketahanan barrier uap air.</p>
+                                </div>
+                                <span class="text-[11px] font-bold text-teal-700 mt-4 pt-2.5 border-t border-teal-100">Penguat Mekanis</span>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200/70 flex flex-col justify-between hover:border-amber-400 transition">
+                                <div>
+                                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center mb-3 shadow-sm"><i class="fa-solid fa-sparkles"></i></div>
+                                    <h4 class="font-bold text-slate-800 mb-1.5">Bioaktif Kelopak Ciplukan</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Ekstrak <em>Physalis angulata</em> kaya flavonoid, polifenol, dan fisalin sebagai agen antioksidan & antimikroba alami.</p>
+                                </div>
+                                <span class="text-[11px] font-bold text-amber-700 mt-4 pt-2.5 border-t border-amber-200/70">Agen Bioaktif</span>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-900 to-teal-900 text-white flex flex-col justify-between shadow-md">
+                                <div>
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center mb-3 shadow-sm"><i class="fa-solid fa-microchip"></i></div>
+                                    <h4 class="font-bold text-white mb-1.5">PHYSCAL-CHECK</h4>
+                                    <p class="text-xs text-emerald-100/90 leading-relaxed">Integrasi pemindaian kamera kesegaran, pencatatan kurva susut bobot, kalkulator dosis, dan jaringan mitra Malang.</p>
+                                </div>
+                                <span class="text-[11px] font-bold text-emerald-300 mt-4 pt-2.5 border-t border-emerald-700/80">Platform Digital</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proses Pembuatan Image Section -->
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-emerald-100 space-y-4">
+                        <h3 class="text-xl font-bold font-heading text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-gears text-physcal-600"></i> Proses Pembuatan PHYSCAL-BIO
+                        </h3>
+                        <div class="w-full rounded-2xl overflow-hidden border border-emerald-100 bg-emerald-50/40 p-2 flex justify-center items-center">
+                            <img src="proses pembuatan.png" onerror="this.src='https://placehold.co/1200x600/ecfdf5/059669?text=Diagram+Proses+Pembuatan+PHYSCAL-BIO'" alt="Proses Pembuatan PHYSCAL-BIO" class="w-full h-auto object-contain max-h-[800px] rounded-xl">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB: PHYSCAL-CHECK LOG & KURVA ==================== -->
+                <div id="tab-dash-physcalcheck" class="tab-content hidden space-y-6">
+                    <div class="bg-white rounded-3xl shadow-sm border border-emerald-200 overflow-hidden">
+                        <div class="bg-gradient-to-r from-physcal-800 to-teal-700 p-6 md:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/30 border border-emerald-400/40 text-[10px] font-bold uppercase tracking-wider mb-2">Pencatatan & Evaluasi Mutu Berkala</span>
+                                <h2 class="text-2xl md:text-3xl font-bold font-heading">PHYSCAL-CHECK Dashboard</h2>
+                                <p class="text-emerald-100 text-xs md:text-sm mt-1">Catat susut bobot, warna, tekstur, dan kondisi permukaan buah antara perlakuan Kontrol (F0) dan Formulasi PHYSCAL-BIO.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="loadSamplePhyscalData()" class="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-emerald-950 text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-database"></i> Muat Data Contoh
+                                </button>
+                                <button type="button" onclick="clearPhyscalRecords()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-trash-can"></i> Reset Log
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Stat Bar -->
+                        <div class="grid grid-cols-2 lg:grid-cols-4 border-b border-emerald-100 bg-emerald-50/40">
+                            <div class="p-4 md:p-5 border-r border-b lg:border-b-0 border-emerald-100">
+                                <span class="text-[11px] font-bold text-slate-500 uppercase">Total Pengamatan</span>
+                                <div class="text-2xl font-heading font-bold text-slate-800 mt-1" id="pc-stat-total">0</div>
+                                <span class="text-[11px] text-physcal-600">Catatan tersimpan</span>
+                            </div>
+                            <div class="p-4 md:p-5 lg:border-r border-b lg:border-b-0 border-emerald-100">
+                                <span class="text-[11px] font-bold text-slate-500 uppercase">Susut PHYSCAL-BIO</span>
+                                <div class="text-2xl font-heading font-bold text-physcal-700 mt-1" id="pc-stat-treated">0.0%</div>
+                                <span class="text-[11px] text-slate-500">Rata-rata perlakuan</span>
+                            </div>
+                            <div class="p-4 md:p-5 border-r border-emerald-100">
+                                <span class="text-[11px] font-bold text-slate-500 uppercase">Susut Kontrol (F0)</span>
+                                <div class="text-2xl font-heading font-bold text-rose-600 mt-1" id="pc-stat-control">0.0%</div>
+                                <span class="text-[11px] text-slate-500">Tanpa edible coating</span>
+                            </div>
+                            <div class="p-4 md:p-5">
+                                <span class="text-[11px] font-bold text-slate-500 uppercase">Efektivitas Penekanan</span>
+                                <div class="text-2xl font-heading font-bold text-teal-600 mt-1" id="pc-stat-eff">-</div>
+                                <span class="text-[11px] text-slate-500">Pengurangan susut</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <!-- Form Input -->
+                            <div class="lg:col-span-5 p-6 border-b lg:border-b-0 lg:border-r border-emerald-100 bg-slate-50/50">
+                                <h3 class="text-base font-bold font-heading text-slate-800 mb-1 flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-plus text-physcal-600"></i> Input Pengamatan Mutu
+                                </h3>
+                                <p class="text-xs text-slate-500 mb-4">Masukkan hasil penimbangan bobot & skor organoleptik berkala.</p>
+
+                                <form id="pc-monitoring-form" onsubmit="savePhyscalRecord(event)" class="space-y-3.5">
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Komoditas Buah</label>
+                                            <select id="pc-fruit-type" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:ring-2 focus:ring-physcal-500 outline-none">
+                                                <option value="Pisang Cavendish">Pisang Cavendish</option>
+                                                <option value="Mangga Arumanis">Mangga Arumanis</option>
+                                                <option value="Tomat Segar">Tomat Segar</option>
+                                                <option value="Stroberi">Stroberi</option>
+                                                <option value="Pepaya California">Pepaya California</option>
+                                                <option value="Alpukat Mentega">Alpukat Mentega</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Hari ke-</label>
+                                            <input type="number" id="pc-storage-day" min="0" max="60" value="0" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:ring-2 focus:ring-physcal-500 outline-none">
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Perlakuan Formulasi Coating</label>
+                                        <select id="pc-formulation" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:ring-2 focus:ring-physcal-500 outline-none">
+                                            <option value="F0 - Kontrol (Tanpa Coating)">F0 - Kontrol (Tanpa Coating)</option>
+                                            <option value="F1 - Pati Singkong + Selulosa (0% Ekstrak)">F1 - Pati Singkong + Selulosa (0% Ekstrak)</option>
+                                            <option value="F2 - PHYSCAL-BIO (1.5% Ekstrak Ciplukan)">F2 - PHYSCAL-BIO (1.5% Ekstrak Ciplukan)</option>
+                                            <option value="F3 - PHYSCAL-BIO Optimal (3.0% Ekstrak Ciplukan)" selected>F3 - PHYSCAL-BIO Optimal (3.0% Ekstrak Ciplukan)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2.5">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-physcal-900">Susut Bobot (%)</span>
+                                            <span id="pc-loss-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-physcal-600 text-white">Susut: 0.00%</span>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-3">
+                                            <div>
+                                                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Bobot Awal H-0 (g)</label>
+                                                <input type="number" step="0.01" id="pc-init-weight" value="150.0" required oninput="calculateWeightLoss()" class="w-full rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-physcal-500 outline-none">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Bobot Hari Ini (g)</label>
+                                                <input type="number" step="0.01" id="pc-curr-weight" value="150.0" required oninput="calculateWeightLoss()" class="w-full rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-physcal-500 outline-none">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Skor Warna (1-5)</label>
+                                            <select id="pc-color-score" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs outline-none">
+                                                <option value="5" selected>5 - Sangat Cerah/Segar</option>
+                                                <option value="4">4 - Cerah/Baik</option>
+                                                <option value="3">3 - Mulai Matang</option>
+                                                <option value="2">2 - Kusam/Bercak</option>
+                                                <option value="1">1 - Gelap/Browning</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tekstur (1-5)</label>
+                                            <select id="pc-texture-score" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs outline-none">
+                                                <option value="5" selected>5 - Sangat Padat</option>
+                                                <option value="4">4 - Keras/Elastis</option>
+                                                <option value="3">3 - Agak Lunak</option>
+                                                <option value="2">2 - Lunak/Berkerut</option>
+                                                <option value="1">1 - Sangat Lembek</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kondisi Permukaan Coating</label>
+                                        <select id="pc-surface" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs outline-none">
+                                            <option value="Mulus, Lapisan Coating Merata, Bebas Jamur" selected>Mulus, Lapisan Coating Merata, Bebas Jamur</option>
+                                            <option value="Sedikit Keriput, Bebas Pertumbuhan Kapang">Sedikit Keriput, Bebas Pertumbuhan Kapang</option>
+                                            <option value="Mulai Muncul Bercak / Lesi Ringan">Mulai Muncul Bercak / Lesi Ringan</option>
+                                            <option value="Terdapat Miselium Jamur / Pembusukan Awal">Terdapat Miselium Jamur / Pembusukan Awal</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Lingkungan (Opsional)</label>
+                                        <input type="text" id="pc-notes" placeholder="Misal: Suhu ruang Malang 24°C, RH 72%" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-physcal-500">
+                                    </div>
+
+                                    <button type="submit" class="w-full py-3 rounded-xl bg-physcal-600 hover:bg-physcal-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-floppy-disk"></i> Simpan ke Log PHYSCAL-CHECK
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Chart & Table -->
+                            <div class="lg:col-span-7 p-6 flex flex-col space-y-6">
+                                <div>
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                        <div>
+                                            <h3 class="text-base font-bold font-heading text-slate-800">Kurva Evaluasi Susut Bobot</h3>
+                                            <p class="text-[11px] text-slate-500">Perbandingan Kontrol (F0) vs Formulasi PHYSCAL-BIO (F1–F3)</p>
+                                        </div>
+                                        <select id="pc-filter-fruit" onchange="renderPhyscalCheckUI()" class="rounded-lg border border-emerald-200 bg-emerald-50/50 px-3 py-1.5 text-xs font-semibold text-physcal-800 outline-none">
+                                            <option value="ALL">Semua Komoditas</option>
+                                            <option value="Pisang Cavendish">Pisang Cavendish</option>
+                                            <option value="Mangga Arumanis">Mangga Arumanis</option>
+                                            <option value="Tomat Segar">Tomat Segar</option>
+                                            <option value="Stroberi">Stroberi</option>
+                                            <option value="Pepaya California">Pepaya California</option>
+                                            <option value="Alpukat Mentega">Alpukat Mentega</option>
+                                        </select>
+                                    </div>
+                                    <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 h-60 relative">
+                                        <canvas id="weightLossChart"></canvas>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h3 class="text-sm font-bold text-slate-800">Log Dokumentasi Mutu</h3>
+                                        <span id="pc-count-label" class="text-xs text-slate-500">0 data</span>
+                                    </div>
+                                    <div class="overflow-x-auto rounded-xl border border-slate-200 max-h-72 custom-scrollbar">
+                                        <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
+                                            <thead class="bg-emerald-50 text-physcal-900 font-semibold sticky top-0">
+                                                <tr>
+                                                    <th class="px-3 py-2.5">Hari</th>
+                                                    <th class="px-3 py-2.5">Komoditas & Formulasi</th>
+                                                    <th class="px-3 py-2.5">Susut</th>
+                                                    <th class="px-3 py-2.5">Skor</th>
+                                                    <th class="px-3 py-2.5">Permukaan</th>
+                                                    <th class="px-3 py-2.5 text-right">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="pc-records-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB: LIVE FRESH-CHECK AI SCANNER ==================== -->
+                <div id="tab-dash-freshcheck" class="tab-content hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-emerald-200 space-y-6">
+                        <div class="border-b border-emerald-100 pb-5">
+                            <h2 class="text-2xl font-bold font-heading text-slate-800 flex items-center gap-3">
+                                <i class="fa-solid fa-camera-retro text-physcal-600"></i> Live Fresh-Check AI Analyzer
+                            </h2>
+                            <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+                                Analisis warna permukaan buah & kesegaran lapisan <strong>PHYSCAL-BIO</strong> secara <em>real-time</em> melalui kamera atau unggah foto. Ekstraksi <strong>RGB / Hue / Saturasi</strong> langsung mengestimasi status mutu (OPTIMAL / CHECK / LESS FRESH) dan dapat disalin ke formulir <strong>PHYSCAL-CHECK</strong>.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                            <div class="space-y-4">
+                                <div class="bg-slate-900 rounded-2xl aspect-[4/3] relative overflow-hidden flex flex-col items-center justify-center shadow-lg border-4 border-emerald-900">
+                                    <video id="liveCameraFeed" autoplay playsinline muted class="absolute inset-0 w-full h-full object-cover"></video>
+                                    <img id="uploadedPhotoPreview" alt="Preview Foto Buah" class="absolute inset-0 w-full h-full object-cover hidden">
+                                    <canvas id="liveCameraCanvas" class="hidden"></canvas>
+                                    <div class="absolute inset-0 pointer-events-none flex items-center justify-center z-10">
+                                        <div class="absolute inset-0 shadow-[0_0_0_9999px_rgba(0,0,0,0.42)]"></div>
+                                        <div class="relative w-32 h-32 sm:w-44 sm:h-44 border-2 border-emerald-300/90 rounded-xl flex items-center justify-center">
+                                            <div class="w-1.5 h-1.5 bg-emerald-400 rounded-full shadow-[0_0_10px_#34d399]"></div>
+                                            <div class="absolute -top-1 -left-1 w-4 h-4 border-t-4 border-l-4 border-emerald-400"></div>
+                                            <div class="absolute -top-1 -right-1 w-4 h-4 border-t-4 border-r-4 border-emerald-400"></div>
+                                            <div class="absolute -bottom-1 -left-1 w-4 h-4 border-b-4 border-l-4 border-emerald-400"></div>
+                                            <div class="absolute -bottom-1 -right-1 w-4 h-4 border-b-4 border-r-4 border-emerald-400"></div>
+                                        </div>
+                                    </div>
+                                    <div id="camLiveStatus" class="absolute top-4 left-4 z-20 bg-black/60 text-white font-mono text-[10px] px-3 py-1.5 rounded-md backdrop-blur-sm border border-white/20 uppercase shadow-sm">
+                                        [ KAMERA OFFLINE ]
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <button onclick="startAnalyzerCamera('user')" class="bg-emerald-50 hover:bg-emerald-100 text-physcal-800 text-xs font-bold py-3 px-3 rounded-xl transition border border-emerald-200 flex justify-center items-center gap-2">
+                                        <i class="fa-solid fa-user"></i> Kamera Depan
+                                    </button>
+                                    <button onclick="startAnalyzerCamera('environment')" class="bg-physcal-600 hover:bg-physcal-700 text-white text-xs font-bold py-3 px-3 rounded-xl transition shadow-sm flex justify-center items-center gap-2">
+                                        <i class="fa-solid fa-camera"></i> Kamera Belakang
+                                    </button>
+                                    <label class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition border border-slate-200 flex justify-center items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-image text-physcal-600"></i> Unggah Foto
+                                        <input type="file" accept="image/*" class="hidden" onchange="analyzeUploadedPhoto(event)">
+                                    </label>
+                                </div>
+                                <p class="text-[11px] text-center text-slate-500 font-medium">Posisikan permukaan kulit buah di dalam kotak hijau dengan pencahayaan merata.</p>
+                            </div>
+
+                            <div class="bg-emerald-50/40 border border-emerald-200 rounded-2xl p-6 flex flex-col h-full space-y-5 relative overflow-hidden">
+                                <div class="flex items-center justify-between border-b border-emerald-200/70 pb-3">
+                                    <span class="text-xs font-bold text-physcal-800 uppercase tracking-widest">Real-Time Freshness Diagnostics</span>
+                                    <span id="aiBadge" class="bg-slate-200 text-slate-500 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide">WAITING</span>
+                                </div>
+
+                                <div class="flex items-center space-x-4 bg-white p-4 rounded-xl border border-emerald-100 shadow-sm">
+                                    <div id="aiColorPreview" class="w-16 h-16 rounded-2xl bg-slate-100 shadow-inner border-4 border-white flex flex-col items-center justify-center transition-colors duration-300 flex-shrink-0">
+                                        <i class="fa-solid fa-droplet text-slate-300 text-xl"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-0.5">Status Mutu Kulit Buah</p>
+                                        <h4 id="aiStatusTitle" class="font-heading font-bold text-slate-800 text-lg leading-tight">Menunggu Sampel...</h4>
+                                        <p class="text-xs text-physcal-700 font-bold mt-1">Skor Mutu: <span id="valQualityScore">-- / 100</span></p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3 text-xs">
+                                    <div class="bg-white p-3 rounded-xl border border-emerald-100 space-y-2 shadow-sm">
+                                        <div class="font-bold text-slate-700 border-b border-slate-100 pb-1 flex items-center gap-1.5"><i class="fa-solid fa-eye text-physcal-600"></i> Color Metric</div>
+                                        <div class="flex justify-between items-center"><span class="text-slate-500">Hue (Warna)</span> <span id="valHue" class="font-mono font-bold text-slate-800">--</span></div>
+                                        <div class="flex justify-between items-center"><span class="text-slate-500">RGB Base</span> <span id="valRgb" class="font-mono text-[10px] text-slate-600">--</span></div>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-emerald-100 space-y-2 shadow-sm">
+                                        <div class="font-bold text-slate-700 border-b border-slate-100 pb-1 flex items-center gap-1.5"><i class="fa-solid fa-microscope text-teal-600"></i> Estimasi Skor</div>
+                                        <div class="flex justify-between items-center"><span class="text-slate-500">Skor Warna</span> <span id="valColorEst" class="font-mono font-bold text-physcal-700">-- / 5</span></div>
+                                        <div class="flex justify-between items-center"><span class="text-slate-500">Skor Tekstur</span> <span id="valTexEst" class="font-mono font-bold text-physcal-700">-- / 5</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-emerald-100/60 p-4 rounded-xl border border-emerald-200 text-xs text-physcal-900">
+                                    <span class="font-bold block mb-1 flex items-center gap-1"><i class="fa-solid fa-lightbulb text-amber-500"></i> Rekomendasi PHYSCAL-BIO:</span>
+                                    <span id="aiRecommendation" class="leading-relaxed block">Aktifkan kamera atau unggah foto buah untuk membaca kondisi warna kulit, indeks kecerahan, dan estimasi kesegaran.</span>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row gap-2.5 mt-auto">
+                                    <button id="btnCopyToPhyscal" onclick="copyScanToPhyscalCheck()" disabled class="flex-1 bg-physcal-600 hover:bg-physcal-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-arrow-right-to-bracket"></i> Salin ke PHYSCAL-CHECK
+                                    </button>
+                                    <button onclick="stopAnalyzerCamera()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 px-4 rounded-xl text-xs transition">Hentikan Kamera</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB: ZONA MUTU & BIOAKTIF ==================== -->
+                <div id="tab-dash-indicator" class="tab-content hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-emerald-100 space-y-8">
+                        <div class="border-b border-emerald-100 pb-5">
+                            <h2 class="text-2xl font-bold font-heading text-slate-800">Zona Mutu & Proteksi Coating PHYSCAL-BIO — 3 Tahap</h2>
+                            <p class="text-sm text-slate-500 mt-1">
+                                Panduan klasifikasi kondisi kesegaran buah terlapisi <em>Active Edible Coating</em> (pati singkong + selulosa batang pisang + bioaktif kelopak ciplukan) berdasarkan susut bobot, skor visual, dan aktivitas mikroba.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex h-20 md:h-24 w-full rounded-2xl overflow-hidden shadow-sm border border-emerald-200 text-center cursor-pointer">
+                                <div onclick="updateZone(1)" id="zone1" class="flex-1 bg-emerald-500 flex flex-col justify-center items-center transition-all opacity-100 hover:brightness-105 border-r border-emerald-600">
+                                    <span class="font-bold text-sm md:text-base tracking-wide text-white">🟢 OPTIMAL FRESH</span>
+                                    <span class="font-medium text-[10px] md:text-xs text-emerald-100 mt-0.5">Susut &lt; 5% | Skor 4–5</span>
+                                </div>
+                                <div onclick="updateZone(2)" id="zone2" class="flex-1 bg-amber-500 flex flex-col justify-center items-center transition-all opacity-40 hover:brightness-105 border-r border-amber-600">
+                                    <span class="font-bold text-sm md:text-base tracking-wide text-white">🟡 CHECK / TRANSISI</span>
+                                    <span class="font-medium text-[10px] md:text-xs text-amber-100 mt-0.5">Susut 5–10% | Skor 3</span>
+                                </div>
+                                <div onclick="updateZone(3)" id="zone3" class="flex-1 bg-rose-700 flex flex-col justify-center items-center transition-all opacity-40 hover:brightness-105">
+                                    <span class="font-bold text-sm md:text-base tracking-wide text-white">🔴 LESS FRESH</span>
+                                    <span class="font-medium text-[10px] md:text-xs text-rose-200 mt-0.5">Susut &gt; 10% | Skor 1–2</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-center text-slate-400 font-medium">Klik salah satu blok zona di atas untuk melihat detail mekanisme bioaktif dan tindakan pascapanen.</p>
+                        </div>
+
+                        <div class="bg-emerald-50/50 p-6 rounded-2xl border border-emerald-200 flex flex-col md:flex-row gap-6 items-center">
+                            <div class="flex-shrink-0 w-24 h-24 rounded-full border-4 shadow-inner flex items-center justify-center font-bold text-white text-lg text-center transition-colors duration-500 bg-emerald-500 border-emerald-200" id="zoneColorCircle">
+                                &lt; 5%
+                            </div>
+                            <div class="flex-1 space-y-3">
+                                <div class="flex flex-wrap justify-between items-start gap-2">
+                                    <div>
+                                        <span id="zoneSubtitle" class="text-[10px] font-bold uppercase tracking-wider text-physcal-700">Proteksi Aktif Stabil</span>
+                                        <h4 id="zoneTitleOut" class="font-heading font-bold text-slate-800 text-lg mt-0.5">Lapisan Coating Utuh & Penghambatan Oksidasi Optimal</h4>
+                                    </div>
+                                    <span id="zoneBadgeOut" class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold uppercase">Status: OPTIMAL</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-white p-3.5 rounded-xl border border-emerald-100 shadow-sm">
+                                    <div><span class="text-slate-500 block mb-0.5">Integritas Barrier & Susut Bobot:</span><span id="zonePhOut" class="font-bold text-slate-800 text-sm">Lapisan Merata (Susut &lt; 5%)</span></div>
+                                    <div><span class="text-slate-500 block mb-0.5">Aktivitas Bioaktif Ciplukan:</span><span id="zoneEthOut" class="font-bold text-physcal-700 text-sm">Antioksidan & Antimikroba Tinggi</span></div>
+                                </div>
+                                <p id="zoneDescOut" class="text-xs text-slate-600 leading-relaxed pt-1">
+                                    Matriks pati singkong yang diperkuat selulosa batang pisang sukses menahan penguapan air (transpirasi) dan menekan pertukaran gas O2/CO2. Senyawa flavonoid & fisalin dari kelopak ciplukan efektif mencegah kolonisasi kapang pada permukaan buah.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB: INVENTORY (FIFO) ==================== -->
+                <div id="tab-dash-inventory" class="tab-content hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-emerald-100 space-y-6">
+                        <div class="flex items-center justify-between border-b border-emerald-100 pb-5">
+                            <div>
+                                <h2 class="text-2xl font-bold font-heading text-slate-800 flex items-center gap-3">
+                                    <i class="fa-solid fa-boxes-stacked text-amber-500"></i> Smart Inventory (FIFO)
+                                </h2>
+                                <p class="text-sm text-slate-500 mt-1">Prioritas distribusi & konsumsi buah terlapisi PHYSCAL-BIO berdasarkan tanggal masuk paling awal.</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-1 bg-emerald-50/40 border border-emerald-200 p-5 rounded-2xl h-fit">
+                                <h3 class="font-bold text-physcal-900 mb-4 text-sm uppercase tracking-wider border-b border-emerald-200 pb-2">Tambah Batch Buah</h3>
+                                <form id="form-inventory" onsubmit="addInventory(event)" class="space-y-4">
+                                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Buah & Perlakuan</label><input type="text" id="inv-input-name" placeholder="Misal: Pisang Cavendish (F3)" class="w-full p-2.5 rounded-xl border border-emerald-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none bg-white" required></div>
+                                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Coating / Masuk</label><input type="date" id="inv-input-date" class="w-full p-2.5 rounded-xl border border-emerald-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none bg-white" required></div>
+                                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kuantitas (kg)</label><input type="number" step="0.1" id="inv-input-qty" placeholder="Misal: 8.5" class="w-full p-2.5 rounded-xl border border-emerald-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none bg-white" required></div>
+                                    <button type="submit" class="w-full bg-physcal-600 hover:bg-physcal-700 text-white font-bold py-3 rounded-xl shadow-md transition text-sm flex justify-center items-center gap-2"><i class="fa-solid fa-plus"></i> Simpan Stok</button>
+                                </form>
+                            </div>
+                            <div class="lg:col-span-2 bg-white border border-emerald-100 rounded-2xl overflow-hidden shadow-sm">
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left text-sm">
+                                        <thead class="bg-emerald-50 text-physcal-900 text-xs uppercase font-semibold border-b border-emerald-100">
+                                            <tr><th class="py-3 px-4">Informasi Batch</th><th class="py-3 px-4">Masuk / Usia</th><th class="py-3 px-4 text-center">Tersedia</th><th class="py-3 px-4 text-right">Aksi</th></tr>
+                                        </thead>
+                                        <tbody id="inv-tbody" class="divide-y divide-slate-100"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB: KALKULATOR COATING (LAB) ==================== -->
+                <div id="tab-dash-lab" class="tab-content hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-emerald-100">
+                        <div class="text-center max-w-2xl mx-auto mb-8">
+                            <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3 border border-emerald-200">
+                                <i class="fa-solid fa-spray-can text-physcal-600 text-2xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold font-heading text-slate-800">Kalkulator Kalibrasi & Dosis PHYSCAL-BIO Coating</h2>
+                            <p class="text-sm text-slate-500 mt-2">Kalibrasi output botol spray larutan pati singkong–selulosa–ekstrak ciplukan dan hitung estimasi kebutuhan volume pelapisan berdasarkan luas permukaan buah.</p>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                            <div class="bg-emerald-50/40 border border-emerald-200 p-6 rounded-2xl flex flex-col h-full">
+                                <h3 class="font-bold text-slate-800 text-lg mb-1 flex items-center gap-2"><i class="fa-solid fa-bullseye text-physcal-600"></i> 1. SPRAY CALIBRATION</h3>
+                                <p class="text-xs text-slate-500 mb-5">"Kenali 1 Semprotanmu". Semprotkan larutan PHYSCAL-BIO 10x ke wadah timbang untuk mengetahui volume spesifik nozzle Anda.</p>
+                                <form id="form-calibration" onsubmit="calculateCalibration(event)" class="space-y-4 mb-6">
+                                    <div><label class="block text-xs font-bold text-slate-700 mb-1">Total Massa/Volume 10x Semprot (mL/Gram)</label><input type="number" step="0.01" id="cal-vol10" placeholder="Contoh: 1.5" class="w-full p-3 rounded-xl border border-emerald-200 bg-white focus:ring-2 focus:ring-physcal-500 outline-none transition" required></div>
+                                    <button type="submit" class="w-full bg-physcal-800 hover:bg-physcal-900 text-white font-bold py-3 rounded-xl shadow-md transition text-sm">Hitung & Simpan Profil</button>
+                                </form>
+                                <div id="cal-result" class="mt-auto bg-white border border-emerald-200 p-4 rounded-xl shadow-sm hidden">
+                                    <span class="text-[10px] font-bold text-physcal-700 uppercase tracking-wider mb-2 block">Your Coating Spray Profile</span>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between items-center bg-emerald-50 p-2 rounded-lg border border-emerald-100"><span class="text-sm font-semibold text-slate-700">1 spray (Output)</span><span id="res-spray1" class="font-bold text-physcal-700">--</span></div>
+                                        <div class="flex justify-between items-center"><span class="text-xs text-slate-500">10 spray</span><span id="res-spray10" class="text-xs font-semibold text-slate-700">--</span></div>
+                                        <div class="flex justify-between items-center"><span class="text-xs text-slate-500">50 spray</span><span id="res-spray50" class="text-xs font-semibold text-slate-700">--</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white border border-emerald-200 p-6 rounded-2xl shadow-sm flex flex-col h-full">
+                                <h3 class="font-bold text-slate-800 text-lg mb-1 flex items-center gap-2"><i class="fa-solid fa-droplet text-teal-600"></i> 2. COATING DOSE CALCULATOR</h3>
+                                <p class="text-xs text-slate-500 mb-5">"Berapa kali harus disemprot agar film merata?". Hitung volume larutan berdasarkan ukuran & jumlah buah.</p>
+                                <form id="form-spray-dose" onsubmit="calculateSprayDose(event)" class="space-y-4">
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Jenis Buah</label><input type="text" id="dose-fruit" placeholder="Cth: Mangga" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
+                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Buah</label><input type="number" step="1" id="dose-qty" value="1" min="1" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
+                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Berat per buah (g)</label><input type="number" step="1" id="dose-weight" placeholder="Cth: 350" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
+                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Diameter (cm)</label><input type="number" step="0.1" id="dose-diameter" placeholder="Cth: 9.5" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
+                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Vol Botol (mL)</label><input type="number" step="1" id="dose-bottle" value="100" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
+                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Vol / Spray (mL)</label><input type="number" step="0.001" id="dose-volspray" placeholder="0.15" class="w-full p-2.5 rounded-xl border border-emerald-300 text-sm focus:ring-2 focus:ring-physcal-500 outline-none bg-emerald-50 font-bold text-physcal-900" required></div>
+                                    </div>
+                                    <div class="flex gap-3 pt-2">
+                                        <button type="submit" class="flex-1 bg-physcal-600 hover:bg-physcal-700 text-white font-bold py-3 rounded-xl shadow-md transition text-sm">Hitung Dosis Coating</button>
+                                        <button type="button" onclick="resetSprayDose()" class="px-5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 font-bold rounded-xl transition text-sm">Reset</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div id="dose-result-container" class="mt-8 hidden max-w-2xl mx-auto">
+                            <div class="bg-gradient-to-br from-emerald-900 to-teal-950 rounded-2xl shadow-xl overflow-hidden text-white border border-emerald-700">
+                                <div class="p-6 border-b border-emerald-800 flex justify-between items-center">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-emerald-800 rounded-full flex items-center justify-center text-xl">🌿</div>
+                                        <div><h4 id="out-fruit" class="font-bold text-lg tracking-wide uppercase">MANGGA</h4><p id="out-summary" class="text-xs text-emerald-200">Berat: 350 g | Diameter: ±9.5 cm</p></div>
+                                    </div>
+                                    <div class="text-right"><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 block">Total Target</span><span id="out-qty" class="text-xl font-bold text-emerald-300">1 Buah</span></div>
+                                </div>
+                                <div class="p-6 grid grid-cols-2 gap-6">
+                                    <div><span class="text-xs text-emerald-200 block mb-1">Estimasi Volume Coating</span><div class="flex items-baseline gap-2"><span class="text-2xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-droplet text-emerald-400"></i> <span id="out-vol">±1.8</span></span><span class="text-sm text-emerald-200">mL</span></div></div>
+                                    <div><span class="text-xs text-emerald-200 block mb-1">Kebutuhan Semprotan</span><div class="flex items-baseline gap-2"><span class="text-2xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-spray-can text-teal-300"></i> <span id="out-spray">±12</span></span><span class="text-sm text-emerald-200">spray</span></div></div>
+                                </div>
+                                <div class="bg-emerald-950/60 p-4 border-t border-emerald-800 flex flex-wrap justify-between items-center gap-2 text-xs">
+                                    <span class="flex items-center gap-2 text-emerald-200"><i class="fa-solid fa-leaf text-emerald-400"></i> Efisiensi larutan biopolimer: <span class="font-bold text-white">95%</span></span>
+                                    <span id="out-bottle-info" class="text-emerald-300 italic">Mengkonsumsi 1.8% dari botol</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB: FOOD RESCUE ENGINE ==================== -->
+                <div id="tab-dash-rescue" class="tab-content hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-emerald-100">
+                        <div class="border-b border-emerald-100 pb-5 mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                            <div>
+                                <h2 class="text-2xl font-bold font-heading text-slate-800 flex items-center gap-3"><i class="fa-solid fa-recycle text-physcal-600"></i> Food Rescue Engine</h2>
+                                <p class="text-sm text-slate-500 mt-1">Selamatkan buah berstatus LESS FRESH sebelum membusuk dengan saran pengolahan cepat & catat poin penyelamatan pangan.</p>
+                            </div>
+                            <form id="form-rescue" onsubmit="addRescue(event)" class="flex items-center gap-2 w-full md:w-auto bg-emerald-50/70 p-2 rounded-xl border border-emerald-200">
+                                <input type="text" id="res-input-name" placeholder="Nama Buah..." class="w-full md:w-36 p-2 rounded-lg text-sm border border-emerald-200 outline-none focus:ring-2 focus:ring-physcal-500 bg-white" required>
+                                <input type="number" step="0.1" id="res-input-qty" placeholder="Kg" class="w-20 p-2 rounded-lg text-sm border border-emerald-200 outline-none focus:ring-2 focus:ring-physcal-500 bg-white" required>
+                                <button type="submit" class="bg-physcal-600 hover:bg-physcal-700 text-white px-3 py-2 rounded-lg font-bold transition"><i class="fa-solid fa-plus"></i></button>
+                            </form>
+                        </div>
+                        <div id="rescue-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB: PHYSCAL AI CHATBOT ==================== -->
+                <div id="tab-dash-aichat" class="tab-content hidden h-[78vh]">
+                    <div class="bg-white rounded-3xl shadow-sm border border-emerald-200 flex flex-col h-full overflow-hidden">
+                        <div class="p-5 border-b border-emerald-100 bg-emerald-50/70 flex justify-between items-center">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-physcal-600 flex items-center justify-center text-white shadow-sm"><i class="fa-solid fa-robot"></i></div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-slate-800 leading-tight">PHYSCAL AI Assistant</h3>
+                                    <p class="text-[11px] text-slate-500"><span class="w-2 h-2 inline-block bg-emerald-500 rounded-full mr-1"></span>Online | Pakar Active Edible Coating & Pascapanen</p>
+                                </div>
+                            </div>
+                            <button onclick="clearChat()" class="text-xs text-physcal-700 hover:text-physcal-900 font-semibold underline">Clear Chat</button>
+                        </div>
+                        <div id="chat-box" class="flex-1 overflow-y-auto p-5 space-y-4 bg-emerald-50/20 custom-scrollbar">
+                            <div class="flex gap-3">
+                                <div class="w-8 h-8 rounded-full bg-emerald-100 flex-shrink-0 flex items-center justify-center text-physcal-700 text-xs"><i class="fa-solid fa-robot"></i></div>
+                                <div class="bg-white p-3.5 rounded-2xl rounded-tl-none border border-emerald-100 text-sm text-slate-700 max-w-[85%] shadow-sm leading-relaxed">
+                                    Halo! Saya <strong>PHYSCAL AI</strong> 🌿. Tanyakan apa saja seputar formulasi <strong>pati singkong</strong>, <strong>selulosa batang pisang</strong>, ekstrak <strong>kelopak ciplukan (<em>Physalis angulata</em>)</strong>, susut bobot buah, atau cara aplikasi coating!
+                                </div>
+                            </div>
+                        </div>
+                        <div id="ai-typing" class="hidden px-5 py-2 bg-emerald-50/20">
+                            <div class="flex gap-3 items-center">
+                                <div class="w-8 h-8 rounded-full bg-emerald-100 flex-shrink-0 flex items-center justify-center text-physcal-700 text-xs"><i class="fa-solid fa-robot"></i></div>
+                                <div class="bg-white p-3 rounded-2xl rounded-tl-none border border-emerald-100 text-sm text-slate-400 shadow-sm flex gap-1">
+                                    <div class="w-1.5 h-1.5 bg-physcal-500 rounded-full typing-dot"></div><div class="w-1.5 h-1.5 bg-physcal-500 rounded-full typing-dot"></div><div class="w-1.5 h-1.5 bg-physcal-500 rounded-full typing-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 border-t border-emerald-100 bg-white space-y-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="quickAsk('Apa fungsi ekstrak kelopak ciplukan?')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-physcal-800 px-2.5 py-1 rounded-full border border-emerald-200 transition">Fungsi kelopak ciplukan?</button>
+                                <button type="button" onclick="quickAsk('Kenapa pakai selulosa batang pisang?')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-physcal-800 px-2.5 py-1 rounded-full border border-emerald-200 transition">Peran selulosa batang pisang?</button>
+                                <button type="button" onclick="quickAsk('Bagaimana cara aplikasi coating pada buah?')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-physcal-800 px-2.5 py-1 rounded-full border border-emerald-200 transition">Cara aplikasi coating?</button>
+                            </div>
+                            <form onsubmit="handleAIChat(event)" class="flex gap-2 relative">
+                                <input type="text" id="chat-input" placeholder="Tanyakan tentang formulasi PHYSCAL-BIO, susut bobot, atau buah..." class="flex-1 p-3 rounded-xl border border-emerald-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none transition" required>
+                                <button type="submit" class="bg-physcal-600 hover:bg-physcal-700 text-white px-5 rounded-xl transition flex items-center justify-center shadow-md"><i class="fa-solid fa-paper-plane"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB: FRUIT PROFILE ==================== -->
+                <div id="tab-dash-fruitprofile" class="tab-content hidden space-y-6">
+                    <div class="bg-gradient-to-br from-emerald-900 to-teal-950 rounded-3xl p-6 md:p-8 shadow-lg border border-emerald-800 text-white relative overflow-hidden">
+                        <div class="absolute -right-20 -top-20 w-64 h-64 bg-emerald-700 rounded-full blur-3xl pointer-events-none opacity-40"></div>
+                        <div class="relative z-10 flex flex-col md:flex-row gap-8 items-center">
+                            <div class="md:w-1/3 space-y-3">
+                                <span class="bg-emerald-500/20 text-emerald-200 text-[10px] font-bold px-3 py-1.5 rounded-full border border-emerald-400/30 uppercase tracking-widest">Fruit Intelligence</span>
+                                <h2 class="text-2xl font-bold font-heading text-white flex items-center gap-2"><i class="fa-solid fa-magnifying-glass-chart text-emerald-300"></i> Quick Fruit Check</h2>
+                                <p class="text-sm text-emerald-100/80">Pilih komoditas dan masukkan kondisi visual serta lapisan coating untuk analisis keputusan cepat.</p>
+                            </div>
+                            <div class="md:w-2/3 w-full bg-emerald-950/60 p-5 rounded-2xl border border-emerald-700/70 shadow-inner">
+                                <form id="form-quick-check" onsubmit="analyzeQuickCheck(event)" class="space-y-4">
+                                    <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                                        <div class="col-span-2 md:col-span-1"><label class="block text-[10px] font-bold text-emerald-200 uppercase mb-1">Buah</label><select id="qc-fruit" class="w-full p-2 rounded-lg bg-emerald-900 border border-emerald-700 text-white text-xs outline-none"><option value="Mangga">Mangga</option><option value="Pisang">Pisang</option><option value="Pepaya">Pepaya</option><option value="Alpukat">Alpukat</option><option value="Tomat">Tomat</option><option value="Stroberi">Stroberi</option><option value="Jambu Biji">Jambu Biji</option></select></div>
+                                        <div><label class="block text-[10px] font-bold text-emerald-200 uppercase mb-1">Warna</label><select id="qc-color" class="w-full p-2 rounded-lg bg-emerald-900 border border-emerald-700 text-white text-xs outline-none"><option value="Normal">Cerah/Normal</option><option value="Mulai berubah">Mulai Berubah</option><option value="Sangat berubah">Browning/Bercak</option></select></div>
+                                        <div><label class="block text-[10px] font-bold text-emerald-200 uppercase mb-1">Tekstur</label><select id="qc-texture" class="w-full p-2 rounded-lg bg-emerald-900 border border-emerald-700 text-white text-xs outline-none"><option value="Keras">Padat/Keras</option><option value="Sedang">Agak Lunak</option><option value="Lunak">Lembek/Keriput</option></select></div>
+                                        <div><label class="block text-[10px] font-bold text-emerald-200 uppercase mb-1">Susut Bobot</label><select id="qc-loss" class="w-full p-2 rounded-lg bg-emerald-900 border border-emerald-700 text-white text-xs outline-none"><option value="Rendah">&lt; 5%</option><option value="Sedang">5% – 10%</option><option value="Tinggi">&gt; 10%</option></select></div>
+                                        <div><label class="block text-[10px] font-bold text-emerald-200 uppercase mb-1">Coating</label><select id="qc-coating" class="w-full p-2 rounded-lg bg-emerald-900 border border-emerald-700 text-white text-xs outline-none"><option value="Merata">Utuh & Merata</option><option value="Menipis">Mulai Kering</option><option value="Tanpa">Tanpa Coating</option></select></div>
+                                    </div>
+                                    <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold py-2.5 rounded-xl transition text-sm shadow-md flex items-center justify-center gap-2"><i class="fa-solid fa-microchip"></i> ANALYZE</button>
+                                </form>
+                                <div id="qc-result-panel" class="hidden mt-4 pt-4 border-t border-emerald-800">
+                                    <div class="flex items-center gap-3 mb-3"><span id="qc-badge" class="bg-emerald-400 text-emerald-950 px-3 py-1 rounded-full text-xs font-bold uppercase">STATUS: OPTIMAL</span><span id="qc-res-title" class="font-bold text-sm text-white">Kondisi Relatif Terjaga</span></div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-emerald-100">
+                                        <div class="bg-emerald-900/60 p-2.5 rounded-lg border border-emerald-700"><strong class="block text-white mb-1"><i class="fa-solid fa-clipboard-check text-emerald-300 mr-1"></i> Diagnosis Awal:</strong><span id="qc-res-diag"></span></div>
+                                        <div class="bg-emerald-900/60 p-2.5 rounded-lg border border-emerald-700"><strong class="block text-white mb-1"><i class="fa-solid fa-lightbulb text-amber-300 mr-1"></i> Rekomendasi Aksi:</strong><span id="qc-res-action"></span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-emerald-100">
+                        <div class="border-b border-emerald-100 pb-5 mb-6">
+                            <h2 class="text-2xl font-bold font-heading text-slate-800 flex items-center gap-3"><i class="fa-solid fa-book-open text-physcal-600"></i> Fruit Profile Database</h2>
+                            <p class="text-sm text-slate-500 mt-1">Pilih komoditas untuk melihat karakter respirasi, panduan penyimpanan, dan rekomendasi pelapisan PHYSCAL-BIO.</p>
+                        </div>
+                        <div id="fruit-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                        <div id="fruit-detail-view" class="hidden relative">
+                            <button onclick="closeFruitDetail()" class="mb-4 text-physcal-700 hover:text-physcal-900 font-bold text-sm flex items-center gap-2 transition"><i class="fa-solid fa-arrow-left"></i> Kembali ke Database</button>
+                            <div class="bg-white border border-emerald-200 rounded-3xl overflow-hidden shadow-sm">
+                                <div class="bg-emerald-50/70 border-b border-emerald-100 p-6 md:p-8 flex flex-col md:flex-row gap-6 items-center md:items-start relative">
+                                    <div id="fd-icon" class="text-6xl bg-white w-24 h-24 rounded-2xl shadow-sm border border-emerald-100 flex items-center justify-center flex-shrink-0">🥭</div>
+                                    <div class="flex-1 text-center md:text-left">
+                                        <div class="flex flex-col md:flex-row md:items-center gap-3 mb-2"><h3 id="fd-name" class="text-3xl font-bold font-heading text-slate-800">Mangga</h3><span id="fd-sciname" class="italic text-slate-500 text-sm">Mangifera indica</span></div>
+                                        <p id="fd-category" class="text-xs font-bold bg-emerald-100 text-physcal-800 px-3 py-1 rounded-full uppercase tracking-widest inline-block mb-3">Klimaterik Tinggi</p>
+                                        <p id="fd-desc" class="text-sm text-slate-600 leading-relaxed max-w-3xl"></p>
+                                    </div>
+                                    <div class="md:absolute md:top-8 md:right-8"><button onclick="switchTab('mitra')" class="bg-physcal-600 text-white hover:bg-physcal-700 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-sm"><i class="fa-solid fa-map-location-dot"></i> Cari Mitra Malang</button></div>
+                                </div>
+                                <div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                                    <div class="space-y-6 lg:col-span-1">
+                                        <div class="bg-emerald-50/40 p-5 rounded-2xl border border-emerald-100">
+                                            <h4 class="font-bold text-slate-700 text-sm uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fa-solid fa-wind text-teal-600"></i> Profil Respirasi & Etilen</h4>
+                                            <div class="mb-1 flex justify-between text-xs font-bold"><span class="text-slate-500">Intensitas</span><span id="fd-eth-level" class="text-physcal-700">Tinggi</span></div>
+                                            <div class="w-full bg-emerald-100 rounded-full h-2 mb-3"><div id="fd-eth-bar" class="bg-physcal-600 h-2 rounded-full" style="width: 75%"></div></div>
+                                            <p id="fd-eth-desc" class="text-[11px] text-slate-600"></p>
+                                        </div>
+                                        <div class="bg-emerald-50/40 p-5 rounded-2xl border border-emerald-100">
+                                            <h4 class="font-bold text-slate-700 text-sm uppercase tracking-wider mb-4 flex items-center gap-2"><i class="fa-solid fa-chart-line text-physcal-600"></i> Tahap Pematangan</h4>
+                                            <div class="space-y-3 text-xs">
+                                                <div class="flex items-start gap-3"><span class="w-3 h-3 mt-1 rounded-full bg-emerald-500 flex-shrink-0"></span><div><strong class="block text-slate-500 uppercase text-[10px]">Belum Matang</strong><span id="fd-rip-unripe" class="text-slate-700 font-medium"></span></div></div>
+                                                <div class="flex items-start gap-3"><span class="w-3 h-3 mt-1 rounded-full bg-lime-500 flex-shrink-0"></span><div><strong class="block text-slate-500 uppercase text-[10px]">Mulai Matang</strong><span id="fd-rip-start" class="text-slate-700 font-medium"></span></div></div>
+                                                <div class="flex items-start gap-3"><span class="w-3 h-3 mt-1 rounded-full bg-amber-500 flex-shrink-0"></span><div><strong class="block text-slate-500 uppercase text-[10px]">Matang Optimal</strong><span id="fd-rip-ripe" class="text-slate-700 font-medium"></span></div></div>
+                                                <div class="flex items-start gap-3"><span class="w-3 h-3 mt-1 rounded-full bg-rose-700 flex-shrink-0"></span><div><strong class="block text-slate-500 uppercase text-[10px]">Overripe</strong><span id="fd-rip-over" class="text-slate-700 font-medium"></span></div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-6 lg:col-span-2">
+                                        <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm">
+                                            <h4 class="font-bold text-slate-700 text-sm uppercase tracking-wider mb-4 flex items-center gap-2"><i class="fa-solid fa-temperature-half text-teal-600"></i> Panduan Penyimpanan & Aplikasi Coating</h4>
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                                                <div class="flex gap-3 items-start"><div class="bg-emerald-50 p-2 rounded-lg text-physcal-600"><i class="fa-solid fa-temperature-half"></i></div><div><strong class="block text-slate-700 mb-0.5 text-xs">Suhu Ideal</strong><span id="fd-st-temp" class="text-slate-600 text-xs"></span></div></div>
+                                                <div class="flex gap-3 items-start"><div class="bg-teal-50 p-2 rounded-lg text-teal-600"><i class="fa-solid fa-droplet"></i></div><div><strong class="block text-slate-700 mb-0.5 text-xs">Lingkungan</strong><span id="fd-st-env" class="text-slate-600 text-xs"></span></div></div>
+                                                <div class="flex gap-3 items-start"><div class="bg-sky-50 p-2 rounded-lg text-sky-600"><i class="fa-solid fa-snowflake"></i></div><div><strong class="block text-slate-700 mb-0.5 text-xs">Sensitivitas Dingin</strong><span id="fd-st-cool" class="text-slate-600 text-xs"></span></div></div>
+                                                <div class="flex gap-3 items-start"><div class="bg-amber-50 p-2 rounded-lg text-amber-600"><i class="fa-solid fa-spray-can"></i></div><div><strong class="block text-slate-700 mb-0.5 text-xs">Rekomendasi PHYSCAL-BIO</strong><span id="fd-st-tips" class="text-slate-600 text-xs"></span></div></div>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                            <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm">
+                                                <h4 class="font-bold text-slate-700 text-sm uppercase tracking-wider mb-4 flex items-center gap-2"><i class="fa-solid fa-eye text-physcal-600"></i> Indikator Visual</h4>
+                                                <ul class="space-y-3 text-xs text-slate-600">
+                                                    <li class="flex justify-between border-b border-slate-100 pb-2"><strong class="text-slate-700">Warna:</strong> <span id="fd-ind-vis" class="text-right"></span></li>
+                                                    <li class="flex justify-between border-b border-slate-100 pb-2"><strong class="text-slate-700">Tekstur:</strong> <span id="fd-ind-tex" class="text-right"></span></li>
+                                                    <li class="flex justify-between"><strong class="text-slate-700">Aroma:</strong> <span id="fd-ind-aroma" class="text-right"></span></li>
+                                                </ul>
+                                            </div>
+                                            <div class="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-200 flex flex-col justify-between">
+                                                <div>
+                                                    <h4 class="font-bold text-physcal-900 text-sm uppercase tracking-wider mb-2 flex items-center gap-2"><i class="fa-solid fa-leaf text-physcal-600"></i> Formulasi Disarankan</h4>
+                                                    <p class="text-xs text-slate-600 leading-relaxed mb-3">Gunakan <strong>F3 (3.0% Ekstrak Kelopak Ciplukan)</strong> untuk perlindungan antimikroba maksimal dan pengurangan susut bobot harian.</p>
+                                                </div>
+                                                <button onclick="switchTab('lab')" class="w-full bg-physcal-600 hover:bg-physcal-700 text-white text-xs font-bold py-2.5 rounded-xl transition">Hitung Dosis Coating</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB: MITRA MALANG (INTERACTIVE MAP HANYA MALANG) ==================== -->
+                <div id="tab-dash-mitra" class="tab-content hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-emerald-100 space-y-6">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-emerald-100 pb-5">
+                            <div>
+                                <h2 class="text-2xl font-bold font-heading text-slate-800 flex items-center gap-3"><i class="fa-solid fa-map-location-dot text-physcal-600"></i> PHYSCAL Mitra — Kawasan Malang</h2>
+                                <p class="text-sm text-slate-500 mt-1">Peta persebaran interaktif 12 titik mitra & lokasi uji implementasi PHYSCAL-BIO khusus wilayah <strong>Kota Malang</strong>.</p>
+                            </div>
+                            <button onclick="resetMalangMapView()" class="bg-emerald-50 hover:bg-emerald-100 text-physcal-800 border border-emerald-200 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
+                                <i class="fa-solid fa-crosshairs"></i> Fokus Kawasan Malang
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div class="bg-gradient-to-br from-physcal-600 to-teal-600 rounded-2xl p-4 text-white shadow-md flex flex-col justify-center">
+                                <div class="text-emerald-100 text-[10px] uppercase tracking-wider font-bold mb-1">Total Mitra Malang</div>
+                                <div class="text-3xl font-heading font-bold">12</div>
+                            </div>
+                            <div class="bg-emerald-50/50 border border-emerald-200 rounded-2xl p-4 shadow-sm flex flex-col justify-center">
+                                <div class="text-slate-500 text-[10px] uppercase tracking-wider font-bold mb-1">Status Active</div>
+                                <div class="text-2xl font-heading font-bold text-physcal-700" id="mitra-count-active">7</div>
+                            </div>
+                            <div class="bg-amber-50/50 border border-amber-200 rounded-2xl p-4 shadow-sm flex flex-col justify-center">
+                                <div class="text-slate-500 text-[10px] uppercase tracking-wider font-bold mb-1">Onboarding</div>
+                                <div class="text-2xl font-heading font-bold text-amber-600" id="mitra-count-onboard">3</div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-center">
+                                <div class="text-slate-500 text-[10px] uppercase tracking-wider font-bold mb-1">Cakupan Wilayah</div>
+                                <div class="text-sm font-bold text-physcal-700">5 Kecamatan</div>
+                                <div class="text-[10px] font-medium text-slate-500 mt-0.5">Kawasan Malang Saja</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-location-dot text-physcal-600"></i> Peta Interaktif Kawasan Malang
+                                </h3>
+                                <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-600">
+                                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Active</span>
+                                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Onboarding</span>
+                                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-500 inline-block"></span> Prospective</span>
+                                </div>
+                            </div>
+                            <div class="w-full h-[420px] min-h-[420px] rounded-2xl border-2 border-emerald-200 shadow-inner z-10 relative" id="mitra-map-container"></div>
+                        </div>
+
+                        <div class="space-y-4 pt-4 border-t border-emerald-100">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                                <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider">Direktori Mitra Kawasan Malang</h3>
+                                <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+                                    <select id="filter-district" onchange="filterMitra()" class="p-2 rounded-xl border border-emerald-200 text-xs focus:ring-2 focus:ring-physcal-500 outline-none bg-emerald-50/50 text-slate-700 font-semibold">
+                                        <option value="All">Semua Kecamatan Malang</option>
+                                        <option value="Klojen">Kec. Klojen</option>
+                                        <option value="Lowokwaru">Kec. Lowokwaru</option>
+                                        <option value="Blimbing">Kec. Blimbing</option>
+                                        <option value="Sukun">Kec. Sukun</option>
+                                        <option value="Kedungkandang">Kec. Kedungkandang</option>
+                                    </select>
+                                    <select id="filter-status" onchange="filterMitra()" class="p-2 rounded-xl border border-emerald-200 text-xs focus:ring-2 focus:ring-physcal-500 outline-none bg-emerald-50/50 text-slate-700 font-semibold">
+                                        <option value="All">Semua Status</option>
+                                        <option value="Active">Active</option>
+                                        <option value="Onboarding">Onboarding</option>
+                                        <option value="Prospective">Prospective</option>
+                                    </select>
+                                    <select id="filter-fruit" onchange="filterMitra()" class="p-2 rounded-xl border border-emerald-200 text-xs focus:ring-2 focus:ring-physcal-500 outline-none bg-emerald-50/50 text-slate-700 font-semibold">
+                                        <option value="All">Semua Komoditas</option>
+                                        <option value="Mangga">Mangga</option>
+                                        <option value="Pisang">Pisang</option>
+                                        <option value="Pepaya">Pepaya</option>
+                                        <option value="Alpukat">Alpukat</option>
+                                        <option value="Tomat">Tomat</option>
+                                        <option value="Stroberi">Stroberi</option>
+                                        <option value="Jambu">Jambu</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="mitra-grid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mitra Detail Modal -->
+                <div id="mitra-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[60] hidden flex-col items-center justify-center p-4">
+                    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden transform transition-all duration-300 scale-95 opacity-0 flex flex-col max-h-[90vh]" id="mitra-modal-content">
+                        <div class="bg-emerald-50 p-5 border-b border-emerald-100 flex justify-between items-center">
+                            <h3 class="text-xl font-bold font-heading text-slate-800 flex items-center gap-2"><i class="fa-solid fa-store text-physcal-600"></i> Detail Mitra Malang</h3>
+                            <button onclick="closeMitraModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-xl"></i></button>
+                        </div>
+                        <div class="p-6 overflow-y-auto space-y-5 flex-1">
+                            <div>
+                                <h4 id="md-name" class="text-2xl font-bold text-slate-800 mb-1">Nama Toko</h4>
+                                <p class="text-sm text-slate-500 flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-physcal-600"></i> <span id="md-loc">Alamat, Malang</span></p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-emerald-50/50 p-3 rounded-xl border border-emerald-100">
+                                    <span class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Status Kemitraan</span>
+                                    <span id="md-status" class="bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-md text-xs font-bold uppercase inline-block">Active</span>
+                                </div>
+                                <div class="bg-emerald-50/50 p-3 rounded-xl border border-emerald-100">
+                                    <span class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Implementasi</span>
+                                    <span class="text-xs font-semibold text-slate-700">Coating F3 & PHYSCAL-CHECK</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-bold uppercase text-slate-400 mb-2">Komoditas Buah Target</span>
+                                <div id="md-fruits" class="flex flex-wrap gap-2"></div>
+                            </div>
+                            <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+                                <span class="block text-[10px] font-bold uppercase text-physcal-700 mb-1"><i class="fa-solid fa-leaf"></i> Catatan Evaluasi Lapangan</span>
+                                <p id="md-eval" class="text-xs text-physcal-900 leading-relaxed">Mitra di kawasan Malang menggunakan pelapisan aktif PHYSCAL-BIO untuk menekan susut bobot buah pajangan dan memantau kesegaran melalui PHYSCAL-CHECK.</p>
+                            </div>
+                        </div>
+                        <div class="p-5 border-t border-slate-100 bg-slate-50 flex justify-end gap-3">
+                            <button onclick="closeMitraModal()" class="px-5 py-2.5 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-sm font-semibold rounded-xl transition">Tutup</button>
+                            <button onclick="panMapToMitra()" class="px-5 py-2.5 bg-physcal-600 hover:bg-physcal-700 text-white text-sm font-semibold rounded-xl transition shadow-md flex items-center gap-2">
+                                <i class="fa-solid fa-map"></i> Fokus di Peta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB: PHYSCAL STORE ==================== -->
+                <div id="tab-dash-store" class="tab-content hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-emerald-100 flex flex-col lg:flex-row gap-8">
+                        <div class="flex-1 space-y-8">
+                            <div>
+                                <h2 class="text-2xl font-bold font-heading text-slate-800 flex items-center gap-3"><i class="fa-solid fa-store text-physcal-600"></i> PHYSCAL Store</h2>
+                                <p class="text-sm text-slate-500 mt-1">Pesan larutan Active Edible Coating PHYSCAL-BIO dan paket perlengkapan monitoring pascapanen.</p>
+                            </div>
+
+                            <!-- PAKET HEMAT -->
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fa-solid fa-boxes-packing text-physcal-600"></i> Paket Hemat</h3>
+                                <div class="border border-emerald-200 rounded-2xl p-5 bg-emerald-50/40 flex flex-col sm:flex-row gap-6 relative overflow-hidden shadow-sm">
+                                    <span class="absolute top-3 right-3 bg-physcal-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Starter Pack</span>
+                                    <div class="w-full sm:w-2/5 bg-white rounded-xl border border-emerald-100 flex items-center justify-center p-4 shadow-sm min-h-[160px]">
+                                        <img src="physcal-starter-pack.png" onerror="this.src='https://placehold.co/400x300/ecfdf5/059669?text=PHYSCAL-BIO+Starter+Pack'" alt="PHYSCAL-BIO Starter Pack" class="w-full h-auto max-h-40 object-contain">
+                                    </div>
+                                    <div class="flex-1 flex flex-col justify-center">
+                                        <h3 class="text-xl font-bold text-slate-800 font-heading">PHYSCAL-BIO Starter Pack</h3>
+                                        <p class="text-2xl font-bold text-physcal-600 my-2">Rp 35.000</p>
+                                        <div class="bg-white p-3 rounded-xl border border-emerald-100 mb-4 text-xs text-slate-600 space-y-1.5 shadow-sm">
+                                            <span class="font-bold text-slate-700 block mb-1">Isi Paket:</span>
+                                            <div class="flex items-center gap-2"><i class="fa-solid fa-spray-can text-physcal-600"></i> 1 × PHYSCAL-BIO Coating Spray 100 mL (F3)</div>
+                                            <div class="flex items-center gap-2"><i class="fa-solid fa-flask text-teal-600"></i> 1 × Refill Larutan Coating 250 mL</div>
+                                            <div class="flex items-center gap-2"><i class="fa-solid fa-qrcode text-slate-500"></i> 1 × Kartu Akses & Panduan PHYSCAL-CHECK</div>
+                                        </div>
+                                        <button onclick="addToCart('p_pack', 35000, 'PHYSCAL-BIO Starter Pack')" class="w-full sm:w-auto bg-physcal-600 hover:bg-physcal-700 text-white font-bold py-2.5 px-6 rounded-xl transition shadow-md flex items-center justify-center gap-2 text-sm">
+                                            <i class="fa-solid fa-cart-plus"></i> Tambah ke Keranjang
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PRODUK SATUAN -->
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fa-solid fa-box text-teal-600"></i> Produk Satuan</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div class="border border-emerald-100 rounded-2xl p-5 bg-white flex flex-col relative shadow-sm hover:shadow-md transition">
+                                        <span class="absolute top-3 right-3 bg-emerald-50 text-physcal-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase border border-emerald-200">Spray</span>
+                                        <div class="w-full bg-emerald-50/40 rounded-xl border border-emerald-100 flex items-center justify-center p-4 mb-4 min-h-[140px]">
+                                            <img src="physcal-spray-100ml.png" onerror="this.src='https://placehold.co/300x300/ecfdf5/059669?text=PHYSCAL-BIO+Spray+100mL'" alt="PHYSCAL-BIO Spray 100 mL" class="w-full h-auto max-h-32 object-contain">
+                                        </div>
+                                        <h4 class="font-bold text-slate-800 text-md leading-tight">PHYSCAL-BIO Spray 100 mL</h4>
+                                        <p class="text-[11px] text-slate-500 mt-1 mb-2">Formulasi F3 (3% Ekstrak Ciplukan) siap semprot untuk buah segar.</p>
+                                        <p class="text-lg font-bold text-physcal-600 mb-4">Rp 18.000</p>
+                                        <button onclick="addToCart('p_spray', 18000, 'PHYSCAL-BIO Spray 100 mL')" class="mt-auto w-full bg-physcal-800 hover:bg-physcal-900 text-white font-bold py-2 rounded-xl transition flex items-center justify-center gap-2 text-xs">
+                                            <i class="fa-solid fa-cart-plus"></i> Tambah
+                                        </button>
+                                    </div>
+
+                                    <div class="border border-emerald-100 rounded-2xl p-5 bg-white flex flex-col relative shadow-sm hover:shadow-md transition">
+                                        <span class="absolute top-3 right-3 bg-emerald-50 text-physcal-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase border border-emerald-200">Dipping</span>
+                                        <div class="w-full bg-emerald-50/40 rounded-xl border border-emerald-100 flex items-center justify-center p-4 mb-4 min-h-[140px]">
+                                            <img src="physcal-dipping-250ml.png" onerror="this.src='https://placehold.co/300x300/f0fdfa/0d9488?text=PHYSCAL-BIO+Refill+250mL'" alt="PHYSCAL-BIO Dipping Refill" class="w-full h-auto max-h-32 object-contain">
+                                        </div>
+                                        <h4 class="font-bold text-slate-800 text-md leading-tight">PHYSCAL-BIO Refill / Dipping 250 mL</h4>
+                                        <p class="text-[11px] text-slate-500 mt-1 mb-2">Larutan pelapis celup & isi ulang skala UMKM/pedagang buah.</p>
+                                        <p class="text-lg font-bold text-physcal-600 mb-4">Rp 25.000</p>
+                                        <button onclick="addToCart('p_refill', 25000, 'PHYSCAL-BIO Refill 250 mL')" class="mt-auto w-full bg-physcal-800 hover:bg-physcal-900 text-white font-bold py-2 rounded-xl transition flex items-center justify-center gap-2 text-xs">
+                                            <i class="fa-solid fa-cart-plus"></i> Tambah
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cart Summary -->
+                        <div class="w-full lg:w-1/3 bg-gradient-to-b from-emerald-900 to-teal-950 text-white rounded-2xl p-6 flex flex-col shadow-lg">
+                            <h3 class="text-lg font-bold font-heading border-b border-emerald-800 pb-3 mb-4 flex justify-between items-center">
+                                Ringkasan Belanja <span id="cart-badge" class="bg-emerald-500 text-emerald-950 font-bold text-xs px-2.5 py-1 rounded-full">0 Item</span>
+                            </h3>
+                            <div id="cart-items" class="flex-1 flex flex-col justify-center items-center text-emerald-200/70 space-y-2 py-10">
+                                <i class="fa-solid fa-basket-shopping text-4xl mb-2"></i>
+                                <p class="text-sm">Keranjang masih kosong</p>
+                            </div>
+                            <div id="cart-total-area" class="hidden mt-auto pt-4 border-t border-emerald-800 space-y-4">
+                                <div class="flex justify-between items-center"><span class="text-sm text-emerald-200">Total Harga</span><span id="cart-total" class="text-xl font-bold text-white">Rp 0</span></div>
+                                <button onclick="checkout()" class="w-full bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-bold py-3 rounded-xl transition">Checkout Pesanan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB: FEEDBACK ==================== -->
+                <div id="tab-dash-feedback" class="tab-content hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-emerald-100 max-w-3xl mx-auto">
+                        <div class="text-center mb-8">
+                            <div class="w-14 h-14 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-3 text-amber-500 text-2xl border border-emerald-200"><i class="fa-solid fa-star"></i></div>
+                            <h2 class="text-2xl font-bold font-heading text-slate-800">Feedback & Evaluasi PHYSCAL-BIO</h2>
+                            <p class="text-sm text-slate-500 mt-2">Bantu kami menyempurnakan formulasi <em>Active Edible Coating</em> dan platform PHYSCAL-CHECK.</p>
+                        </div>
+                        <form id="form-feedback" onsubmit="submitFeedback(event)" class="space-y-5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-2">Penilaian Anda terhadap Sistem PHYSCAL-BIO</label>
+                                <div class="flex gap-2 text-2xl text-slate-200 cursor-pointer" id="star-rating">
+                                    <i class="fa-solid fa-star hover:text-amber-400 transition" onclick="setRating(1)"></i><i class="fa-solid fa-star hover:text-amber-400 transition" onclick="setRating(2)"></i><i class="fa-solid fa-star hover:text-amber-400 transition" onclick="setRating(3)"></i><i class="fa-solid fa-star hover:text-amber-400 transition" onclick="setRating(4)"></i><i class="fa-solid fa-star hover:text-amber-400 transition" onclick="setRating(5)"></i>
+                                </div>
+                                <input type="hidden" id="feedback-rating" value="0" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-2">Kategori Evaluasi</label>
+                                <select class="w-full p-3 rounded-xl border border-emerald-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none bg-white">
+                                    <option>Efektivitas Active Edible Coating</option>
+                                    <option>Fitur PHYSCAL-CHECK (Log & Kurva)</option>
+                                    <option>Live Fresh-Check AI Scanner</option>
+                                    <option>Peta Mitra Kawasan Malang</option>
+                                    <option>Lainnya</option>
+                                </select>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-2">Kritik, Saran, & Pengalaman Uji</label><textarea rows="4" placeholder="Tuliskan masukan Anda mengenai PHYSCAL-BIO..." class="w-full p-3 rounded-xl border border-emerald-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none resize-none" required></textarea></div>
+                            <button type="submit" class="w-full bg-physcal-600 hover:bg-physcal-700 text-white font-bold py-3 rounded-xl shadow-md transition">Kirim Feedback</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB: CONTACT & SUPPORT ==================== -->
+                <div id="tab-dash-contact" class="tab-content hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-emerald-100 max-w-3xl mx-auto text-center">
+                        <div class="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-200 shadow-inner"><i class="fa-solid fa-headset text-4xl text-physcal-600"></i></div>
+                        <h2 class="text-3xl font-bold font-heading text-slate-800 mb-2">Contact & Support</h2>
+                        <p class="text-sm text-slate-500 mb-8 max-w-md mx-auto">Hubungi tim pengembang <strong>PHYSCAL-BIO</strong> untuk informasi uji formulasi, kemitraan pedagang buah kawasan Malang, atau dukungan teknis PHYSCAL-CHECK.</p>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <a href="tel:081331965094" class="block p-5 border border-emerald-100 rounded-2xl hover:bg-emerald-50 hover:border-emerald-300 transition group">
+                                <i class="fa-brands fa-whatsapp text-3xl text-physcal-600 mb-3 group-hover:scale-110 transition-transform"></i>
+                                <h3 class="font-bold text-slate-800">Tim PHYSCAL-BIO</h3>
+                                <p class="text-sm text-slate-500 mt-1">0813-3196-5094</p>
+                            </a>
+                            <a href="https://instagram.com/physcalbio" target="_blank" class="block p-5 border border-emerald-100 rounded-2xl hover:bg-teal-50 hover:border-teal-300 transition group">
+                                <i class="fa-brands fa-instagram text-3xl text-teal-600 mb-3 group-hover:scale-110 transition-transform"></i>
+                                <h3 class="font-bold text-slate-800">Instagram</h3>
+                                <p class="text-sm text-slate-500 mt-1">@physcalbio</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- CUSTOM MODAL -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[70] hidden flex-col items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 transform transition-all duration-300 scale-95 opacity-0 border border-emerald-100" id="custom-modal-content">
+            <h3 id="custom-modal-title" class="text-lg font-bold text-slate-800 mb-2 font-heading">Informasi</h3>
+            <p id="custom-modal-desc" class="text-sm text-slate-600 mb-6 leading-relaxed">Pesan disini.</p>
+            <input type="number" step="0.1" id="custom-modal-input" class="hidden w-full p-3 border border-emerald-200 rounded-xl text-sm mb-5 focus:ring-2 focus:ring-physcal-500 outline-none" placeholder="">
+            <div class="flex justify-end gap-3">
+                <button id="custom-modal-btn-cancel" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition">Batal</button>
+                <button id="custom-modal-btn-confirm" class="px-5 py-2.5 bg-physcal-600 hover:bg-physcal-700 text-white text-sm font-semibold rounded-xl transition shadow-lg shadow-emerald-900/20">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script>
+        /* ==================== THEME TOGGLE ==================== */
+        function initTheme() {
+            const saved = localStorage.getItem('physcal_theme');
+            if (saved === 'dark') {
+                document.documentElement.classList.add('dark');
+                const ic = document.getElementById('themeIcon');
+                if (ic) ic.className = 'fa-solid fa-sun text-sm text-amber-300';
+            }
+        }
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('physcal_theme', isDark ? 'dark' : 'light');
+            const ic = document.getElementById('themeIcon');
+            if (ic) ic.className = isDark ? 'fa-solid fa-sun text-sm text-amber-300' : 'fa-solid fa-moon text-sm';
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+                tab.classList.remove('block');
+            });
+
+            const target = document.getElementById('tab-dash-' + tabName);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.add('block');
+                document.getElementById('main-content').scrollTo(0, 0);
+            }
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabName) {
+                    btn.classList.add('bg-emerald-50', 'text-physcal-800', 'font-semibold');
+                    btn.classList.remove('text-slate-600');
+                } else {
+                    btn.classList.remove('bg-emerald-50', 'text-physcal-800', 'font-semibold');
+                    btn.classList.add('text-slate-600');
+                }
+            });
+
+            if (tabName === 'fruitprofile' && document.getElementById('fruit-grid').innerHTML === '') {
+                renderFruitProfiles();
+            }
+
+            if (tabName === 'physcalcheck') {
+                setTimeout(() => renderPhyscalCheckUI(), 120);
+            }
+
+            if (tabName === 'mitra') {
+                setTimeout(() => {
+                    if (!map) renderMitraList();
+                    if (map) map.invalidateSize();
+                }, 200);
+            }
+
+            if (tabName !== 'freshcheck') stopAnalyzerCamera();
+            if (window.innerWidth < 768) {
+                const sb = document.getElementById('sidebar');
+                if (!sb.classList.contains('-translate-x-full')) sb.classList.add('-translate-x-full');
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        }
+
+        /* ==================== MODAL SYSTEM ==================== */
+        let modalCb = null, modalInp = false;
+        function showModal(opts, cb) {
+            document.getElementById('custom-modal-title').innerText = opts.title || 'Informasi';
+            document.getElementById('custom-modal-desc').innerText = opts.desc || '';
+            const bC = document.getElementById('custom-modal-btn-cancel');
+            const bO = document.getElementById('custom-modal-btn-confirm');
+            const inp = document.getElementById('custom-modal-input');
+            bO.innerText = opts.confirmText || 'OK';
+            modalCb = cb;
+            modalInp = !!opts.isInput;
+
+            opts.showCancel ? bC.classList.remove('hidden') : bC.classList.add('hidden');
+            if (opts.isInput) {
+                inp.classList.remove('hidden');
+                inp.placeholder = opts.inputPlaceholder || 'Masukkan angka...';
+                inp.value = '';
+            } else {
+                inp.classList.add('hidden');
+            }
+
+            if (opts.type === 'danger') {
+                bO.className = "px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold rounded-xl transition shadow-md";
+            } else {
+                bO.className = "px-5 py-2.5 bg-physcal-600 hover:bg-physcal-700 text-white text-sm font-semibold rounded-xl transition shadow-md";
+            }
+
+            const m = document.getElementById('custom-modal');
+            const mc = document.getElementById('custom-modal-content');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            setTimeout(() => {
+                mc.classList.remove('scale-95', 'opacity-0');
+                mc.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+        function closeModal() {
+            const m = document.getElementById('custom-modal');
+            const mc = document.getElementById('custom-modal-content');
+            mc.classList.remove('scale-100', 'opacity-100');
+            mc.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => { m.classList.add('hidden'); m.classList.remove('flex'); }, 200);
+        }
+        document.getElementById('custom-modal-btn-cancel').addEventListener('click', () => {
+            closeModal();
+            if (modalCb) modalCb(modalInp ? null : false);
+        });
+        document.getElementById('custom-modal-btn-confirm').addEventListener('click', () => {
+            closeModal();
+            if (modalCb) modalCb(modalInp ? document.getElementById('custom-modal-input').value : true);
+        });
+
+        /* ==================== PHYSCAL-CHECK LOG & CHART ==================== */
+        let physcalRecords = JSON.parse(localStorage.getItem('physcal_check_records')) || [];
+        let weightLossChart = null;
+
+        function calculateWeightLoss() {
+            const initW = parseFloat(document.getElementById('pc-init-weight').value) || 0;
+            const currW = parseFloat(document.getElementById('pc-curr-weight').value) || 0;
+            const badge = document.getElementById('pc-loss-badge');
+            if (initW > 0 && currW <= initW) {
+                const loss = ((initW - currW) / initW) * 100;
+                badge.textContent = `Susut: ${loss.toFixed(2)}%`;
+                badge.className = loss > 10
+                    ? 'text-[11px] font-bold px-2 py-0.5 rounded bg-rose-600 text-white'
+                    : 'text-[11px] font-bold px-2 py-0.5 rounded bg-physcal-600 text-white';
+            } else if (currW > initW) {
+                badge.textContent = 'Bobot akhir > awal';
+                badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500 text-white';
+            } else {
+                badge.textContent = 'Susut: 0.00%';
+            }
+        }
+
+        function savePhyscalRecord(e) {
+            e.preventDefault();
+            const initW = parseFloat(document.getElementById('pc-init-weight').value);
+            const currW = parseFloat(document.getElementById('pc-curr-weight').value);
+            if (currW > initW) {
+                showModal({ title: 'Validasi Bobot', desc: 'Bobot hari ini tidak boleh melebihi bobot awal (H-0).', type: 'danger' });
+                return;
+            }
+            const weightLoss = parseFloat((((initW - currW) / initW) * 100).toFixed(2));
+            physcalRecords.push({
+                id: 'pc-' + Date.now(),
+                fruitType: document.getElementById('pc-fruit-type').value,
+                storageDay: parseInt(document.getElementById('pc-storage-day').value, 10),
+                formulation: document.getElementById('pc-formulation').value,
+                initialWeight: initW,
+                currentWeight: currW,
+                weightLoss,
+                colorScore: parseInt(document.getElementById('pc-color-score').value, 10),
+                textureScore: parseInt(document.getElementById('pc-texture-score').value, 10),
+                surfaceCondition: document.getElementById('pc-surface').value,
+                notes: document.getElementById('pc-notes').value.trim() || '-'
+            });
+            physcalRecords.sort((a, b) => a.storageDay - b.storageDay);
+            localStorage.setItem('physcal_check_records', JSON.stringify(physcalRecords));
+            document.getElementById('pc-notes').value = '';
+            renderPhyscalCheckUI();
+            showModal({ title: 'Data Tersimpan', desc: 'Hasil pengamatan mutu PHYSCAL-CHECK berhasil dicatat.' });
+        }
+
+        function deletePhyscalRecord(id) {
+            physcalRecords = physcalRecords.filter(r => r.id !== id);
+            localStorage.setItem('physcal_check_records', JSON.stringify(physcalRecords));
+            renderPhyscalCheckUI();
+        }
+
+        function loadSamplePhyscalData() {
+            physcalRecords = [
+                { id: 's1', fruitType: 'Pisang Cavendish', storageDay: 0, formulation: 'F0 - Kontrol (Tanpa Coating)', initialWeight: 150, currentWeight: 150, weightLoss: 0, colorScore: 5, textureScore: 5, surfaceCondition: 'Mulus, Lapisan Coating Merata, Bebas Jamur', notes: 'Suhu ruang Malang 24°C' },
+                { id: 's2', fruitType: 'Pisang Cavendish', storageDay: 0, formulation: 'F3 - PHYSCAL-BIO Optimal (3.0% Ekstrak Ciplukan)', initialWeight: 150, currentWeight: 150, weightLoss: 0, colorScore: 5, textureScore: 5, surfaceCondition: 'Mulus, Lapisan Coating Merata, Bebas Jamur', notes: 'Coating kering merata' },
+                { id: 's3', fruitType: 'Pisang Cavendish', storageDay: 3, formulation: 'F0 - Kontrol (Tanpa Coating)', initialWeight: 150, currentWeight: 140.4, weightLoss: 6.4, colorScore: 3, textureScore: 3, surfaceCondition: 'Mulai Muncul Bercak / Lesi Ringan', notes: 'Mulai muncul sugar spots' },
+                { id: 's4', fruitType: 'Pisang Cavendish', storageDay: 3, formulation: 'F2 - PHYSCAL-BIO (1.5% Ekstrak Ciplukan)', initialWeight: 150, currentWeight: 144.8, weightLoss: 3.47, colorScore: 4, textureScore: 4, surfaceCondition: 'Mulus, Lapisan Coating Merata, Bebas Jamur', notes: 'Warna masih cerah' },
+                { id: 's5', fruitType: 'Pisang Cavendish', storageDay: 3, formulation: 'F3 - PHYSCAL-BIO Optimal (3.0% Ekstrak Ciplukan)', initialWeight: 150, currentWeight: 146.1, weightLoss: 2.6, colorScore: 5, textureScore: 5, surfaceCondition: 'Mulus, Lapisan Coating Merata, Bebas Jamur', notes: 'Tekstur sangat padat' },
+                { id: 's6', fruitType: 'Pisang Cavendish', storageDay: 6, formulation: 'F0 - Kontrol (Tanpa Coating)', initialWeight: 150, currentWeight: 129.6, weightLoss: 13.6, colorScore: 2, textureScore: 2, surfaceCondition: 'Terdapat Miselium Jamur / Pembusukan Awal', notes: 'Kulit menghitam di pangkal' },
+                { id: 's7', fruitType: 'Pisang Cavendish', storageDay: 6, formulation: 'F2 - PHYSCAL-BIO (1.5% Ekstrak Ciplukan)', initialWeight: 150, currentWeight: 139.2, weightLoss: 7.2, colorScore: 4, textureScore: 4, surfaceCondition: 'Sedikit Keriput, Bebas Pertumbuhan Kapang', notes: 'Masih layak konsumsi' },
+                { id: 's8', fruitType: 'Pisang Cavendish', storageDay: 6, formulation: 'F3 - PHYSCAL-BIO Optimal (3.0% Ekstrak Ciplukan)', initialWeight: 150, currentWeight: 141.6, weightLoss: 5.6, colorScore: 4, textureScore: 4, surfaceCondition: 'Mulus, Lapisan Coating Merata, Bebas Jamur', notes: 'Penghambatan browning sangat baik' }
+            ];
+            localStorage.setItem('physcal_check_records', JSON.stringify(physcalRecords));
+            renderPhyscalCheckUI();
+            showModal({ title: 'Data Contoh Dimuat', desc: 'Kurva perbandingan Kontrol (F0) vs PHYSCAL-BIO (F2 & F3) siap dianalisis.' });
+        }
+
+        function clearPhyscalRecords() {
+            showModal({ title: 'Reset Log PHYSCAL-CHECK', desc: 'Hapus seluruh riwayat pencatatan mutu yang tersimpan?', showCancel: true, type: 'danger', confirmText: 'Hapus' }, ok => {
+                if (!ok) return;
+                physcalRecords = [];
+                localStorage.setItem('physcal_check_records', JSON.stringify(physcalRecords));
+                renderPhyscalCheckUI();
+            });
+        }
+
+        function renderPhyscalCheckUI() {
+            const filter = document.getElementById('pc-filter-fruit')?.value || 'ALL';
+            const filtered = filter === 'ALL' ? physcalRecords : physcalRecords.filter(r => r.fruitType === filter);
+
+            document.getElementById('pc-stat-total').textContent = filtered.length;
+            document.getElementById('pc-count-label').textContent = `${filtered.length} data`;
+
+            const ctrl = filtered.filter(r => r.formulation.startsWith('F0') && r.storageDay > 0);
+            const trt = filtered.filter(r => !r.formulation.startsWith('F0') && r.storageDay > 0);
+
+            const avgCtrl = ctrl.length ? ctrl.reduce((a, c) => a + c.weightLoss, 0) / ctrl.length : 0;
+            const avgTrt = trt.length ? trt.reduce((a, c) => a + c.weightLoss, 0) / trt.length : 0;
+
+            document.getElementById('pc-stat-control').textContent = `${avgCtrl.toFixed(1)}%`;
+            document.getElementById('pc-stat-treated').textContent = `${avgTrt.toFixed(1)}%`;
+
+            if (avgCtrl > 0) {
+                const eff = ((avgCtrl - avgTrt) / avgCtrl) * 100;
+                const txt = `${eff > 0 ? '+' : ''}${eff.toFixed(1)}%`;
+                document.getElementById('pc-stat-eff').textContent = txt;
+                const ov = document.getElementById('overviewEffStat');
+                if (ov) ov.textContent = txt;
+            } else {
+                document.getElementById('pc-stat-eff').textContent = '-';
+            }
+
+            const tbody = document.getElementById('pc-records-tbody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Belum ada data. Isi formulir atau klik <b>Muat Data Contoh</b> di atas.</td></tr>`;
+            } else {
+                tbody.innerHTML = filtered.map(item => {
+                    const isCtrl = item.formulation.startsWith('F0');
+                    const badge = isCtrl ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-physcal-700 border-emerald-200';
+                    return `
+                        <tr class="hover:bg-emerald-50/30">
+                            <td class="px-3 py-2.5 font-bold text-slate-800 whitespace-nowrap">H-${item.storageDay}</td>
+                            <td class="px-3 py-2.5">
+                                <div class="font-semibold text-slate-800">${item.fruitType}</div>
+                                <span class="inline-block mt-0.5 px-2 py-0.5 rounded border text-[10px] font-medium ${badge}">${item.formulation}</span>
+                            </td>
+                            <td class="px-3 py-2.5 whitespace-nowrap">
+                                <span class="font-bold ${item.weightLoss > 10 ? 'text-rose-600' : 'text-physcal-700'}">${item.weightLoss.toFixed(2)}%</span>
+                                <span class="block text-[10px] text-slate-400">${item.initialWeight}g → ${item.currentWeight}g</span>
+                            </td>
+                            <td class="px-3 py-2.5 whitespace-nowrap">W: <b>${item.colorScore}/5</b> | T: <b>${item.textureScore}/5</b></td>
+                            <td class="px-3 py-2.5 max-w-[160px]"><div class="truncate text-slate-700" title="${item.surfaceCondition}">${item.surfaceCondition}</div><div class="text-[10px] text-slate-400 truncate">${item.notes}</div></td>
+                            <td class="px-3 py-2.5 text-right"><button onclick="deletePhyscalRecord('${item.id}')" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash"></i></button></td>
+                        </tr>`;
+                }).join('');
+            }
+
+            renderWeightLossChart(filtered);
+        }
+
+        function renderWeightLossChart(data) {
+            const canvas = document.getElementById('weightLossChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const days = [...new Set(data.map(d => d.storageDay))].sort((a, b) => a - b);
+            const labels = days.length ? days.map(d => `H-${d}`) : ['H-0'];
+
+            const forms = [
+                { key: 'F0', label: 'F0 - Kontrol', color: '#e11d48', bg: 'rgba(225,29,72,0.1)' },
+                { key: 'F1', label: 'F1 - Pati+Selulosa', color: '#f59e0b', bg: 'rgba(245,158,11,0.1)' },
+                { key: 'F2', label: 'F2 - PHYSCAL 1.5%', color: '#0d9488', bg: 'rgba(13,148,136,0.1)' },
+                { key: 'F3', label: 'F3 - PHYSCAL 3.0%', color: '#059669', bg: 'rgba(5,150,105,0.15)' }
+            ];
+
+            const datasets = forms.map(f => {
+                const pts = days.map(day => {
+                    const m = data.filter(d => d.storageDay === day && d.formulation.startsWith(f.key));
+                    return m.length ? parseFloat((m.reduce((s, i) => s + i.weightLoss, 0) / m.length).toFixed(2)) : null;
+                });
+                if (pts.every(p => p === null)) return null;
+                return { label: f.label, data: pts, borderColor: f.color, backgroundColor: f.bg, borderWidth: 2.5, tension: 0.3, spanGaps: true, pointRadius: 4 };
+            }).filter(Boolean);
+
+            if (weightLossChart) weightLossChart.destroy();
+            weightLossChart = new Chart(ctx, {
+                type: 'line',
+                data: { labels, datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+                    scales: {
+                        y: { beginAtZero: true, title: { display: true, text: 'Susut Bobot (%)' }, grid: { color: '#e2e8f0' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        /* ==================== ZONA MUTU & BIOAKTIF ==================== */
+        function updateZone(z) {
+            const z1 = document.getElementById('zone1'), z2 = document.getElementById('zone2'), z3 = document.getElementById('zone3');
+            [z1, z2, z3].forEach(el => { el.classList.remove('opacity-100'); el.classList.add('opacity-40'); });
+            const title = document.getElementById('zoneTitleOut'), sub = document.getElementById('zoneSubtitle'), ph = document.getElementById('zonePhOut'), eth = document.getElementById('zoneEthOut'), desc = document.getElementById('zoneDescOut'), circle = document.getElementById('zoneColorCircle'), badge = document.getElementById('zoneBadgeOut');
+
+            if (z === 1) {
+                z1.classList.replace('opacity-40', 'opacity-100');
+                sub.className = "text-[10px] font-bold uppercase tracking-wider text-physcal-700";
+                sub.innerText = "Proteksi Aktif Stabil";
+                title.innerText = "Lapisan Coating Utuh & Penghambatan Oksidasi Optimal";
+                ph.innerText = "Lapisan Merata (Susut < 5%)";
+                eth.innerText = "Antioksidan & Antimikroba Tinggi";
+                desc.innerText = "Matriks pati singkong yang diperkuat selulosa batang pisang sukses menahan transpirasi air. Bioaktif flavonoid & fisalin dari kelopak ciplukan efektif mencegah pertumbuhan jamur permukaan.";
+                circle.className = "flex-shrink-0 w-24 h-24 rounded-full border-4 shadow-inner flex items-center justify-center font-bold text-white text-lg transition-colors duration-500 bg-emerald-500 border-emerald-200";
+                circle.innerText = "< 5%";
+                badge.className = "bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold uppercase";
+                badge.innerText = "Status: OPTIMAL";
+            } else if (z === 2) {
+                z2.classList.replace('opacity-40', 'opacity-100');
+                sub.className = "text-[10px] font-bold uppercase tracking-wider text-amber-700";
+                sub.innerText = "Fase Pematangan & Transisi";
+                title.innerText = "Peningkatan Respirasi Ringan — Prioritaskan Konsumsi";
+                ph.innerText = "Sedikit Keriput (Susut 5–10%)";
+                eth.innerText = "Proteksi Bioaktif Moderat";
+                desc.innerText = "Buah memasuki fase matang optimal atau mulai mengalami kehilangan kelembapan bertahap. Periksa kondisi visual melalui PHYSCAL-CHECK dan prioritaskan pengeluaran stok (FIFO).";
+                circle.className = "flex-shrink-0 w-24 h-24 rounded-full border-4 shadow-inner flex items-center justify-center font-bold text-white text-lg transition-colors duration-500 bg-amber-500 border-amber-200";
+                circle.innerText = "5–10%";
+                badge.className = "bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-bold uppercase";
+                badge.innerText = "Status: CHECK";
+            } else {
+                z3.classList.replace('opacity-40', 'opacity-100');
+                sub.className = "text-[10px] font-bold uppercase tracking-wider text-rose-700";
+                sub.innerText = "Batas Umur Simpan Tercapai";
+                title.innerText = "Penurunan Mutu Lanjut — Arahkan ke Food Rescue";
+                ph.innerText = "Keriput / Bercak (Susut > 10%)";
+                eth.innerText = "Risiko Pembusukan Meningkat";
+                desc.innerText = "Buah mengalami pelunakan signifikan atau muncul bercak pencokelatan. Segera pisahkan dari batch segar agar tidak menular, lalu olah melalui modul Food Rescue Engine.";
+                circle.className = "flex-shrink-0 w-24 h-24 rounded-full border-4 shadow-inner flex items-center justify-center font-bold text-white text-lg transition-colors duration-500 bg-rose-700 border-rose-300";
+                circle.innerText = "> 10%";
+                badge.className = "bg-rose-100 text-rose-800 px-3 py-1 rounded-full text-xs font-bold uppercase";
+                badge.innerText = "Status: LESS FRESH";
+            }
+        }
+
+        /* ==================== LIVE FRESH-CHECK AI (CAMERA + UPLOAD) ==================== */
+        let streamVideo = null, animationFrame = null;
+        let classificationRunning = false, classificationBusy = false, classificationLastTime = 0;
+        let lastScanResult = null;
+
+        function rgbToHsv(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+            let h = 0;
+            if (d !== 0) {
+                if (max === r) h = ((g - b) / d) % 6;
+                else if (max === g) h = (b - r) / d + 2;
+                else h = (r - g) / d + 4;
+                h *= 60;
+                if (h < 0) h += 360;
+            }
+            return { h, s: max === 0 ? 0 : d / max, v: max };
+        }
+
+        function processCanvasPixels(ctx, sampleSize) {
+            const data = ctx.getImageData(0, 0, sampleSize, sampleSize).data;
+            let sumR = 0, sumG = 0, sumB = 0, weightSum = 0, satSum = 0, valSum = 0, darkBrownPx = 0, totalPx = 0;
+
+            for (let y = 8; y < sampleSize - 8; y += 4) {
+                for (let x = 8; x < sampleSize - 8; x += 4) {
+                    const i = (y * sampleSize + x) * 4;
+                    const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+                    if (a < 200) continue;
+                    const hsv = rgbToHsv(r, g, b);
+                    totalPx++;
+                    if (hsv.v < 0.25 || (hsv.h >= 10 && hsv.h <= 35 && hsv.v < 0.45)) darkBrownPx++;
+                    if (hsv.v < 0.1 || (hsv.s < 0.08 && hsv.v > 0.94)) continue;
+                    const w = Math.max(0.25, hsv.s) * (0.5 + hsv.v);
+                    sumR += r * w; sumG += g * w; sumB += b * w; satSum += hsv.s * w; valSum += hsv.v * w; weightSum += w;
+                }
+            }
+            if (!weightSum || totalPx < 20) return false;
+
+            const avgR = Math.round(sumR / weightSum), avgG = Math.round(sumG / weightSum), avgB = Math.round(sumB / weightSum);
+            const avgS = satSum / weightSum, avgV = valSum / weightSum;
+            const hue = Math.round(rgbToHsv(avgR, avgG, avgB).h);
+            const brownRatio = darkBrownPx / totalPx;
+
+            let status = 'OPTIMAL FRESH', score = 92, colorEst = 5, texEst = 5;
+            let rec = 'Permukaan buah tampak cerah dan merata. Lapisan PHYSCAL-BIO bekerja baik menjaga kesegaran.';
+
+            if (brownRatio > 0.35 || avgV < 0.36) {
+                status = 'LESS FRESH';
+                score = Math.max(42, Math.round(62 - brownRatio * 30));
+                colorEst = 2; texEst = 2;
+                rec = 'Terdeteksi area gelap/browning cukup tinggi. Segera evaluasi kondisi kulit dan arahkan ke Food Rescue jika mulai melunak.';
+            } else if (brownRatio > 0.16 || avgV < 0.55 || avgS < 0.22) {
+                status = 'CHECK';
+                score = Math.round(74 + avgV * 12);
+                colorEst = 3; texEst = 4;
+                rec = 'Buah memasuki fase transisi pematangan. Catat bobot harian di PHYSCAL-CHECK dan prioritaskan distribusi FIFO.';
+            } else {
+                score = Math.min(98, Math.round(85 + avgS * 12));
+                colorEst = score >= 90 ? 5 : 4;
+                texEst = score >= 90 ? 5 : 4;
+            }
+
+            document.getElementById('valRgb').textContent = `(${avgR}, ${avgG}, ${avgB})`;
+            document.getElementById('valHue').textContent = `${hue}°`;
+            document.getElementById('valQualityScore').textContent = `${score} / 100`;
+            document.getElementById('valColorEst').textContent = `${colorEst} / 5`;
+            document.getElementById('valTexEst').textContent = `${texEst} / 5`;
+            document.getElementById('aiRecommendation').textContent = rec;
+
+            const cp = document.getElementById('aiColorPreview');
+            cp.style.backgroundColor = `rgb(${avgR}, ${avgG}, ${avgB})`;
+            cp.innerHTML = '<i class="fa-solid fa-droplet text-white text-xl drop-shadow"></i>';
+
+            const badge = document.getElementById('aiBadge');
+            const title = document.getElementById('aiStatusTitle');
+            if (status === 'OPTIMAL FRESH') {
+                badge.className = 'bg-emerald-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase';
+                badge.textContent = 'OPTIMAL';
+                title.textContent = 'Segar Optimal (Terproteksi)';
+            } else if (status === 'CHECK') {
+                badge.className = 'bg-amber-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase';
+                badge.textContent = 'CHECK';
+                title.textContent = 'Transisi Pematangan';
+            } else {
+                badge.className = 'bg-rose-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase';
+                badge.textContent = 'LESS FRESH';
+                title.textContent = 'Indikasi Browning / Lanjut';
+            }
+
+            lastScanResult = { status, score, colorEst, texEst };
+            document.getElementById('btnCopyToPhyscal').disabled = false;
+            return true;
+        }
+
+        function classifyCameraFrame() {
+            const video = document.getElementById('liveCameraFeed');
+            const canvas = document.getElementById('liveCameraCanvas');
+            if (!video || !canvas || !streamVideo || video.readyState < 2 || video.videoWidth < 2) return false;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            const side = Math.max(2, Math.floor(Math.min(video.videoWidth, video.videoHeight) * 0.45));
+            const sx = Math.floor((video.videoWidth - side) / 2), sy = Math.floor((video.videoHeight - side) / 2);
+            canvas.width = 160; canvas.height = 160;
+            ctx.drawImage(video, sx, sy, side, side, 0, 0, 160, 160);
+            return processCanvasPixels(ctx, 160);
+        }
+
+        function analyzeUploadedPhoto(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            stopAnalyzerCamera();
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    const preview = document.getElementById('uploadedPhotoPreview');
+                    preview.src = ev.target.result;
+                    preview.classList.remove('hidden');
+                    const canvas = document.getElementById('liveCameraCanvas');
+                    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                    const side = Math.min(img.width, img.height) * 0.6;
+                    const sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+                    canvas.width = 160; canvas.height = 160;
+                    ctx.drawImage(img, sx, sy, side, side, 0, 0, 160, 160);
+                    processCanvasPixels(ctx, 160);
+                    const st = document.getElementById('camLiveStatus');
+                    st.textContent = '[ FOTO DIANALISIS ]';
+                    st.className = 'absolute top-4 left-4 z-20 bg-teal-600/85 text-white font-mono text-[10px] px-3 py-1.5 rounded-md border border-white/20 uppercase';
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function copyScanToPhyscalCheck() {
+            if (!lastScanResult) return;
+            document.getElementById('pc-color-score').value = lastScanResult.colorEst;
+            document.getElementById('pc-texture-score').value = lastScanResult.texEst;
+            document.getElementById('pc-notes').value = `Live Fresh-Check (${lastScanResult.score}/100): ${lastScanResult.status}`;
+            switchTab('physcalcheck');
+            showModal({ title: 'Berhasil Disalin', desc: 'Skor visual dari Live Fresh-Check telah diisi otomatis ke form PHYSCAL-CHECK.' });
+        }
+
+        function stopLiveClassification() {
+            classificationRunning = false; classificationBusy = false;
+            if (animationFrame) { cancelAnimationFrame(animationFrame); animationFrame = null; }
+        }
+
+        async function startAnalyzerCamera(mode) {
+            const video = document.getElementById('liveCameraFeed');
+            const preview = document.getElementById('uploadedPhotoPreview');
+            const status = document.getElementById('camLiveStatus');
+            preview.classList.add('hidden');
+            stopAnalyzerCamera();
+
+            status.textContent = '[ MEMINTA AKSES KAMERA... ]';
+            status.className = 'absolute top-4 left-4 z-20 bg-amber-600/80 text-white font-mono text-[10px] px-3 py-1.5 rounded-md uppercase';
+
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Browser tidak mendukung akses kamera.');
+                streamVideo = await navigator.mediaDevices.getUserMedia({
+                    audio: false,
+                    video: { facingMode: { ideal: mode === 'environment' ? 'environment' : 'user' }, width: { ideal: 1280 }, height: { ideal: 720 } }
+                });
+                video.srcObject = streamVideo;
+                await video.play();
+                status.textContent = '[ KAMERA LIVE ]';
+                status.className = 'absolute top-4 left-4 z-20 bg-emerald-600/85 text-white font-mono text-[10px] px-3 py-1.5 rounded-md uppercase';
+
+                classificationRunning = true;
+                const loop = ts => {
+                    if (!classificationRunning || !streamVideo) return;
+                    if (ts - classificationLastTime >= 220 && !classificationBusy) {
+                        classificationLastTime = ts; classificationBusy = true;
+                        try { classifyCameraFrame(); } finally { classificationBusy = false; }
+                    }
+                    animationFrame = requestAnimationFrame(loop);
+                };
+                animationFrame = requestAnimationFrame(loop);
+            } catch (err) {
+                status.textContent = '[ KAMERA ERROR ]';
+                status.className = 'absolute top-4 left-4 z-20 bg-rose-600/85 text-white font-mono text-[10px] px-3 py-1.5 rounded-md uppercase';
+                document.getElementById('aiRecommendation').textContent = err.message || 'Izin kamera ditolak. Gunakan tombol Unggah Foto sebagai alternatif.';
+            }
+        }
+
+        function stopAnalyzerCamera() {
+            stopLiveClassification();
+            const video = document.getElementById('liveCameraFeed');
+            if (streamVideo) { streamVideo.getTracks().forEach(t => t.stop()); streamVideo = null; }
+            if (video) { video.pause(); video.srcObject = null; }
+            const st = document.getElementById('camLiveStatus');
+            if (st) {
+                st.textContent = '[ KAMERA OFFLINE ]';
+                st.className = 'absolute top-4 left-4 z-20 bg-black/60 text-white font-mono text-[10px] px-3 py-1.5 rounded-md border border-white/20 uppercase';
+            }
+        }
+
+        /* ==================== INVENTORY, LAB, RESCUE ==================== */
+        let appInv = JSON.parse(localStorage.getItem('physcal_inventory')) || [];
+        let appRes = JSON.parse(localStorage.getItem('physcal_rescue')) || [];
+        function saveState() {
+            localStorage.setItem('physcal_inventory', JSON.stringify(appInv));
+            localStorage.setItem('physcal_rescue', JSON.stringify(appRes));
+        }
+
+        function renderInventory() {
+            const tb = document.getElementById('inv-tbody');
+            if (!tb) return;
+            if (appInv.length === 0) {
+                tb.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-slate-400 text-sm">Belum ada batch buah tersimpan.</td></tr>';
+                return;
+            }
+            appInv.sort((a, b) => new Date(a.date) - new Date(b.date));
+            tb.innerHTML = appInv.map((i, idx) => {
+                const d = new Date(i.date);
+                const diff = Math.max(0, Math.floor((new Date() - d) / 86400000));
+                const urg = diff >= 5;
+                return `<tr class="${urg ? 'bg-amber-50/70' : 'hover:bg-emerald-50/30'}">
+                    <td class="py-3 px-4 font-semibold text-slate-800">${i.name} ${urg ? '<span class="ml-1 text-[10px] bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full">Prioritas FIFO</span>' : ''}</td>
+                    <td class="py-3 px-4 text-xs text-slate-600">${d.toLocaleDateString('id-ID')} (H-${diff})</td>
+                    <td class="py-3 px-4 text-center font-bold text-physcal-700">${i.qty} kg</td>
+                    <td class="py-3 px-4 text-right"><button onclick="consumeItem(${idx})" class="text-physcal-700 bg-emerald-100 hover:bg-emerald-200 px-3 py-1 rounded-lg text-xs font-bold transition">Ambil</button></td>
+                </tr>`;
+            }).join('');
+        }
+        function addInventory(e) {
+            e.preventDefault();
+            appInv.push({ name: document.getElementById('inv-input-name').value, date: document.getElementById('inv-input-date').value, qty: parseFloat(document.getElementById('inv-input-qty').value) });
+            saveState(); renderInventory(); e.target.reset();
+        }
+        function consumeItem(i) {
+            showModal({ title: 'Keluarkan Stok FIFO', desc: `Ambil berapa kg dari batch ${appInv[i].name}?`, isInput: true, showCancel: true }, val => {
+                const v = parseFloat(val);
+                if (!v || v <= 0) return;
+                appInv[i].qty = parseFloat((appInv[i].qty - v).toFixed(2));
+                if (appInv[i].qty <= 0) appInv.splice(i, 1);
+                saveState(); renderInventory();
+            });
+        }
+
+        let uVol = parseFloat(localStorage.getItem('physcal_spray_vol')) || null;
+        function initSpraySystem() {
+            if (uVol) {
+                document.getElementById('dose-volspray').value = uVol.toFixed(3);
+                document.getElementById('cal-result').classList.remove('hidden');
+                document.getElementById('res-spray1').innerText = uVol.toFixed(3) + ' mL';
+                document.getElementById('res-spray10').innerText = (uVol * 10).toFixed(2) + ' mL';
+                document.getElementById('res-spray50').innerText = (uVol * 50).toFixed(1) + ' mL';
+            }
+        }
+        function calculateCalibration(e) {
+            e.preventDefault();
+            uVol = parseFloat(document.getElementById('cal-vol10').value) / 10;
+            localStorage.setItem('physcal_spray_vol', uVol);
+            initSpraySystem();
+            showModal({ title: 'Kalibrasi Tersimpan', desc: `Output 1 semprotan nozzle Anda tercatat sebesar ${uVol.toFixed(3)} mL.` });
+        }
+        function calculateSprayDose(e) {
+            e.preventDefault();
+            const fruit = document.getElementById('dose-fruit').value;
+            const qty = parseInt(document.getElementById('dose-qty').value, 10);
+            const wt = parseFloat(document.getElementById('dose-weight').value);
+            const dia = parseFloat(document.getElementById('dose-diameter').value);
+            const bottle = parseFloat(document.getElementById('dose-bottle').value);
+            const vs = parseFloat(document.getElementById('dose-volspray').value);
+            const totVol = Math.PI * Math.pow(dia, 2) * 0.0058 * qty;
+            const sprays = Math.max(1, Math.round(totVol / vs));
+            const pct = ((totVol / bottle) * 100).toFixed(1);
+
+            document.getElementById('out-fruit').innerText = fruit.toUpperCase();
+            document.getElementById('out-summary').innerText = `Berat: ${wt} g | Diameter: ±${dia} cm | Vol/spray: ${vs} mL`;
+            document.getElementById('out-qty').innerText = `${qty} Buah`;
+            document.getElementById('out-vol').innerText = '±' + totVol.toFixed(2);
+            document.getElementById('out-spray').innerText = '±' + sprays;
+            document.getElementById('out-bottle-info').innerText = `Mengkonsumsi ${pct}% dari botol ${bottle} mL`;
+            document.getElementById('dose-result-container').classList.remove('hidden');
+        }
+        function resetSprayDose() {
+            document.getElementById('form-spray-dose').reset();
+            if (uVol) document.getElementById('dose-volspray').value = uVol.toFixed(3);
+            document.getElementById('dose-result-container').classList.add('hidden');
+        }
+
+        function renderRescue() {
+            const c = document.getElementById('rescue-cards');
+            if (!c) return;
+            if (appRes.length === 0) {
+                c.innerHTML = '<div class="col-span-full text-center py-10 text-slate-400 border-2 border-dashed border-emerald-200 rounded-2xl">Belum ada buah dalam antrean Food Rescue.</div>';
+                return;
+            }
+            c.innerHTML = appRes.map((r, i) => `
+                <div class="bg-emerald-50/40 p-5 border border-emerald-200 rounded-2xl flex flex-col justify-between shadow-xs">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Prioritas Olah</span>
+                        <h4 class="font-bold text-slate-800 text-base mt-2">${r.name} (${r.qty} kg)</h4>
+                        <p class="text-xs text-slate-600 mt-1">Saran olahan: Smoothie, selai alami, puree beku, atau bahan kue rendah limbah.</p>
+                    </div>
+                    <button onclick="klaimRescue(${i})" class="mt-4 w-full bg-physcal-600 hover:bg-physcal-700 text-white px-3 py-2 rounded-xl text-xs font-bold transition">Selesai Diolah (+25 Pts)</button>
+                </div>`).join('');
+        }
+        function addRescue(e) {
+            e.preventDefault();
+            appRes.push({ name: document.getElementById('res-input-name').value, qty: parseFloat(document.getElementById('res-input-qty').value) });
+            saveState(); renderRescue(); e.target.reset();
+        }
+        function klaimRescue(i) {
+            const s = document.getElementById('statSavedKg');
+            s.innerText = (parseFloat(s.innerText) + appRes[i].qty).toFixed(1) + ' kg';
+            const pts = document.getElementById('headerPoints');
+            pts.innerText = (parseInt(pts.innerText, 10) + 25) + ' Pts';
+            appRes.splice(i, 1);
+            saveState(); renderRescue();
+        }
+
+        /* ==================== PHYSCAL AI CHATBOT ==================== */
+        function quickAsk(q) {
+            document.getElementById('chat-input').value = q;
+            handleAIChat(new Event('submit'));
+        }
+        function handleAIChat(e) {
+            e.preventDefault();
+            const inp = document.getElementById('chat-input');
+            const msg = inp.value.trim();
+            if (!msg) return;
+            appendChat('user', msg);
+            inp.value = '';
+            document.getElementById('ai-typing').classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('ai-typing').classList.add('hidden');
+                const m = msg.toLowerCase();
+                let reply = 'Berdasarkan basis pengetahuan PHYSCAL-BIO, kombinasi matriks pati singkong, selulosa batang pisang, dan bioaktif kelopak ciplukan (3%) dirancang untuk menekan susut bobot sekaligus menghambat mikroba pembusuk. Gunakan tab PHYSCAL-CHECK untuk mencatat perubahan hariannya.';
+                if (m.includes('ciplukan') || m.includes('physalis') || m.includes('bioaktif')) {
+                    reply = 'Ekstrak kelopak ciplukan (<em>Physalis angulata</em>) kaya akan flavonoid, polifenol, dan fisalin. Di dalam PHYSCAL-BIO (formulasi optimal F3 = 3.0%), senyawa ini berfungsi sebagai agen antioksidan untuk menghambat pencokelatan (<em>browning</em>) dan antimikroba alami penekan pertumbuhan kapang.';
+                } else if (m.includes('pisang') || m.includes('selulosa')) {
+                    reply = 'Selulosa hasil isolasi limbah batang pisang berperan sebagai <em>reinforcement agent</em> (penguat mekanis) pada matriks pati singkong. Penambahannya membuat film pelapis lebih elastis, tidak mudah retak, dan menurunkan laju transmisi uap air.';
+                } else if (m.includes('pati') || m.includes('singkong')) {
+                    reply = 'Pati singkong menjadi matriks biopolimer utama pembentuk lapisan tipis bening yang aman dikonsumsi (<em>food-grade</em>). Lapisan ini bertindak sebagai penghalang semi-permeabel terhadap oksigen dan penguapan air.';
+                } else if (m.includes('aplikasi') || m.includes('cara') || m.includes('semprot') || m.includes('celup')) {
+                    reply = 'Cuci bersih buah lalu tiriskan hingga kering. Aplikasikan PHYSCAL-BIO secara merata via <strong>semprot (spray)</strong> memakai panduan Kalkulator Coating atau metode <strong>celup (dipping)</strong> selama 1–2 menit, lalu keringanginkan pada suhu ruang hingga lapisan bening terbentuk.';
+                } else if (m.includes('malang') || m.includes('mitra') || m.includes('peta')) {
+                    reply = 'Anda dapat melihat 12 titik mitra uji implementasi PHYSCAL-BIO khusus wilayah <strong>Kawasan Malang</strong> (Klojen, Lowokwaru, Blimbing, Sukun, dan Kedungkandang) pada tab <strong>Mitra Malang (Map)</strong>.';
+                }
+                appendChat('ai', reply);
+            }, 650);
+        }
+        function appendChat(sender, text) {
+            const c = document.getElementById('chat-box');
+            const d = document.createElement('div');
+            d.className = sender === 'user' ? 'flex gap-3 justify-end' : 'flex gap-3';
+            d.innerHTML = sender === 'user'
+                ? `<div class="bg-physcal-600 text-white p-3.5 rounded-2xl rounded-tr-none text-sm max-w-[85%] shadow-sm">${text}</div>`
+                : `<div class="w-8 h-8 rounded-full bg-emerald-100 flex-shrink-0 flex items-center justify-center text-physcal-700 text-xs"><i class="fa-solid fa-robot"></i></div><div class="bg-white p-3.5 border border-emerald-100 rounded-2xl rounded-tl-none text-sm text-slate-700 max-w-[85%] shadow-sm leading-relaxed">${text}</div>`;
+            c.appendChild(d);
+            c.scrollTop = c.scrollHeight;
+        }
+        function clearChat() {
+            document.getElementById('chat-box').innerHTML = '';
+            appendChat('ai', 'Riwayat obrolan dibersihkan. Ada pertanyaan terkait formulasi PHYSCAL-BIO atau evaluasi mutu buah?');
+        }
+
+        /* ==================== FRUIT PROFILE DATABASE ==================== */
+        const fruitDatabase = [
+            { id: 1, name: 'Pisang', icon: '🍌', scientific: 'Musa spp.', category: 'Klimaterik Sangat Tinggi',
+              desc: 'Memiliki laju respirasi tinggi dan sangat cepat mengalami pencokelatan kulit. Pelapisan PHYSCAL-BIO efektif memperlambat munculnya sugar spots.',
+              ripening: { unripe: 'Hijau, keras', start: 'Kuning kehijauan', ripe: 'Kuning cerah merata', overripe: 'Bercak hitam dominan' },
+              ethylene: { level: 'Sangat Tinggi', pct: 95, desc: 'Produksi etilen sangat agresif sehingga butuh barrier gas yang baik.' },
+              storage: { temp: '14–16°C', env: 'Sirkulasi udara baik', cool: 'Hindari kulkas langsung (chilling injury)', tips: 'Semprot merata F3 terutama area mahkota tangkai.' },
+              indicators: { vis: 'Pantau sugar spots & pangkal', tex: 'Kulit kencang tidak penyok', aroma: 'Harum manis khas' } },
+            { id: 2, name: 'Mangga', icon: '🥭', scientific: 'Mangifera indica', category: 'Klimaterik Tinggi',
+              desc: 'Buah tropis favorit di pasar Malang yang mudah susut bobot di suhu ruang. Lapisan pati-selulosa mempertahankan turgiditas kulit.',
+              ripening: { unripe: 'Hijau tua, keras', start: 'Pangkal menguning', ripe: 'Kuning/oranye harum', overripe: 'Keriput & bercak antraknosa' },
+              ethylene: { level: 'Tinggi', pct: 85, desc: 'Puncak klimaterik cepat memicu pelunakan daging buah.' },
+              storage: { temp: '13°C / Ruang Sejuk', env: 'Kering & berventilasi', cool: 'Rentan chilling injury < 10°C', tips: 'Dipping atau spray F3 menekan bercak jamur antraknosa.' },
+              indicators: { vis: 'Kecerahan & bercak kulit', tex: 'Kekenyalan sisi buah', aroma: 'Harum di ujung tangkai' } },
+            { id: 3, name: 'Tomat', icon: '🍅', scientific: 'Solanum lycopersicum', category: 'Klimaterik Sedang',
+              desc: 'Kulit tipis membuat tomat rentan kehilangan air dan cepat keriput. Edible coating menahan penguapan sekaligus menjaga kilau alami.',
+              ripening: { unripe: 'Hijau pucat', start: 'Breaker (semburat merah)', ripe: 'Merah cerah padat', overripe: 'Merah gelap lembek' },
+              ethylene: { level: 'Sedang', pct: 60, desc: 'Pematangan sejalan sintesis likopen.' },
+              storage: { temp: '15–20°C', env: 'Teduh, jauh dari sinar langsung', cool: 'Hindari suhu terlalu dingin', tips: 'Lapisi saat fase breaker untuk memperpanjang daya simpan.' },
+              indicators: { vis: 'Merah merata tanpa kerut', tex: 'Kulit tegang tidak lunak', aroma: 'Segar khas tomat' } },
+            { id: 4, name: 'Stroberi', icon: '🍓', scientific: 'Fragaria × ananassa', category: 'Non-Klimaterik Rentan Jamur',
+              desc: 'Sangat sensitif terhadap kapang Botrytis cinerea dan kehilangan bobot cepat. Bioaktif kelopak ciplukan berperan penting sebagai antimikroba.',
+              ripening: { unripe: 'Putih kehijauan', start: 'Merah muda', ripe: 'Merah penuh cerah', overripe: 'Berair & berjamur putih' },
+              ethylene: { level: 'Rendah (Jamur Tinggi)', pct: 45, desc: 'Kerusakan utama dipicu transpirasi & kapang permukaan.' },
+              storage: { temp: '2–5°C', env: 'Wadah berlubang kering', cool: 'Sangat baik di chiller', tips: 'Semprot tipis F3 lalu keringanginkan sebelum masuk wadah.' },
+              indicators: { vis: 'Merah mengilap, kelopak hijau', tex: 'Tidak berair/memar', aroma: 'Segar manis' } },
+            { id: 5, name: 'Pepaya', icon: '🧡', scientific: 'Carica papaya', category: 'Klimaterik Sedang',
+              desc: 'Pematangan dimulai dari ujung bawah dan mudah terserang jamur kulit selama distribusi.',
+              ripening: { unripe: 'Hijau penuh', start: 'Garis kuning ujung buah', ripe: '75–80% oranye', overripe: 'Lembek & bercak basah' },
+              ethylene: { level: 'Sedang', pct: 65, desc: 'Sensitif terhadap gas etilen eksternal.' },
+              storage: { temp: '10–13°C', env: 'Beri alas empuk', cool: 'Pendinginan terkontrol', tips: 'Aplikasi coating F3 menekan susut bobot & bercak pascapanen.' },
+              indicators: { vis: 'Gradasi oranye bersih', tex: 'Padat elastis', aroma: 'Manis lembut' } },
+            { id: 6, name: 'Alpukat', icon: '🥑', scientific: 'Persea americana', category: 'Klimaterik Tinggi',
+              desc: 'Matang setelah dipetik; pengaturan laju respirasi sangat menentukan jendela konsumsi optimal.',
+              ripening: { unripe: 'Hijau keras', start: 'Mulai kusam', ripe: 'Empuk merata', overripe: 'Lembek & berserat cokelat' },
+              ethylene: { level: 'Tinggi', pct: 78, desc: 'Lonjakan etilen mempercepat pelunakan.' },
+              storage: { temp: 'Suhu ruang -> 5°C', env: 'Kering teduh', cool: 'Dinginkan hanya saat sudah matang', tips: 'Spray F3 menunda puncak kematangan 3–5 hari.' },
+              indicators: { vis: 'Warna kulit merata', tex: 'Tekan lembut dekat tangkai', aroma: 'Netral segar' } },
+            { id: 7, name: 'Jambu Biji', icon: '🍐', scientific: 'Psidium guajava', category: 'Klimaterik Tinggi',
+              desc: 'Umur simpan pendek di suhu ruang karena aktivitas metabolisme dan transpirasi tinggi.',
+              ripening: { unripe: 'Hijau keras', start: 'Hijau kekuningan', ripe: 'Kuning pucat harum', overripe: 'Cokelat memar' },
+              ethylene: { level: 'Tinggi', pct: 80, desc: 'Cepat melunak tanpa pelindung permukaan.' },
+              storage: { temp: '8–10°C', env: 'Hindari gesekan kulit', cool: 'Responsif pendinginan sejuk', tips: 'Coating tipis F3 menjaga kerenyahan kulit dan daging buah.' },
+              indicators: { vis: 'Hijau-kuning mulus', tex: 'Kenyal tidak lembek', aroma: 'Harum khas kuat' } }
+        ];
+
+        function renderFruitProfiles() {
+            const grid = document.getElementById('fruit-grid');
+            grid.innerHTML = fruitDatabase.map(f => `
+                <div onclick="openFruitDetail(${f.id})" class="bg-white border border-emerald-100 rounded-2xl p-5 hover:border-physcal-400 hover:shadow-md transition cursor-pointer flex flex-col items-center text-center gap-3">
+                    <div class="text-4xl bg-emerald-50/70 w-20 h-20 rounded-2xl flex items-center justify-center border border-emerald-100">${f.icon}</div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-lg">${f.name}</h4>
+                        <p class="text-[10px] text-physcal-700 font-bold uppercase tracking-widest mt-1">${f.category}</p>
+                    </div>
+                </div>`).join('');
+        }
+
+        function openFruitDetail(id) {
+            const f = fruitDatabase.find(x => x.id === id);
+            if (!f) return;
+            document.getElementById('fruit-grid').classList.add('hidden');
+            document.getElementById('fd-icon').innerText = f.icon;
+            document.getElementById('fd-name').innerText = f.name;
+            document.getElementById('fd-sciname').innerText = f.scientific;
+            document.getElementById('fd-category').innerText = f.category;
+            document.getElementById('fd-desc').innerText = f.desc;
+            document.getElementById('fd-eth-level').innerText = f.ethylene.level;
+            document.getElementById('fd-eth-bar').style.width = f.ethylene.pct + '%';
+            document.getElementById('fd-eth-desc').innerText = f.ethylene.desc;
+            document.getElementById('fd-rip-unripe').innerText = f.ripening.unripe;
+            document.getElementById('fd-rip-start').innerText = f.ripening.start;
+            document.getElementById('fd-rip-ripe').innerText = f.ripening.ripe;
+            document.getElementById('fd-rip-over').innerText = f.ripening.overripe;
+            document.getElementById('fd-st-temp').innerText = f.storage.temp;
+            document.getElementById('fd-st-env').innerText = f.storage.env;
+            document.getElementById('fd-st-cool').innerText = f.storage.cool;
+            document.getElementById('fd-st-tips').innerText = f.storage.tips;
+            document.getElementById('fd-ind-vis').innerText = f.indicators.vis;
+            document.getElementById('fd-ind-tex').innerText = f.indicators.tex;
+            document.getElementById('fd-ind-aroma').innerText = f.indicators.aroma;
+            document.getElementById('fruit-detail-view').classList.remove('hidden');
+        }
+        function closeFruitDetail() {
+            document.getElementById('fruit-detail-view').classList.add('hidden');
+            document.getElementById('fruit-grid').classList.remove('hidden');
+        }
+
+        function analyzeQuickCheck(e) {
+            e.preventDefault();
+            const col = document.getElementById('qc-color').value;
+            const tex = document.getElementById('qc-texture').value;
+            const loss = document.getElementById('qc-loss').value;
+            const coat = document.getElementById('qc-coating').value;
+            const badge = document.getElementById('qc-badge'), title = document.getElementById('qc-res-title'), diag = document.getElementById('qc-res-diag'), act = document.getElementById('qc-res-action');
+
+            let st = 'OPTIMAL';
+            if (col === 'Sangat berubah' || tex === 'Lunak' || loss === 'Tinggi') st = 'LESS FRESH';
+            else if (col === 'Mulai berubah' || tex === 'Sedang' || loss === 'Sedang' || coat !== 'Merata') st = 'CHECK';
+
+            if (st === 'OPTIMAL') {
+                badge.className = 'bg-emerald-400 text-emerald-950 px-3 py-1 rounded-full text-xs font-bold uppercase';
+                badge.innerText = 'STATUS: OPTIMAL';
+                title.innerText = 'Kesegaran Terjaga Sangat Baik';
+                diag.innerText = 'Susut bobot rendah dan lapisan active edible coating bekerja optimal.';
+                act.innerText = 'Pertahankan suhu simpan dan lanjutkan pencatatan berkala di PHYSCAL-CHECK.';
+            } else if (st === 'CHECK') {
+                badge.className = 'bg-amber-400 text-amber-950 px-3 py-1 rounded-full text-xs font-bold uppercase';
+                badge.innerText = 'STATUS: CHECK';
+                title.innerText = 'Perlu Pemantauan / Re-evaluasi';
+                diag.innerText = 'Mulai terjadi perubahan warna/tekstur atau pengurangan efektivitas barrier.';
+                act.innerText = 'Prioritaskan konsumsi (FIFO). Jika belum terlapisi, aplikasikan PHYSCAL-BIO F3.';
+            } else {
+                badge.className = 'bg-rose-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase';
+                badge.innerText = 'STATUS: LESS FRESH';
+                title.innerText = 'Penurunan Mutu Lanjut';
+                diag.innerText = 'Susut bobot tinggi dan jaringan kulit mulai melunak/browning.';
+                act.innerText = 'Segera pisahkan dari buah segar dan olah melalui modul Food Rescue Engine.';
+            }
+            document.getElementById('qc-result-panel').classList.remove('hidden');
+        }
+
+        /* ==================== MITRA MALANG (INTERACTIVE MAP HANYA MALANG) ==================== */
+        const mitraDatabase = [
+            { id: 1, name: 'Lai Lai Market', loc: 'Jl. Arjuno No. 36, Klojen', district: 'Klojen', status: 'Active', fruits: ['Mangga', 'Pisang', 'Alpukat', 'Stroberi'], lat: -7.9739, lng: 112.6214, eval: 'Uji pelapisan PHYSCAL-BIO F3 pada pisang & stroberi pajangan menunjukkan penurunan susut bobot ±40% pada hari ke-4.' },
+            { id: 2, name: 'Grosir Buah Kalpataru Fresh', loc: 'Jl. Kalpataru, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Mangga', 'Pepaya', 'Tomat'], lat: -7.9463, lng: 112.6267, eval: 'Aktif menggunakan PHYSCAL-CHECK untuk mencatat mutu harian stok tomat dan mangga arumanis.' },
+            { id: 3, name: 'Home Fruits Malang', loc: 'Griya Shanta, Lowokwaru', district: 'Lowokwaru', status: 'Onboarding', fruits: ['Tomat', 'Alpukat', 'Stroberi'], lat: -7.9421, lng: 112.6178, eval: 'Tahap kalibrasi botol spray 100 mL untuk buah kemasan ritel.' },
+            { id: 4, name: 'BUAH MALANG Blimbing', loc: 'Jl. Teluk Cendrawasih, Blimbing', district: 'Blimbing', status: 'Prospective', fruits: ['Pisang', 'Jambu'], lat: -7.9385, lng: 112.6450, eval: 'Calon mitra distribusi grosir kawasan Blimbing dengan volume pisang cavendish tinggi.' },
+            { id: 5, name: 'UD. Fresh Fruit Tlogomas', loc: 'Jl. Raya Tlogomas, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Mangga', 'Pisang', 'Alpukat'], lat: -7.9304, lng: 112.5952, eval: 'Implementasi metode dipping larutan pati singkong–selulosa pada pengiriman antarkecamatan.' },
+            { id: 6, name: 'Parcel Buah MKfreshfruit', loc: 'Tanjungrejo, Sukun', district: 'Sukun', status: 'Active', fruits: ['Pisang', 'Pepaya', 'Mangga'], lat: -7.9945, lng: 112.6160, eval: 'Menggunakan PHYSCAL-BIO agar buah parsel tetap mengilap dan segar selama pengiriman.' },
+            { id: 7, name: 'Balli Fresh Malang', loc: 'Bandungrejosari, Sukun', district: 'Sukun', status: 'Onboarding', fruits: ['Alpukat', 'Tomat'], lat: -8.0123, lng: 112.6245, eval: 'Sedang melakukan uji banding F0 (kontrol) vs F3 (3% ekstrak ciplukan) pada alpukat mentega.' },
+            { id: 8, name: 'Toko Buah SUNRISE FRUIT', loc: 'Merjosari, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Mangga', 'Jambu', 'Stroberi'], lat: -7.9360, lng: 112.5910, eval: 'Penekanan bercak jamur pada stroberi dan jambu biji meningkat signifikan dalam 5 hari pantau.' },
+            { id: 9, name: 'Grosir Buah Trunojoyo', loc: 'Jl. Trunojoyo, Klojen', district: 'Klojen', status: 'Prospective', fruits: ['Pisang', 'Pepaya'], lat: -7.9790, lng: 112.6334, eval: 'Potensi adopsi coating celup untuk stok buah segar dekat Stasiun Malang.' },
+            { id: 10, name: 'Ghafa Fruit Kedungkandang', loc: 'Bumiayu, Kedungkandang', district: 'Kedungkandang', status: 'Active', fruits: ['Mangga', 'Pepaya', 'Tomat'], lat: -8.0150, lng: 112.6390, eval: 'Pencatatan susut bobot rutin menunjukkan penghematan limbah buah hingga 18% per minggu.' },
+            { id: 11, name: 'Sentra Buah Pasar Dinoyo', loc: 'Jl. MT Haryono, Lowokwaru', district: 'Lowokwaru', status: 'Active', fruits: ['Pisang', 'Tomat', 'Jambu'], lat: -7.9432, lng: 112.6085, eval: 'Mitra uji lapangan aktif bersama pedagang buah segar kawasan Dinoyo Malang.' },
+            { id: 12, name: 'Kios Buah Sawojajar Segar', loc: 'Jl. Danau Bratan, Kedungkandang', district: 'Kedungkandang', status: 'Onboarding', fruits: ['Alpukat', 'Mangga', 'Stroberi'], lat: -7.9758, lng: 112.6602, eval: 'Tahap pelatihan pemindaian kesegaran menggunakan Live Fresh-Check AI.' }
+        ];
+
+        let map = null;
+        let mapMarkers = [];
+        let activeMitraId = null;
+
+        function renderMitraList() {
+            if (!map) {
+                const malangBounds = L.latLngBounds(
+                    L.latLng(-8.0650, 112.5550),
+                    L.latLng(-7.8950, 112.7050)
+                );
+
+                map = L.map('mitra-map-container', {
+                    zoomControl: true,
+                    minZoom: 12,
+                    maxZoom: 18,
+                    maxBounds: malangBounds,
+                    maxBoundsViscosity: 0.85
+                }).setView([-7.9666, 112.6250], 12);
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap contributors | PHYSCAL-BIO Kawasan Malang'
+                }).addTo(map);
+
+                // Batas area fokus visual Kawasan Malang
+                L.circle([-7.9666, 112.6280], {
+                    color: '#059669',
+                    fillColor: '#10b981',
+                    fillOpacity: 0.06,
+                    weight: 1.5,
+                    dashArray: '6, 6',
+                    radius: 6200
+                }).addTo(map);
+            }
+            filterMitra();
+        }
+
+        function resetMalangMapView() {
+            document.getElementById('filter-district').value = 'All';
+            document.getElementById('filter-status').value = 'All';
+            document.getElementById('filter-fruit').value = 'All';
+            filterMitra();
+        }
+
+        function filterMitra() {
+            const fDist = document.getElementById('filter-district').value;
+            const fStatus = document.getElementById('filter-status').value;
+            const fFruit = document.getElementById('filter-fruit').value;
+            const grid = document.getElementById('mitra-grid');
+
+            grid.innerHTML = '';
+            mapMarkers.forEach(m => map.removeLayer(m.layer));
+            mapMarkers = [];
+
+            const bounds = L.latLngBounds();
+            let count = 0;
+
+            mitraDatabase.forEach(m => {
+                if (fDist !== 'All' && m.district !== fDist) return;
+                if (fStatus !== 'All' && m.status !== fStatus) return;
+                if (fFruit !== 'All' && !m.fruits.includes(fFruit)) return;
+                count++;
+
+                const color = m.status === 'Active' ? '#059669' : (m.status === 'Onboarding' ? '#f59e0b' : '#64748b');
+                const customIcon = L.divIcon({
+                    className: 'custom-div-icon',
+                    html: `<div style="background-color:${color}; width:18px; height:18px; border-radius:50%; border:3px solid white; box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>`,
+                    iconSize: [18, 18],
+                    iconAnchor: [9, 9]
+                });
+
+                const marker = L.marker([m.lat, m.lng], { icon: customIcon }).addTo(map);
+                marker.bindPopup(`
+                    <div class="font-sans text-sm p-1 min-w-[180px]">
+                        <strong class="block text-slate-800">${m.name}</strong>
+                        <span class="text-xs text-slate-500 block">${m.loc}</span>
+                        <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Kec. ${m.district}, Malang</span>
+                        <button onclick="openMitraDetail(${m.id})" class="mt-2.5 text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg w-full transition">Lihat Detail Mitra</button>
+                    </div>
+                `);
+                mapMarkers.push({ id: m.id, layer: marker });
+                bounds.extend([m.lat, m.lng]);
+
+                let statusBadge = '';
+                if (m.status === 'Active') statusBadge = '<span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-[10px] font-bold uppercase"><i class="fa-solid fa-circle-check"></i> Active</span>';
+                else if (m.status === 'Onboarding') statusBadge = '<span class="bg-amber-100 text-amber-700 px-2 py-1 rounded text-[10px] font-bold uppercase"><i class="fa-solid fa-spinner"></i> Onboard</span>';
+                else statusBadge = '<span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-[10px] font-bold uppercase"><i class="fa-regular fa-circle"></i> Prospect</span>';
+
+                const fruitBadges = m.fruits.map(f => `<span class="bg-emerald-50/70 text-physcal-800 border border-emerald-200/70 px-1.5 py-0.5 rounded text-[10px] font-medium">${f}</span>`).join('');
+
+                grid.innerHTML += `
+                    <div class="bg-white border border-emerald-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-physcal-300 transition flex flex-col">
+                        <div class="flex justify-between items-start gap-2 mb-2">
+                            <h4 class="font-bold text-slate-800 text-sm leading-tight">${m.name}</h4>
+                            ${statusBadge}
+                        </div>
+                        <p class="text-[11px] text-slate-500 flex items-start gap-1.5 mb-3"><i class="fa-solid fa-location-dot mt-0.5 text-physcal-600"></i> ${m.loc} (Kec. ${m.district})</p>
+                        <div class="flex flex-wrap gap-1 mb-4">${fruitBadges}</div>
+                        <div class="mt-auto grid grid-cols-2 gap-2">
+                            <button onclick="focusSingleMitra(${m.id})" class="bg-emerald-50 hover:bg-emerald-100 text-physcal-800 border border-emerald-200 text-xs font-bold py-2 rounded-xl transition flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-location-crosshairs"></i> Peta
+                            </button>
+                            <button onclick="openMitraDetail(${m.id})" class="bg-physcal-600 hover:bg-physcal-700 text-white text-xs font-bold py-2 rounded-xl transition">
+                                Detail
+                            </button>
+                        </div>
+                    </div>`;
+            });
+
+            if (count === 0) {
+                grid.innerHTML = '<div class="col-span-full py-10 text-center text-slate-400 text-sm border-2 border-dashed border-emerald-200 rounded-2xl">Tidak ada mitra kawasan Malang yang sesuai filter.</div>';
+            } else if (map && mapMarkers.length > 0) {
+                map.fitBounds(bounds, { padding: [35, 35], maxZoom: 14 });
+            }
+        }
+
+        function focusSingleMitra(id) {
+            const m = mitraDatabase.find(x => x.id === id);
+            if (!m || !map) return;
+            document.getElementById('mitra-map-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            map.setView([m.lat, m.lng], 16, { animate: true });
+            const obj = mapMarkers.find(x => x.id === m.id);
+            if (obj) obj.layer.openPopup();
+        }
+
+        function openMitraDetail(id) {
+            const m = mitraDatabase.find(x => x.id === id);
+            if (!m) return;
+            activeMitraId = id;
+            document.getElementById('md-name').innerText = m.name;
+            document.getElementById('md-loc').innerText = `${m.loc}, Kec. ${m.district}, Kota Malang`;
+            document.getElementById('md-eval').innerText = m.eval;
+            const st = document.getElementById('md-status');
+            if (m.status === 'Active') { st.className = 'bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-md text-xs font-bold uppercase inline-block'; st.innerText = 'Active (Uji Implementasi)'; }
+            else if (m.status === 'Onboarding') { st.className = 'bg-amber-100 text-amber-700 px-2.5 py-1 rounded-md text-xs font-bold uppercase inline-block'; st.innerText = 'Onboarding'; }
+            else { st.className = 'bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md text-xs font-bold uppercase inline-block'; st.innerText = 'Prospective'; }
+
+            document.getElementById('md-fruits').innerHTML = m.fruits.map(f => `<span class="bg-emerald-50 border border-emerald-200 text-physcal-800 px-3 py-1 rounded-lg text-xs font-semibold">${f}</span>`).join('');
+
+            const modal = document.getElementById('mitra-modal'), content = document.getElementById('mitra-modal-content');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+            setTimeout(() => { content.classList.remove('scale-95', 'opacity-0'); content.classList.add('scale-100', 'opacity-100'); }, 10);
+        }
+
+        function closeMitraModal() {
+            const modal = document.getElementById('mitra-modal'), content = document.getElementById('mitra-modal-content');
+            content.classList.remove('scale-100', 'opacity-100'); content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 200);
+        }
+
+        function panMapToMitra() {
+            closeMitraModal();
+            if (activeMitraId) focusSingleMitra(activeMitraId);
+        }
+
+        /* ==================== STORE CART ==================== */
+        let cartItemsArr = [];
+        function addToCart(id, price, name) {
+            const ex = cartItemsArr.find(i => i.id === id);
+            if (ex) ex.qty++;
+            else cartItemsArr.push({ id, price, name, qty: 1 });
+            updateCartUI();
+            showModal({ title: 'Ditambahkan!', desc: `${name} berhasil masuk ke keranjang belanja.` });
+        }
+        function removeCartItem(id) {
+            cartItemsArr = cartItemsArr.filter(i => i.id !== id);
+            updateCartUI();
+        }
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const area = document.getElementById('cart-items');
+            const totArea = document.getElementById('cart-total-area');
+            const totTxt = document.getElementById('cart-total');
+            const totalQty = cartItemsArr.reduce((s, i) => s + i.qty, 0);
+            const totalPrice = cartItemsArr.reduce((s, i) => s + i.price * i.qty, 0);
+            badge.innerText = `${totalQty} Item`;
+
+            if (cartItemsArr.length > 0) {
+                area.innerHTML = cartItemsArr.map(item => `
+                    <div class="flex justify-between items-center w-full bg-emerald-800/60 p-3 rounded-xl border border-emerald-700 mb-2">
+                        <div class="text-left flex-1 pr-2">
+                            <h4 class="text-sm font-bold text-white leading-tight">${item.name}</h4>
+                            <p class="text-[11px] text-emerald-200 mt-0.5">Rp ${item.price.toLocaleString('id-ID')} × ${item.qty}</p>
+                        </div>
+                        <button onclick="removeCartItem('${item.id}')" class="text-rose-300 hover:text-rose-200 bg-emerald-950/60 p-2 rounded-lg transition"><i class="fa-solid fa-trash text-xs"></i></button>
+                    </div>`).join('');
+                area.classList.remove('justify-center', 'py-10');
+                area.classList.add('justify-start', 'py-2');
+                totArea.classList.remove('hidden');
+                totTxt.innerText = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+            } else {
+                area.innerHTML = `<i class="fa-solid fa-basket-shopping text-4xl mb-2"></i><p class="text-sm">Keranjang masih kosong</p>`;
+                area.classList.add('justify-center', 'py-10');
+                area.classList.remove('justify-start', 'py-2');
+                totArea.classList.add('hidden');
+            }
+        }
+        function checkout() {
+            if (!cartItemsArr.length) return;
+            const totalQty = cartItemsArr.reduce((s, i) => s + i.qty, 0);
+            const totalPrice = cartItemsArr.reduce((s, i) => s + i.price * i.qty, 0);
+            showModal({ title: 'Checkout Berhasil!', desc: `Pesanan ${totalQty} item PHYSCAL-BIO senilai Rp ${totalPrice.toLocaleString('id-ID')} telah dikonfirmasi (Prototype).` });
+            cartItemsArr = [];
+            updateCartUI();
+        }
+
+        /* ==================== FEEDBACK ==================== */
+        function setRating(val) {
+            document.getElementById('feedback-rating').value = val;
+            const stars = document.getElementById('star-rating').children;
+            for (let i = 0; i < 5; i++) {
+                stars[i].classList.toggle('text-amber-400', i < val);
+                stars[i].classList.toggle('text-slate-200', i >= val);
+            }
+        }
+        function submitFeedback(e) {
+            e.preventDefault();
+            if (document.getElementById('feedback-rating').value === '0') {
+                return showModal({ title: 'Perhatian', desc: 'Mohon pilih rating bintang terlebih dahulu.' });
+            }
+            showModal({ title: 'Terima Kasih!', desc: 'Evaluasi Anda terhadap PHYSCAL-BIO telah tersimpan.' });
+            document.getElementById('form-feedback').reset();
+            setRating(0);
+        }
+
+        /* ==================== INIT ==================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderInventory();
+            renderRescue();
+            initSpraySystem();
+            calculateWeightLoss();
+            renderPhyscalCheckUI();
+        });
+    </script>
+</body>
+</html>
