@@ -44,12 +44,39 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 
     <style>
+        html, body {
+            height: 100dvh;
+            min-height: 100dvh;
+            overscroll-behavior-y: none;
+            -webkit-tap-highlight-color: transparent;
+        }
         body { font-family: 'Inter', sans-serif; }
         h1, h2, h3, h4, .font-heading { font-family: 'Poppins', sans-serif; }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #ecfdf5; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #6ee7b7; border-radius: 3px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #10b981; }
+
+        /* Prevent iOS/Mobile Safari auto-zoom when focusing inputs */
+        @media (max-width: 767px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+
+        /* Mobile Touch-Friendly Ergonomic Mode (Nyaman Sentuhan HP) */
+        html.hp-touch-mode button,
+        html.hp-touch-mode select,
+        html.hp-touch-mode input[type="text"],
+        html.hp-touch-mode input[type="number"],
+        html.hp-touch-mode input[type="date"],
+        html.hp-touch-mode a[href] {
+            min-height: 44px;
+        }
+        html.hp-touch-mode .tab-btn {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
 
         .typing-dot { animation: typing 1.4s infinite ease-in-out both; }
         .typing-dot:nth-child(1) { animation-delay: -0.32s; }
@@ -63,6 +90,7 @@
         html.dark body { background-color: #022c22; color: #ecfdf5; }
         html.dark header,
         html.dark aside,
+        html.dark #mobile-bottom-nav,
         html.dark .bg-white { background-color: #064e3b !important; color: #ecfdf5; border-color: #065f46 !important; }
         html.dark main { background-color: #022c22 !important; }
         html.dark .text-slate-800,
@@ -78,37 +106,41 @@
         html.dark textarea { background-color: #022c22 !important; color: #ecfdf5 !important; border-color: #047857 !important; }
     </style>
 </head>
-<body class="bg-emerald-50/30 text-slate-800 h-full flex flex-col overflow-hidden selection:bg-emerald-100 selection:text-emerald-900">
+<body class="bg-emerald-50/30 text-slate-800 h-[100dvh] min-h-[100dvh] flex flex-col overflow-hidden selection:bg-emerald-100 selection:text-emerald-900">
 
     <!-- HEADER NAVIGATION -->
-    <header class="bg-white border-b border-emerald-100 shadow-xs z-30 flex-shrink-0">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="bg-emerald-100 p-2.5 rounded-2xl border border-emerald-200 flex items-center justify-center">
-                    <i class="fa-solid fa-leaf text-physcal-600 text-xl"></i>
+    <header class="bg-white border-b border-emerald-100 shadow-xs z-30 flex-shrink-0 pt-[env(safe-area-inset-top)]">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+                <div class="bg-emerald-100 p-2 sm:p-2.5 rounded-2xl border border-emerald-200 flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-leaf text-physcal-600 text-lg sm:text-xl"></i>
                 </div>
-                <div>
-                    <h1 class="font-heading text-lg font-bold tracking-wide flex items-center gap-2 text-slate-800">
-                        PHYSCAL-BIO<span class="text-xs bg-physcal-600 text-white px-2 py-0.5 rounded-full font-sans font-semibold">CHECK v4.0</span>
+                <div class="min-w-0">
+                    <h1 class="font-heading text-base sm:text-lg font-bold tracking-wide flex items-center gap-1.5 sm:gap-2 text-slate-800 truncate">
+                        PHYSCAL-BIO<span class="text-[10px] sm:text-xs bg-physcal-600 text-white px-2 py-0.5 rounded-full font-sans font-semibold flex-shrink-0">CHECK v4.0</span>
                     </h1>
-                    <p class="text-xs text-slate-500 hidden sm:block font-medium">Active Edible Coating & Smart Freshness Monitoring</p>
+                    <p class="text-xs text-slate-500 hidden sm:block font-medium truncate">Active Edible Coating & Smart Freshness Monitoring</p>
                 </div>
             </div>
 
-            <div class="flex items-center space-x-2.5">
-                <div onclick="switchTab('rescue')" class="cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-physcal-700 transition px-3 py-1.5 rounded-full border border-emerald-200 flex items-center space-x-2 text-xs font-bold">
+            <div class="flex items-center space-x-1.5 sm:space-x-2.5 flex-shrink-0">
+                <div onclick="switchTab('rescue')" class="cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-physcal-700 transition px-2.5 sm:px-3 py-1.5 rounded-full border border-emerald-200 flex items-center space-x-1.5 text-xs font-bold">
                     <i class="fa-solid fa-seedling"></i>
                     <span id="headerPoints">420 Pts</span>
                 </div>
+                <button onclick="openMobileSettingsModal()" title="Penyesuaian Tampilan HP" class="px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center gap-1.5 text-xs font-bold shadow-xs">
+                    <i class="fa-solid fa-mobile-screen-button text-sm"></i>
+                    <span class="hidden sm:inline">Tampilan HP</span>
+                </button>
                 <button onclick="toggleTheme()" id="themeToggleBtn" title="Ubah Tema Gelap/Terang" class="p-2 rounded-xl bg-emerald-50/70 hover:bg-emerald-100 text-physcal-700 border border-emerald-200 transition">
                     <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
                 </button>
-                <button onclick="showModal({title:'Notifikasi PHYSCAL-CHECK', desc:'Sistem pemantauan aktif. Formulasi PHYSCAL-BIO (3.0% Ekstrak Kelopak Ciplukan) siap diuji pada sampel buah Anda.'})" class="p-2 rounded-xl bg-emerald-50/70 hover:bg-emerald-100 text-physcal-700 border border-emerald-200 transition relative">
+                <button onclick="showModal({title:'Notifikasi PHYSCAL-CHECK', desc:'Sistem pemantauan aktif. Formulasi PHYSCAL-BIO (3.0% Ekstrak Kelopak Ciplukan) siap diuji pada sampel sayur & buah Anda.'})" class="hidden sm:flex p-2 rounded-xl bg-emerald-50/70 hover:bg-emerald-100 text-physcal-700 border border-emerald-200 transition relative items-center justify-center">
                     <i class="fa-solid fa-bell text-sm"></i>
                     <span class="absolute top-1 right-1 w-2 h-2 bg-physcal-600 rounded-full animate-ping"></span>
                     <span class="absolute top-1 right-1 w-2 h-2 bg-physcal-600 rounded-full"></span>
                 </button>
-                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-physcal-700 border border-emerald-200 transition">
+                <button onclick="toggleMobileMenu()" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-physcal-700 border border-emerald-200 transition">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
@@ -116,14 +148,24 @@
     </header>
 
     <div class="flex-1 flex overflow-hidden relative">
+        <!-- SIDEBAR BACKDROP FOR MOBILE -->
+        <div id="sidebar-backdrop" onclick="closeMobileMenu()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-35 hidden md:hidden transition-opacity"></div>
+
         <!-- SIDEBAR NAVIGATION -->
-        <aside id="sidebar" class="w-64 bg-white border-r border-emerald-100 flex flex-col transition-all duration-300 z-40 absolute md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
-            <div class="p-4 border-b border-emerald-100 flex items-center justify-between md:hidden">
-                <span class="text-xs font-bold uppercase tracking-wider text-physcal-700">Navigasi Modul</span>
-                <button onclick="toggleMobileMenu()" class="text-slate-400 hover:text-slate-600 bg-emerald-50 p-2 rounded-lg"><i class="fa-solid fa-xmark"></i></button>
+        <aside id="sidebar" class="w-72 md:w-64 bg-white border-r border-emerald-100 flex flex-col transition-transform duration-300 z-40 fixed md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
+            <div class="p-4 border-b border-emerald-100 flex items-center justify-between md:hidden pt-[calc(1rem+env(safe-area-inset-top))]">
+                <span class="text-xs font-bold uppercase tracking-wider text-physcal-700 flex items-center gap-2"><i class="fa-solid fa-leaf"></i> Menu PHYSCAL-BIO</span>
+                <button onclick="closeMobileMenu()" class="text-slate-500 hover:text-slate-700 bg-emerald-50 px-3 py-1.5 rounded-xl text-xs font-bold"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
-            <nav class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-1.5 text-sm pb-[calc(3rem+env(safe-area-inset-bottom))]">
+            <div class="px-3 pt-3 md:hidden">
+                <button onclick="closeMobileMenu(); openMobileSettingsModal();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-physcal-800 text-xs font-bold">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-sliders text-physcal-600"></i> Penyesuaian Tampilan HP</span>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-1.5 text-sm pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-10">
                 <div class="text-[10px] font-bold text-slate-400 px-3 py-2 uppercase tracking-wider">Main Modules</div>
                 <button onclick="switchTab('dashboard')" class="tab-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-semibold bg-emerald-50 text-physcal-800 transition active" data-tab="dashboard">
                     <i class="fa-solid fa-border-all w-5 text-center text-physcal-600"></i><span>Overview Utama</span>
@@ -172,8 +214,8 @@
         </aside>
 
         <!-- MAIN CONTENT -->
-        <main class="flex-1 bg-emerald-50/30 overflow-y-auto custom-scrollbar p-4 md:p-6 lg:p-8 relative w-full" id="main-content">
-            <div class="max-w-6xl mx-auto space-y-6 lg:space-y-8 w-full pb-[calc(3.5rem+env(safe-area-inset-bottom))]">
+        <main class="flex-1 bg-emerald-50/30 overflow-y-auto custom-scrollbar p-3.5 sm:p-5 md:p-6 lg:p-8 relative w-full" id="main-content">
+            <div class="max-w-6xl mx-auto space-y-6 lg:space-y-8 w-full pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-12">
 
                 <!-- ==================== TAB: OVERVIEW UTAMA ==================== -->
                 <div id="tab-dash-dashboard" class="tab-content block space-y-6 lg:space-y-8">
@@ -369,7 +411,7 @@
                                         </div>
                                         <div>
                                             <label class="block text-xs font-semibold text-slate-700 mb-1">Hari ke-</label>
-                                            <input type="number" id="pc-storage-day" min="0" max="60" value="0" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:ring-2 focus:ring-physcal-500 outline-none">
+                                            <input type="number" id="pc-storage-day" inputmode="numeric" min="0" max="60" value="0" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:ring-2 focus:ring-physcal-500 outline-none">
                                         </div>
                                     </div>
 
@@ -391,11 +433,11 @@
                                         <div class="grid grid-cols-2 gap-3">
                                             <div>
                                                 <label class="block text-[10px] font-semibold text-slate-600 mb-1">Bobot Awal H-0 (g)</label>
-                                                <input type="number" step="0.01" id="pc-init-weight" value="150.0" required oninput="calculateWeightLoss()" class="w-full rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-physcal-500 outline-none">
+                                                <input type="number" inputmode="decimal" step="0.01" id="pc-init-weight" value="150.0" required oninput="calculateWeightLoss()" class="w-full rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-physcal-500 outline-none">
                                             </div>
                                             <div>
                                                 <label class="block text-[10px] font-semibold text-slate-600 mb-1">Bobot Hari Ini (g)</label>
-                                                <input type="number" step="0.01" id="pc-curr-weight" value="150.0" required oninput="calculateWeightLoss()" class="w-full rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-physcal-500 outline-none">
+                                                <input type="number" inputmode="decimal" step="0.01" id="pc-curr-weight" value="150.0" required oninput="calculateWeightLoss()" class="w-full rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-physcal-500 outline-none">
                                             </div>
                                         </div>
                                     </div>
@@ -480,8 +522,9 @@
                                         <h3 class="text-sm font-bold text-slate-800">Log Dokumentasi Mutu</h3>
                                         <span id="pc-count-label" class="text-xs text-slate-500">0 data</span>
                                     </div>
+                                    <p class="sm:hidden text-[11px] text-physcal-700 font-medium mb-1.5 flex items-center gap-1"><i class="fa-solid fa-arrows-left-right"></i> Geser tabel ke samping untuk melihat seluruh kolom</p>
                                     <div class="overflow-x-auto rounded-xl border border-slate-200 max-h-72 custom-scrollbar">
-                                        <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
+                                        <table class="min-w-[560px] w-full divide-y divide-slate-200 text-left text-xs">
                                             <thead class="bg-emerald-50 text-physcal-900 font-semibold sticky top-0">
                                                 <tr>
                                                     <th class="px-3 py-2.5">Hari</th>
@@ -664,13 +707,14 @@
                                 <form id="form-inventory" onsubmit="addInventory(event)" class="space-y-4">
                                     <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Buah & Perlakuan</label><input type="text" id="inv-input-name" placeholder="Misal: Pisang Cavendish (F3)" class="w-full p-2.5 rounded-xl border border-emerald-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none bg-white" required></div>
                                     <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Coating / Masuk</label><input type="date" id="inv-input-date" class="w-full p-2.5 rounded-xl border border-emerald-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none bg-white" required></div>
-                                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kuantitas (kg)</label><input type="number" step="0.1" id="inv-input-qty" placeholder="Misal: 8.5" class="w-full p-2.5 rounded-xl border border-emerald-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none bg-white" required></div>
+                                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kuantitas (kg)</label><input type="number" inputmode="decimal" step="0.1" id="inv-input-qty" placeholder="Misal: 8.5" class="w-full p-2.5 rounded-xl border border-emerald-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none bg-white" required></div>
                                     <button type="submit" class="w-full bg-physcal-600 hover:bg-physcal-700 text-white font-bold py-3 rounded-xl shadow-md transition text-sm flex justify-center items-center gap-2"><i class="fa-solid fa-plus"></i> Simpan Stok</button>
                                 </form>
                             </div>
                             <div class="lg:col-span-2 bg-white border border-emerald-100 rounded-2xl overflow-hidden shadow-sm">
+                                <p class="sm:hidden text-[11px] text-physcal-700 font-medium px-4 pt-3 flex items-center gap-1"><i class="fa-solid fa-arrows-left-right"></i> Geser tabel ke samping</p>
                                 <div class="overflow-x-auto">
-                                    <table class="w-full text-left text-sm">
+                                    <table class="min-w-[480px] w-full text-left text-sm">
                                         <thead class="bg-emerald-50 text-physcal-900 text-xs uppercase font-semibold border-b border-emerald-100">
                                             <tr><th class="py-3 px-4">Informasi Batch</th><th class="py-3 px-4">Masuk / Usia</th><th class="py-3 px-4 text-center">Tersedia</th><th class="py-3 px-4 text-right">Aksi</th></tr>
                                         </thead>
@@ -697,7 +741,7 @@
                                 <h3 class="font-bold text-slate-800 text-lg mb-1 flex items-center gap-2"><i class="fa-solid fa-bullseye text-physcal-600"></i> 1. SPRAY CALIBRATION</h3>
                                 <p class="text-xs text-slate-500 mb-5">"Kenali 1 Semprotanmu". Semprotkan larutan PHYSCAL-BIO 10x ke wadah timbang untuk mengetahui volume spesifik nozzle Anda.</p>
                                 <form id="form-calibration" onsubmit="calculateCalibration(event)" class="space-y-4 mb-6">
-                                    <div><label class="block text-xs font-bold text-slate-700 mb-1">Total Massa/Volume 10x Semprot (mL/Gram)</label><input type="number" step="0.01" id="cal-vol10" placeholder="Contoh: 1.5" class="w-full p-3 rounded-xl border border-emerald-200 bg-white focus:ring-2 focus:ring-physcal-500 outline-none transition" required></div>
+                                    <div><label class="block text-xs font-bold text-slate-700 mb-1">Total Massa/Volume 10x Semprot (mL/Gram)</label><input type="number" inputmode="decimal" step="0.01" id="cal-vol10" placeholder="Contoh: 1.5" class="w-full p-3 rounded-xl border border-emerald-200 bg-white focus:ring-2 focus:ring-physcal-500 outline-none transition" required></div>
                                     <button type="submit" class="w-full bg-physcal-800 hover:bg-physcal-900 text-white font-bold py-3 rounded-xl shadow-md transition text-sm">Hitung & Simpan Profil</button>
                                 </form>
                                 <div id="cal-result" class="mt-auto bg-white border border-emerald-200 p-4 rounded-xl shadow-sm hidden">
@@ -716,11 +760,11 @@
                                 <form id="form-spray-dose" onsubmit="calculateSprayDose(event)" class="space-y-4">
                                     <div class="grid grid-cols-2 gap-4">
                                         <div><label class="block text-xs font-bold text-slate-700 mb-1">Jenis Buah</label><input type="text" id="dose-fruit" placeholder="Cth: Mangga" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
-                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Buah</label><input type="number" step="1" id="dose-qty" value="1" min="1" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
-                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Berat per buah (g)</label><input type="number" step="1" id="dose-weight" placeholder="Cth: 350" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
-                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Diameter (cm)</label><input type="number" step="0.1" id="dose-diameter" placeholder="Cth: 9.5" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
-                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Vol Botol (mL)</label><input type="number" step="1" id="dose-bottle" value="100" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
-                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Vol / Spray (mL)</label><input type="number" step="0.001" id="dose-volspray" placeholder="0.15" class="w-full p-2.5 rounded-xl border border-emerald-300 text-sm focus:ring-2 focus:ring-physcal-500 outline-none bg-emerald-50 font-bold text-physcal-900" required></div>
+                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Buah</label><input type="number" inputmode="numeric" step="1" id="dose-qty" value="1" min="1" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
+                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Berat per buah (g)</label><input type="number" inputmode="numeric" step="1" id="dose-weight" placeholder="Cth: 350" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
+                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Diameter (cm)</label><input type="number" inputmode="decimal" step="0.1" id="dose-diameter" placeholder="Cth: 9.5" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
+                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Vol Botol (mL)</label><input type="number" inputmode="numeric" step="1" id="dose-bottle" value="100" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-physcal-500 outline-none" required></div>
+                                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Vol / Spray (mL)</label><input type="number" inputmode="decimal" step="0.001" id="dose-volspray" placeholder="0.15" class="w-full p-2.5 rounded-xl border border-emerald-300 text-sm focus:ring-2 focus:ring-physcal-500 outline-none bg-emerald-50 font-bold text-physcal-900" required></div>
                                     </div>
                                     <div class="flex gap-3 pt-2">
                                         <button type="submit" class="flex-1 bg-physcal-600 hover:bg-physcal-700 text-white font-bold py-3 rounded-xl shadow-md transition text-sm">Hitung Dosis Coating</button>
@@ -762,7 +806,7 @@
                             </div>
                             <form id="form-rescue" onsubmit="addRescue(event)" class="flex items-center gap-2 w-full md:w-auto bg-emerald-50/70 p-2 rounded-xl border border-emerald-200">
                                 <input type="text" id="res-input-name" placeholder="Nama Buah..." class="w-full md:w-36 p-2 rounded-lg text-sm border border-emerald-200 outline-none focus:ring-2 focus:ring-physcal-500 bg-white" required>
-                                <input type="number" step="0.1" id="res-input-qty" placeholder="Kg" class="w-20 p-2 rounded-lg text-sm border border-emerald-200 outline-none focus:ring-2 focus:ring-physcal-500 bg-white" required>
+                                <input type="number" inputmode="decimal" step="0.1" id="res-input-qty" placeholder="Kg" class="w-20 p-2 rounded-lg text-sm border border-emerald-200 outline-none focus:ring-2 focus:ring-physcal-500 bg-white" required>
                                 <button type="submit" class="bg-physcal-600 hover:bg-physcal-700 text-white px-3 py-2 rounded-lg font-bold transition"><i class="fa-solid fa-plus"></i></button>
                             </form>
                         </div>
@@ -771,7 +815,7 @@
                 </div>
 
                 <!-- ==================== TAB: PHYSCAL AI CHATBOT ==================== -->
-                <div id="tab-dash-aichat" class="tab-content hidden h-[78vh]">
+                <div id="tab-dash-aichat" class="tab-content hidden h-[calc(100dvh-11.5rem)] md:h-[78vh]">
                     <div class="bg-white rounded-3xl shadow-sm border border-emerald-200 flex flex-col h-full overflow-hidden">
                         <div class="p-5 border-b border-emerald-100 bg-emerald-50/70 flex justify-between items-center">
                             <div class="flex items-center gap-3">
@@ -931,12 +975,15 @@
                                 <h2 class="text-2xl font-bold font-heading text-slate-800 flex items-center gap-3"><i class="fa-solid fa-map-location-dot text-physcal-600"></i> Petani Sayur &amp; Mitra Buah — Kawasan Malang</h2>
                                 <p class="text-sm text-slate-500 mt-1">Peta persebaran interaktif 18 titik <strong>petani sayur</strong>, <strong>kebun hortikultura</strong>, dan <strong>mitra komoditas buah</strong> di wilayah <strong>Kota Malang</strong>.</p>
                             </div>
-                            <div class="flex flex-wrap gap-2">
+                            <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                                <button onclick="toggleMapTouchPan()" id="btn-toggle-map-pan" class="bg-teal-600 hover:bg-teal-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
+                                    <i class="fa-solid fa-hand"></i> Geser Peta: Bebas
+                                </button>
                                 <button onclick="toggleMalangBoundary()" id="btn-toggle-boundary" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
                                     <i class="fa-solid fa-draw-polygon"></i> Batas Wilayah: ON
                                 </button>
                                 <button onclick="resetMalangMapView()" class="bg-emerald-50 hover:bg-emerald-100 text-physcal-800 border border-emerald-200 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-crosshairs"></i> Fokus Kota Malang
+                                    <i class="fa-solid fa-crosshairs"></i> Fokus Malang
                                 </button>
                             </div>
                         </div>
@@ -981,7 +1028,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="w-full h-[460px] min-h-[460px] rounded-2xl border-2 border-emerald-200 shadow-inner z-10 relative" id="mitra-map-container"></div>
+                            <div class="w-full h-[350px] sm:h-[420px] md:h-[460px] min-h-[340px] rounded-2xl border-2 border-emerald-200 shadow-inner z-10 relative" id="mitra-map-container"></div>
                             <p class="text-[11px] text-slate-500 flex items-center justify-between flex-wrap gap-2">
                                 <span><i class="fa-solid fa-hand-pointer text-physcal-600 mr-1"></i> Geser (drag) peta ke segala arah secara bebas atau klik pin lokasi untuk melihat detail petani &amp; mitra.</span>
                                 <span class="text-physcal-700 font-medium">Garis putus-putus hijau: Batas Administrasi Kota Malang</span>
@@ -1225,10 +1272,125 @@
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 transform transition-all duration-300 scale-95 opacity-0 border border-emerald-100" id="custom-modal-content">
             <h3 id="custom-modal-title" class="text-lg font-bold text-slate-800 mb-2 font-heading">Informasi</h3>
             <p id="custom-modal-desc" class="text-sm text-slate-600 mb-6 leading-relaxed">Pesan disini.</p>
-            <input type="number" step="0.1" id="custom-modal-input" class="hidden w-full p-3 border border-emerald-200 rounded-xl text-sm mb-5 focus:ring-2 focus:ring-physcal-500 outline-none" placeholder="">
+            <input type="number" inputmode="decimal" step="0.1" id="custom-modal-input" class="hidden w-full p-3 border border-emerald-200 rounded-xl text-sm mb-5 focus:ring-2 focus:ring-physcal-500 outline-none" placeholder="">
             <div class="flex justify-end gap-3">
                 <button id="custom-modal-btn-cancel" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition">Batal</button>
                 <button id="custom-modal-btn-confirm" class="px-5 py-2.5 bg-physcal-600 hover:bg-physcal-700 text-white text-sm font-semibold rounded-xl transition shadow-lg shadow-emerald-900/20">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE BOTTOM THUMB-ZONE NAVIGATION BAR -->
+    <nav id="mobile-bottom-nav" aria-label="Navigasi Cepat HP" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-emerald-100 shadow-[0_-4px_20px_rgba(6,78,59,0.08)] z-30 pb-[env(safe-area-inset-bottom)]">
+        <div class="grid grid-cols-5 items-center h-16 px-1">
+            <button onclick="switchTab('dashboard')" data-mobile-tab="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-physcal-600 font-bold text-[10px]">
+                <i class="fa-solid fa-house text-base"></i>
+                <span>Beranda</span>
+            </button>
+            <button onclick="switchTab('physcalcheck')" data-mobile-tab="physcalcheck" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px]">
+                <i class="fa-solid fa-chart-line text-base"></i>
+                <span>Log Mutu</span>
+            </button>
+            <button onclick="switchTab('freshcheck')" data-mobile-tab="freshcheck" class="mobile-nav-btn flex flex-col items-center justify-center -mt-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-physcal-600 to-teal-500 text-white shadow-lg shadow-emerald-900/25 flex items-center justify-center border-2 border-white">
+                    <i class="fa-solid fa-camera text-lg"></i>
+                </div>
+                <span class="text-[10px] font-bold text-physcal-700 mt-0.5">Scan AI</span>
+            </button>
+            <button onclick="switchTab('mitra')" data-mobile-tab="mitra" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px]">
+                <i class="fa-solid fa-map-location-dot text-base"></i>
+                <span>Peta Mitra</span>
+            </button>
+            <button onclick="toggleMobileMenu()" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px]">
+                <i class="fa-solid fa-bars-staggered text-base"></i>
+                <span>Menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE DISPLAY & ERGONOMICS SETTINGS MODAL (PENYESUAIAN PENGGUNA HP) -->
+    <div id="mobile-settings-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[75] hidden flex-col items-center justify-end sm:justify-center p-0 sm:p-4">
+        <div class="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl w-full max-w-md p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-6 transform transition-all duration-300 translate-y-6 opacity-0 border border-emerald-100 space-y-5" id="mobile-settings-content">
+            <div class="flex items-center justify-between border-b border-emerald-100 pb-3.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-physcal-700 flex items-center justify-center">
+                        <i class="fa-solid fa-mobile-screen-button text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-base text-slate-800">Penyesuaian Pengguna HP</h3>
+                        <p class="text-[11px] text-slate-500">Atur kenyamanan layar, sentuhan &amp; gestur ponsel</p>
+                    </div>
+                </div>
+                <button onclick="closeMobileSettingsModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- 1. Ukuran Teks -->
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1. Ukuran Teks Layar HP</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="setMobileFontScale('small')" id="btn-font-small" class="py-2.5 px-3 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition">
+                        Kecil (92%)
+                    </button>
+                    <button type="button" onclick="setMobileFontScale('normal')" id="btn-font-normal" class="py-2.5 px-3 rounded-xl border border-physcal-600 text-xs font-bold text-white bg-physcal-600 transition">
+                        Normal (100%)
+                    </button>
+                    <button type="button" onclick="setMobileFontScale('large')" id="btn-font-large" class="py-2.5 px-3 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition">
+                        Besar (112%)
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Mode Kenyamanan Sentuhan (Touch Targets) -->
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">2. Ergonomi Sentuhan Satu Tangan</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="setTouchComfortMode(true)" id="btn-touch-on" class="py-2.5 px-3 rounded-xl border border-physcal-600 text-xs font-bold text-white bg-physcal-600 transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-hand-pointer"></i> Nyaman HP (Besar)
+                    </button>
+                    <button type="button" onclick="setTouchComfortMode(false)" id="btn-touch-off" class="py-2.5 px-3 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-compress"></i> Ringkas (Compact)
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. Gestur Peta Interaktif di HP -->
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">3. Kontrol Geser Peta Malang di HP</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="setMapTouchPan(true)" id="btn-mappan-free" class="py-2.5 px-3 rounded-xl border border-physcal-600 text-xs font-bold text-white bg-physcal-600 transition">
+                        Bebas Geser Peta
+                    </button>
+                    <button type="button" onclick="setMapTouchPan(false)" id="btn-mappan-lock" class="py-2.5 px-3 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition">
+                        Kunci Geser (Mudah Scroll)
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. Tema Layar -->
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">4. Tema Warna</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="setThemePreference('system')" id="btn-theme-system" class="py-2.5 px-2.5 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition">
+                        Sistem HP
+                    </button>
+                    <button type="button" onclick="setThemePreference('light')" id="btn-theme-light" class="py-2.5 px-2.5 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition">
+                        ☀️ Terang
+                    </button>
+                    <button type="button" onclick="setThemePreference('dark')" id="btn-theme-dark" class="py-2.5 px-2.5 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition">
+                        🌙 Gelap
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-between items-center gap-3">
+                <button type="button" onclick="resetMobilePreferences()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                    Reset Default HP
+                </button>
+                <button type="button" onclick="closeMobileSettingsModal()" class="flex-1 py-2.5 rounded-xl bg-physcal-600 hover:bg-physcal-700 text-white text-xs font-bold transition shadow-md">
+                    Terapkan Pengaturan
+                </button>
             </div>
         </div>
     </div>
@@ -1237,20 +1399,139 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
     <script>
-        /* ==================== THEME TOGGLE ==================== */
+        /* ==================== THEME & MOBILE ERGONOMICS SETTINGS ==================== */
+        function applyThemeFromPref() {
+            const pref = localStorage.getItem('physcal_theme') || 'system';
+            const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = pref === 'dark' || (pref === 'system' && systemDark);
+            document.documentElement.classList.toggle('dark', isDark);
+            const ic = document.getElementById('themeIcon');
+            if (ic) ic.className = isDark ? 'fa-solid fa-sun text-sm text-amber-300' : 'fa-solid fa-moon text-sm';
+            syncMobileSettingsUI();
+        }
+        function setThemePreference(pref) {
+            localStorage.setItem('physcal_theme', pref);
+            applyThemeFromPref();
+        }
         function initTheme() {
-            const saved = localStorage.getItem('physcal_theme');
-            if (saved === 'dark') {
-                document.documentElement.classList.add('dark');
-                const ic = document.getElementById('themeIcon');
-                if (ic) ic.className = 'fa-solid fa-sun text-sm text-amber-300';
+            applyThemeFromPref();
+            if (window.matchMedia) {
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+                    if ((localStorage.getItem('physcal_theme') || 'system') === 'system') applyThemeFromPref();
+                });
             }
         }
         function toggleTheme() {
-            const isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('physcal_theme', isDark ? 'dark' : 'light');
-            const ic = document.getElementById('themeIcon');
-            if (ic) ic.className = isDark ? 'fa-solid fa-sun text-sm text-amber-300' : 'fa-solid fa-moon text-sm';
+            const isCurrentlyDark = document.documentElement.classList.contains('dark');
+            setThemePreference(isCurrentlyDark ? 'light' : 'dark');
+        }
+
+        function setMobileFontScale(scale) {
+            localStorage.setItem('physcal_hp_font', scale);
+            const root = document.documentElement;
+            if (scale === 'small') root.style.fontSize = '92%';
+            else if (scale === 'large') root.style.fontSize = '112%';
+            else root.style.fontSize = '100%';
+            syncMobileSettingsUI();
+        }
+
+        function setTouchComfortMode(enabled) {
+            localStorage.setItem('physcal_hp_touch', enabled ? '1' : '0');
+            document.documentElement.classList.toggle('hp-touch-mode', enabled);
+            syncMobileSettingsUI();
+        }
+
+        let mapTouchPanEnabled = true;
+        function setMapTouchPan(enabled) {
+            mapTouchPanEnabled = enabled;
+            localStorage.setItem('physcal_hp_mappan', enabled ? '1' : '0');
+            if (map) {
+                if (enabled) map.dragging.enable();
+                else map.dragging.disable();
+            }
+            const btnTop = document.getElementById('btn-toggle-map-pan');
+            if (btnTop) {
+                if (enabled) {
+                    btnTop.innerHTML = '<i class="fa-solid fa-hand"></i> Geser Peta: Bebas';
+                    btnTop.className = 'bg-teal-600 hover:bg-teal-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs';
+                } else {
+                    btnTop.innerHTML = '<i class="fa-solid fa-lock"></i> Geser Peta: Terkunci';
+                    btnTop.className = 'bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs';
+                }
+            }
+            syncMobileSettingsUI();
+        }
+        function toggleMapTouchPan() {
+            setMapTouchPan(!mapTouchPanEnabled);
+        }
+
+        function initMobilePreferences() {
+            const savedFont = localStorage.getItem('physcal_hp_font') || 'normal';
+            setMobileFontScale(savedFont);
+
+            const savedTouch = localStorage.getItem('physcal_hp_touch');
+            const defaultTouch = savedTouch !== null ? savedTouch === '1' : (window.innerWidth < 768);
+            setTouchComfortMode(defaultTouch);
+
+            const savedPan = localStorage.getItem('physcal_hp_mappan');
+            setMapTouchPan(savedPan !== '0');
+        }
+
+        function resetMobilePreferences() {
+            localStorage.removeItem('physcal_hp_font');
+            localStorage.removeItem('physcal_hp_touch');
+            localStorage.removeItem('physcal_hp_mappan');
+            localStorage.setItem('physcal_theme', 'system');
+            applyThemeFromPref();
+            initMobilePreferences();
+            showModal({ title: 'Reset Berhasil', desc: 'Tampilan dikembalikan ke pengaturan standar perangkat HP.' });
+        }
+
+        function syncMobileSettingsUI() {
+            const activeCls = 'py-2.5 px-3 rounded-xl border border-physcal-600 text-xs font-bold text-white bg-physcal-600 transition';
+            const inactiveCls = 'py-2.5 px-3 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition';
+
+            const f = localStorage.getItem('physcal_hp_font') || 'normal';
+            ['small', 'normal', 'large'].forEach(k => {
+                const el = document.getElementById('btn-font-' + k);
+                if (el) el.className = (f === k) ? activeCls : inactiveCls;
+            });
+
+            const touchOn = document.documentElement.classList.contains('hp-touch-mode');
+            const elTOn = document.getElementById('btn-touch-on');
+            const elTOff = document.getElementById('btn-touch-off');
+            if (elTOn) elTOn.className = (touchOn ? activeCls : inactiveCls) + ' flex items-center justify-center gap-1.5';
+            if (elTOff) elTOff.className = (!touchOn ? activeCls : inactiveCls) + ' flex items-center justify-center gap-1.5';
+
+            const elPanFree = document.getElementById('btn-mappan-free');
+            const elPanLock = document.getElementById('btn-mappan-lock');
+            if (elPanFree) elPanFree.className = mapTouchPanEnabled ? activeCls : inactiveCls;
+            if (elPanLock) elPanLock.className = !mapTouchPanEnabled ? activeCls : inactiveCls;
+
+            const th = localStorage.getItem('physcal_theme') || 'system';
+            ['system', 'light', 'dark'].forEach(k => {
+                const el = document.getElementById('btn-theme-' + k);
+                if (el) el.className = (th === k) ? activeCls : inactiveCls;
+            });
+        }
+
+        function openMobileSettingsModal() {
+            syncMobileSettingsUI();
+            const m = document.getElementById('mobile-settings-modal');
+            const mc = document.getElementById('mobile-settings-content');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            setTimeout(() => {
+                mc.classList.remove('translate-y-6', 'opacity-0');
+                mc.classList.add('translate-y-0', 'opacity-100');
+            }, 10);
+        }
+        function closeMobileSettingsModal() {
+            const m = document.getElementById('mobile-settings-modal');
+            const mc = document.getElementById('mobile-settings-content');
+            mc.classList.remove('translate-y-0', 'opacity-100');
+            mc.classList.add('translate-y-6', 'opacity-0');
+            setTimeout(() => { m.classList.add('hidden'); m.classList.remove('flex'); }, 200);
         }
 
         /* ==================== NAVIGATION ==================== */
@@ -1277,6 +1558,18 @@
                 }
             });
 
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                const mTab = btn.getAttribute('data-mobile-tab');
+                if (!mTab || mTab === 'freshcheck') return;
+                if (mTab === tabName) {
+                    btn.classList.add('text-physcal-600', 'font-bold');
+                    btn.classList.remove('text-slate-500', 'font-medium');
+                } else {
+                    btn.classList.remove('text-physcal-600', 'font-bold');
+                    btn.classList.add('text-slate-500', 'font-medium');
+                }
+            });
+
             if (tabName === 'fruitprofile' && document.getElementById('fruit-grid').innerHTML === '') {
                 renderFruitProfiles();
             }
@@ -1288,20 +1581,46 @@
             if (tabName === 'mitra') {
                 setTimeout(() => {
                     if (!map) renderMitraList();
-                    if (map) map.invalidateSize();
+                    if (map) {
+                        map.invalidateSize();
+                        if (!mapTouchPanEnabled) map.dragging.disable();
+                    }
                 }, 200);
             }
 
             if (tabName !== 'freshcheck') stopAnalyzerCamera();
             if (window.innerWidth < 768) {
-                const sb = document.getElementById('sidebar');
-                if (!sb.classList.contains('-translate-x-full')) sb.classList.add('-translate-x-full');
+                closeMobileMenu();
             }
         }
 
-        function toggleMobileMenu() {
-            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        function openMobileMenu() {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebar-backdrop');
+            sb.classList.remove('-translate-x-full');
+            if (bd) bd.classList.remove('hidden');
         }
+        function closeMobileMenu() {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebar-backdrop');
+            sb.classList.add('-translate-x-full');
+            if (bd) bd.classList.add('hidden');
+        }
+        function toggleMobileMenu() {
+            const sb = document.getElementById('sidebar');
+            if (sb.classList.contains('-translate-x-full')) openMobileMenu();
+            else closeMobileMenu();
+        }
+
+        // Swipe-left gesture to close sidebar drawer on mobile phones
+        let touchStartX = 0;
+        document.getElementById('sidebar').addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        document.getElementById('sidebar').addEventListener('touchend', e => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 60) closeMobileMenu();
+        }, { passive: true });
 
         /* ==================== MODAL SYSTEM ==================== */
         let modalCb = null, modalInp = false;
@@ -2485,6 +2804,7 @@
         /* ==================== INIT ==================== */
         document.addEventListener('DOMContentLoaded', () => {
             initTheme();
+            initMobilePreferences();
             renderInventory();
             renderRescue();
             initSpraySystem();
